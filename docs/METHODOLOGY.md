@@ -1,0 +1,37 @@
+# Cue Lab: evidence that matters when evaluating spoken information
+
+**Methodology note · 25 December 2026**
+
+Scope: public literature and a proposed evaluation design. The interactive lab contains invented *written* examples only. This is a prospective design; no measured provider result or recording appears in this note.
+
+## Why evaluate the field, not just word error?
+
+A transcript can differ in spelling while retaining a clock time, yet changing an access code by one digit can invalidate the information. This motivates a typed, selective written-field comparator, with explicit uncertainty rather than a forced binary result. It is a narrow illustration of a larger speech-evaluation problem, not an acoustic measurement.
+
+Recent public research gives four complementary reasons for separating the evidence:
+
+| Source | What it establishes in its own setting | Implication for a future Cue Lab study |
+|---|---|---|
+| Tee et al., 2025, [SP-MCQA](https://arxiv.org/abs/2510.26190) (preprint) | Passage-level comprehension of important information can diverge from word error rate. | Ask listeners what information they perceived, rather than whether a machine transcript looks similar. Do not use WER alone as a task-level measure. |
+| Pine et al., 2025, [Practical & Contextual Speech Synthesis Evaluation](https://www.isca-archive.org/ssw_2025/pine25_ssw.html) | Contextual, time-aligned error labels and severity can make listening assessments more useful than a naturalness score alone. | Retain an exact field, an optional error interval, use-case severity, and a reason annotation. Avoid a single omnibus score. |
+| Borodin et al., 2026, [Measuring the Verifier's Floor](https://arxiv.org/abs/2610.31470) (preprint, submitted to ICASSP 2027) | Recognition error on independently spoken references and disagreement between recognizer families complicate attributing apparent rare-word errors to synthesis. | Establish a recognizer floor on independently annotated spoken references; use a second recognizer as evidence, not as ground truth. Do not selectively exclude hard items because recognizers fail on them. |
+| Taylor & Richmond, 2021, [Confidence Intervals for ASR-Based TTS Evaluation](https://www.isca-archive.org/interspeech_2021/taylor21_interspeech.html) | In historical English Blizzard Challenge tasks, recognition-based comparisons can become more stable with many stimuli. | Retain paired observations, show sample sizes and uncertainty, and do not extrapolate a result from that setting to another language, domain or few prompts. |
+
+These sources investigate different tasks, populations, and study designs. Their numerical findings should not be combined or treated as expectations for another service.
+
+## Proposed evidence ladder (not executed by this note)
+
+1. **Lock the intended information.** Choose scenarios before evaluating. Specify field type, value, relation, surrounding event and permitted notation. Keep written-equivalence controls separate from acoustic items.
+2. **Validate written decisions.** Run deterministic property checks over the limited grammar, then a separate fixed contrast set featuring plausible ambiguity and changed values. Report decisive coverage and false-decision counts, keeping unsupported cases unresolved. Passing constructed assertions is software verification, not a population accuracy estimate. The included generated property cases exercise only the current fixed written grammar.
+3. **Measure recognizer behavior.** Use a separately consented or appropriately licensed, reference-annotated recording set in each language and domain to characterize errors of the same ASR pipeline. Maintain an independently chosen second recognizer if feasible. Do not train or select on the held-out examples.
+4. **Evaluate speech with independent listeners.** Randomize condition labels and item order, withhold the intended text and recognizer output, and ask listeners to enter the exact perceived field, relation and uncertainty. For code-like fields preserve literal digits; for clock-like fields separately record hour, minute and daypart or "not heard". Optional error interval and severity annotations are distinct from naturalness preference. Ensure language-matched human review and note prior exposure. No human scores exist until real responses are collected and verified.
+5. **Adjudicate, don't overwrite.** Compare machine transcript, second recognizer and human observations after sealing the initial labels. If evidence conflicts, preserve the unresolved state and original observations. Never silently change the matching rule on already scored material.
+6. **Report the paired structure.** A prompt with several repeats is not several independent prompt types. Report per-case outcomes, replicate stability, errors by field and uncertainty causes; resample cases rather than treating all clips as independent. For small curated studies, call results conditional on those scenarios, not general performance.
+
+## Claim boundary
+
+Written comparator output answers only whether an authored field fits the narrow written rule. A transcribed field mismatch may arise from synthesis, recording, recognition, formatting, or scoring. Listener observations are required for a conclusion about what was heard. A public mock-tested API client establishes a software contract in a controlled test, not live service quality.
+
+**Next engineering objective:** make audit decisions and their limits reproducible from the source while keeping any future separately collected evidence, identities, recordings and permissions outside the standalone public browser demonstration.
+
+The optional [blinded listener audit template](../listener-audit/README.md) provides a future metadata/response structure and offline validator. Its bundled worksheet is entirely unfilled, with fictional clip IDs and no audio, listener identities, or observations. Structural validity is not proof of blindness, listening, or correctness.

@@ -10,6 +10,10 @@ Open **index.html** in an ordinary browser. Choose one of six invented examples,
 
 The illustration uses only its fixed affirmative, authored reference contexts. The narrow rule distinguishes a clock from a literal digit string. It requires a single supported exact clock-time relation or typed code field, valid range, explicit disambiguation when needed, and unchanged surrounding event context. Different values reject; unsupported notation and ambiguous context abstain. Candidate text is never silently shortened: beyond the 480-character comparison limit, or with unsupported control/line-separator characters, it remains unresolved. The app uses hash-based inline content restrictions, and displays the unevaluated decision if JavaScript is unavailable. It does not adjudicate arbitrary reference contexts, modality, contradiction, general sentence meaning or acoustic fidelity, and its invented test cases do not establish error rates on real data. Human listening and full sentence entailment would be different research questions.
 
+## Methodology and future evidence
+
+The short [methodology note](docs/METHODOLOGY.md) explains why written-field retention, recognizer behavior, and independently collected listening observations must remain separate. It cites public speech-evaluation research and proposes a future evidence ladder, not measured results. The [offline blinded listener template](listener-audit/README.md) is a metadata/response validator for future sessions; its bundled example is unfilled and synthetic, with no actual recordings or human labels.
+
 ## Rebuild and test
 
 Requires Python standard library and Node for the offline test, no account or network service.

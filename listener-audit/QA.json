@@ -1,0 +1,40 @@
+{
+  "schema": "cue-lab-listener-template-qa/1",
+  "scope": "Prospective closed-schema structural validator; fictional blank template only, no audio files or human labels. Technical in-memory test examples are invented, not recorded sessions. No audio verification, provider call, network, scoring, unblinding or quality inference.",
+  "files_sha256": {
+    "README.md": "8de3e84f747f68c431c4e0bcb1c1b96bd6603c94200c37075b8b6fac06247577",
+    "validate.py": "1660af364c681e3f17ba122824f11e86d852d92aff3aa5e57d8b32943359c062",
+    "examples/template-manifest.json": "6b860fbaa7680b304e042ad021bac8d5c1d42de9ef21d35fe1d448cff5836f26",
+    "examples/template-observations.json": "c49bc7395173af6abb779e7ba36f42cd51a348de23fa77701593bfc9a30f1fa0",
+    "tests/test_validate.py": "9bcd61b6dfe52b8e7f79df30cf90b23098e33dd2307187208ecb872ee893cec8"
+  },
+  "tests": [
+    "test_artificial_complete_shape_and_repeated_digest",
+    "test_bound_read_regular_json_only_and_raw_path",
+    "test_bundled_template_entirely_unfilled",
+    "test_cli_blank_template_distinguished_from_complete_shape",
+    "test_cli_manifest_hash_verified_before_observation_read",
+    "test_cli_only_structural_counts_not_raw_response",
+    "test_duplicate_missing_reordered_or_wrong_clip_rows",
+    "test_explicit_uncertainty_partial_and_skipped_not_invented",
+    "test_interval_bounds_against_declared_duration",
+    "test_json_strict_duplicate_nonfinite_invalid_unicode",
+    "test_literal_code_not_number_or_punctuation",
+    "test_no_reference_condition_identity_or_audio_path_fields",
+    "test_preserve_unicode_perceived_words_and_reject_controls",
+    "test_recorded_clip_metadata_bounds_and_no_boolean_durations",
+    "test_repeated_declared_digest_different_duration_rejected",
+    "test_replaced_file_rejected_even_if_same_bytes",
+    "test_reported_clock_ranges_and_ambiguous_basis",
+    "test_session_mode_and_manifest_binding",
+    "test_template_cannot_be_filled_or_claim_audio_metadata"
+  ],
+  "test_count": 19,
+  "test_failures": 0,
+  "template_manifest_sha256": "6b860fbaa7680b304e042ad021bac8d5c1d42de9ef21d35fe1d448cff5836f26",
+  "template_observations_sha256": "c49bc7395173af6abb779e7ba36f42cd51a348de23fa77701593bfc9a30f1fa0",
+  "template_clip_rows": 3,
+  "template_unfilled_rows": 3,
+  "human_observations_verified": false,
+  "actual_cli_template_check": "unfilled_template_structure_valid; completed_record_structure false; wrong manifest digest rejected; local key-free process"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "cue-lab-listener-manifest/1",
+  "mode": "template",
+  "session_code": "EXAMPLE_SESSION",
+  "clips": [
+    {
+      "clip_id": "CLIP_A",
+      "field_kind": "clock",
+      "audio_sha256": null,
+      "duration_ms": null
+    },
+    {
+      "clip_id": "CLIP_B",
+      "field_kind": "identifier",
+      "audio_sha256": null,
+      "duration_ms": null
+    },
+    {
+      "clip_id": "CLIP_C",
+      "field_kind": "clock",
+      "audio_sha256": null,
+      "duration_ms": null
+    }
+  ]
+}

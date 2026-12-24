@@ -1,0 +1,37 @@
+{
+  "schema": "cue-lab-listener-observations/1",
+  "mode": "template",
+  "session_code": "EXAMPLE_SESSION",
+  "manifest_sha256": "6b860fbaa7680b304e042ad021bac8d5c1d42de9ef21d35fe1d448cff5836f26",
+  "listener_code": null,
+  "prior_exposure": null,
+  "observations": [
+    {
+      "clip_id": "CLIP_A",
+      "status": "unfilled",
+      "perceived_field": null,
+      "relation": null,
+      "uncertainty": null,
+      "perceived_words": null,
+      "issue_interval_ms": null
+    },
+    {
+      "clip_id": "CLIP_B",
+      "status": "unfilled",
+      "perceived_field": null,
+      "relation": null,
+      "uncertainty": null,
+      "perceived_words": null,
+      "issue_interval_ms": null
+    },
+    {
+      "clip_id": "CLIP_C",
+      "status": "unfilled",
+      "perceived_field": null,
+      "relation": null,
+      "uncertainty": null,
+      "perceived_words": null,
+      "issue_interval_ms": null
+    }
+  ]
+}
