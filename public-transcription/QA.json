@@ -1,33 +1,38 @@
 {
-  "schema": "cue-lab-public-stt-adapter-qa/1",
+  "schema": "cue-lab-public-stt-adapter-qa/2",
   "status": "mock transport only; no real service calls or account access",
   "files_sha256": {
-    "README.md": "805407e96dad127c39cf8b15ba58c4c63a4e24a11aaeef699ba70bccae2d353c",
-    "transcribe.py": "bb40851b616fde9d6ba2a77e6be2cad1f6b0c56dd6f254db16d0fd0b60ea67f3",
-    "tests/test_transcribe.py": "050a5ac0010c0d01851a129cf7a95cfa4d801eac3330c5ddc6205a0d7d496182"
+    "README.md": "ad494825db4faf808d19910d8be9666047fd9e457b2e68b873a576669938d5a5",
+    "transcribe.py": "b7d8da3b5c270ed82ae1b139ba61ff1c2c2124c73c07a55bd306ae98a7c6b249",
+    "tests/test_transcribe.py": "6c2f2cc25bb1ed26a37e8df40ba933f4695195aaa550084a4d0bb81559ef31e1"
   },
   "tests": [
     "test_boundary_collision_refused",
+    "test_conflicting_response_framing_or_encoding_refused",
     "test_dry_run",
     "test_extra_metadata_refused",
+    "test_file_replacement_before_open_refused",
+    "test_language_echo_withheld",
     "test_malformed_response",
+    "test_mutation_after_read_refused",
+    "test_no_abbreviated_consent_or_parameters",
     "test_no_endpoint_override_or_model_defaults",
     "test_no_redirect_or_error_body_or_retry",
     "test_nonfile_or_symlink",
     "test_omitted_language",
     "test_one_explicit_request",
+    "test_path_replacement_after_read_refused",
     "test_pcm_limit_and_integrity",
     "test_response_key_never_echoed",
     "test_reversible_json_without_extra",
     "test_timeout_no_echo",
     "test_validation_before_key"
   ],
-  "test_count": 14,
+  "test_count": 20,
   "test_failures": 0,
-  "clean_extraction_repeat_verified": true,
   "offline_cli_entrypoint_verified": true,
-  "network": "Production HTTPS constructor patched to fail in test suite; explicit mocked transport only. Entry-point dry-run launched with a minimal key-free process environment. No live request made.",
-  "scope": "Public-docs-only single user-approved upload, no defaults or batch, no raw file or natural-language transcript in artifact. Technical zero-sample PCM byte fixture only in tests. No claims about service response or competition qualification.",
+  "network": "Production HTTPS constructor patched to fail in unit tests; explicit mock transport only. Actual entry-point local validation and invalid abbreviated flag rejection launched in a minimal key-free process environment. No live request made.",
+  "scope": "Public-docs-only exact user-approved single upload. Tests cover exact consent flag, selected-file identity, detected mutations, bounded response/framing, sanitized errors, no redirect/retry, inert escaped JSON. No raw user files, natural-language model output or real service response. Technical structural test bytes only. No quality/eligibility claim.",
   "public_references": [
     "https://docs.sarvam.ai/api-reference/speech-to-text/transcribe",
     "https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/rest-api"

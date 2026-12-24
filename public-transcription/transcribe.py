@@ -60,22 +60,35 @@ def validate_pcm_wav(raw):
             "The selected clip exceeds the documented REST duration limit.")
     return frames, rate
 
+def _file_fingerprint(info):
+    # Identity + metadata from the opened regular file. No content path is
+    # reopened for the upload: the exact validated bytes stay in memory.
+    return (info.st_dev, info.st_ino, info.st_mode, info.st_size,
+            info.st_mtime_ns, info.st_ctime_ns)
+
 def read_owned_wav(path):
-    """Read only a regular, bounded file selected by the caller."""
+    """Read only the selected regular, bounded file; reject observed mutation."""
     try:
         p = Path(path)
-        require(not p.is_symlink(), "Select a regular WAV file, not a symbolic link.")
-        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os,"O_BINARY",0)
+        selected = os.lstat(p)
+        require(stat.S_ISREG(selected.st_mode),
+                "Select a regular WAV file, not a symbolic link or special file.")
+        require(selected.st_ino != 0, "Cannot verify the selected file identity.")
+        require(44 < selected.st_size <= MAX_WAV_BYTES, "WAV size is outside the local limit.")
+        fingerprint = _file_fingerprint(selected)
+        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
         fd = os.open(p, flags)
         try:
             before = os.fstat(fd)
-            require(stat.S_ISREG(before.st_mode), "Select a regular WAV file.")
-            require(44 < before.st_size <= MAX_WAV_BYTES, "WAV size is outside the local limit.")
+            require(stat.S_ISREG(before.st_mode) and _file_fingerprint(before) == fingerprint,
+                    "The selected file changed before validation.")
             with os.fdopen(fd, "rb", closefd=False) as stream:
                 raw = stream.read(MAX_WAV_BYTES + 1)
             after = os.fstat(fd)
-            require(len(raw) == before.st_size == after.st_size and
-                    before.st_mtime_ns == after.st_mtime_ns,
+            path_after = os.lstat(p)
+            require(len(raw) == selected.st_size and
+                    _file_fingerprint(after) == fingerprint and
+                    _file_fingerprint(path_after) == fingerprint,
                     "The selected file changed during validation.")
         finally:
             os.close(fd)
@@ -174,8 +187,16 @@ def transcribe_once(raw, model, language, key, *, connection_factory=None):
         require(isinstance(ctype, str) and ctype.split(";", 1)[0].strip().lower() == "application/json",
                 "The service did not return JSON.")
         declared = response.getheader("Content-Length")
+        transfer = response.getheader("Transfer-Encoding")
+        encoding = response.getheader("Content-Encoding")
+        require(transfer is None or isinstance(transfer, str) and transfer.strip().lower() == "chunked",
+                "The service returned unsupported transfer framing.")
+        require(not (declared is not None and transfer is not None),
+                "The service returned conflicting response framing.")
+        require(encoding is None or isinstance(encoding, str) and encoding.strip().lower() == "identity",
+                "The service returned unsupported response encoding.")
         if declared is not None:
-            require(declared.isascii() and declared.isdecimal() and len(declared) <= 10,
+            require(isinstance(declared, str) and declared.isascii() and declared.isdecimal() and len(declared) <= 10,
                     "Invalid service response length.")
             n = int(declared)
             require(0 < n <= MAX_RESPONSE_BYTES, "The service response is missing or too large.")
@@ -183,7 +204,8 @@ def transcribe_once(raw, model, language, key, *, connection_factory=None):
         if declared is not None:
             require(len(raw_response) == n, "The service response was incomplete.")
         result = parse_response(raw_response)
-        require(key not in result["transcript"] and key != result.get("language_code"),
+        require(key not in result["transcript"] and
+                (result.get("language_code") is None or key not in result["language_code"]),
                 "The service returned unexpected sensitive text; output withheld.")
         return result
     except (OSError, http.client.HTTPException, ssl.SSLError):
@@ -204,7 +226,7 @@ class LocalParser(argparse.ArgumentParser):
 def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=None):
     out = sys.stdout if out is None else out
     err = sys.stderr if err is None else err
-    parser = LocalParser(description=__doc__)
+    parser = LocalParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("wav", type=Path, help="One short WAV you own or have permission to submit.")
     parser.add_argument("--model", required=True, help="Explicit publicly documented model identifier.")
     parser.add_argument("--language", help="Optional publicly documented input-language code.")

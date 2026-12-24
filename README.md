@@ -4,11 +4,11 @@ A small standalone research illustration about meaning-critical written fields. 
 
 ## Open it
 
-Open **index.html** in an ordinary browser. Choose one of six invented examples, compare a candidate surface and inspect the typed field decision. Everything runs locally. The examples are authored to illustrate the rule, not collected from any real service, and contain no recorded audio, model response or measured model quality.
+Open **index.html** in an ordinary browser. Choose one of six invented examples, compare a candidate surface and inspect the typed field decision. The browser lab runs locally and makes no external requests. The examples are authored to illustrate the rule, not collected from any real service, and contain no recorded audio, model response or measured model quality.
 
 ## Method and limitations
 
-The illustration uses only its fixed affirmative, authored reference contexts. The narrow rule distinguishes a clock from a literal digit string. It requires a single supported exact clock-time relation or typed code field, valid range, explicit disambiguation when needed, and unchanged surrounding event context. Different values reject; unsupported notation and ambiguous context abstain. It does not adjudicate arbitrary reference contexts, modality, contradiction, general sentence meaning or acoustic fidelity, and its invented test cases do not establish error rates on real data. Human listening and full sentence entailment would be different research questions.
+The illustration uses only its fixed affirmative, authored reference contexts. The narrow rule distinguishes a clock from a literal digit string. It requires a single supported exact clock-time relation or typed code field, valid range, explicit disambiguation when needed, and unchanged surrounding event context. Different values reject; unsupported notation and ambiguous context abstain. Candidate text is never silently shortened: beyond the 480-character comparison limit, or with unsupported control/line-separator characters, it remains unresolved. The app uses hash-based inline content restrictions, and displays the unevaluated decision if JavaScript is unavailable. It does not adjudicate arbitrary reference contexts, modality, contradiction, general sentence meaning or acoustic fidelity, and its invented test cases do not establish error rates on real data. Human listening and full sentence entailment would be different research questions.
 
 ## Rebuild and test
 
@@ -18,9 +18,10 @@ Requires Python standard library and Node for the offline test, no account or ne
 python tools/build.py
 python tools/build.py --check
 node tests/test_demo.cjs
+python -m unittest discover -s tests -p test_build.py -v
 ~~~
 
-The source and HTML are independent and text-only. This is a teaching demo, not a measured benchmark or production service. A repository-wide license has not been selected.
+For an optional local browser check, install Playwright and axe-core in your own development environment and use `node tools/browser_qa.cjs` (set `CHROMIUM_PATH` if needed). The included browser report records checks of invented cases, responsive layout, keyboard and motion, and the input/CSP boundaries; it is not an accessibility certification. The source and HTML are independent and text-only. This is a teaching demo, not a measured benchmark or production service. A repository-wide license has not been selected.
 
 ## Optional public transcription
 

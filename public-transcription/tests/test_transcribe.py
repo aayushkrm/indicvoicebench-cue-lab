@@ -3,6 +3,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import struct
 import tempfile
@@ -22,12 +23,15 @@ def pcm(frames=10,rate=8000,channels=1,bits=16):
             +b"data"+struct.pack("<I",n)+bytes(n))
 
 class Response:
-    def __init__(self,body=b'{"transcript":"","language_code":null}',status=200,ctype="application/json",length=None):
+    def __init__(self,body=b'{"transcript":"","language_code":null}',status=200,ctype="application/json",length=None,transfer=None,encoding=None):
         self.body,self.status,self.ctype,self.length=body,status,ctype,length
+        self.transfer,self.encoding=transfer,encoding
         self.reads=0
     def getheader(self,name,default=None):
         if name.lower()=="content-type":return self.ctype
         if name.lower()=="content-length":return self.length
+        if name.lower()=="transfer-encoding":return self.transfer
+        if name.lower()=="content-encoding":return self.encoding
         return default
     def read(self,n):self.reads+=1;return self.body[:n]
 
@@ -128,6 +132,80 @@ class Tests(unittest.TestCase):
         # byte fixture, not a recording or audible sound sample.
         raw=raw[:44]+BOUNDARY.encode()+raw[44+len(BOUNDARY):]
         with self.assertRaises(t.AdapterError):t.build_multipart(raw,MODEL,None,BOUNDARY)
+    def test_no_abbreviated_consent_or_parameters(self):
+        for bad in ("--s", "--se", "--sen", "--send=true", "--mod", "--lang"):
+            with self.subTest(flag=bad):
+                stderr=io.StringIO()
+                with contextlib.redirect_stderr(stderr),self.assertRaises(SystemExit) as error:
+                    t.main([str(self.file),"--model",MODEL,bad],
+                           key_reader=lambda _:self.fail("no credential access"),
+                           connection_factory=lambda *a,**k:self.fail("no request"))
+                self.assertEqual(error.exception.code,2)
+                self.assertNotIn(MODEL,stderr.getvalue())
+
+    def test_file_replacement_before_open_refused(self):
+        replacement=Path(self.tmp.name)/"replacement.wav"
+        replacement.write_bytes(pcm()[:-2]+b"\x01\x00")
+        real_open=os.open
+        def replace_then_open(path,flags):
+            os.replace(replacement,self.file)
+            return real_open(path,flags)
+        with patch("transcribe.os.open",side_effect=replace_then_open):
+            with self.assertRaisesRegex(t.AdapterError,"changed before validation"):
+                t.read_owned_wav(self.file)
+
+    def test_mutation_after_read_refused(self):
+        original=self.file.stat()
+        real_fstat=os.fstat
+        calls=0
+        def fstat_with_mutation(fd):
+            nonlocal calls
+            calls+=1
+            if calls==2:
+                # Change same-size structural fixture, then restore mtime.
+                # ctime or path snapshot must still expose the mutation.
+                self.file.write_bytes(pcm()[:-2]+b"\x01\x00")
+                os.utime(self.file,ns=(original.st_atime_ns,original.st_mtime_ns))
+            return real_fstat(fd)
+        with patch("transcribe.os.fstat",side_effect=fstat_with_mutation):
+            with self.assertRaisesRegex(t.AdapterError,"changed during validation"):
+                t.read_owned_wav(self.file)
+
+    def test_path_replacement_after_read_refused(self):
+        replacement=Path(self.tmp.name)/"replacement-after.wav"
+        replacement.write_bytes(pcm()[:-2]+b"\x01\x00")
+        real_fstat=os.fstat
+        calls=0
+        def fstat_with_replace(fd):
+            nonlocal calls
+            calls+=1
+            if calls==2:
+                os.replace(replacement,self.file)
+            return real_fstat(fd)
+        with patch("transcribe.os.fstat",side_effect=fstat_with_replace):
+            with self.assertRaisesRegex(t.AdapterError,"changed during validation"):
+                t.read_owned_wav(self.file)
+
+    def test_conflicting_response_framing_or_encoding_refused(self):
+        for response in (Response(length="20",transfer="chunked"),
+                         Response(transfer="gzip"),Response(encoding="gzip"),
+                         Response(length="20, 20"),Response(length="1 0")):
+            code,out,err,reads,c,connections=self.invoke(response=response)
+            self.assertEqual(code,2);self.assertEqual(response.reads,0)
+            self.assertTrue(c.closed);self.assertEqual(len(c.calls),1)
+            self.assertEqual(out,"")
+        code,out,err,reads,c,connections=self.invoke(response=Response(transfer="chunked"))
+        self.assertEqual(code,0);self.assertTrue(c.closed)
+        code,out,err,reads,c,connections=self.invoke(response=Response(encoding="identity"))
+        self.assertEqual(code,0);self.assertTrue(c.closed)
+
+    def test_language_echo_withheld(self):
+        # Artificial short credential sentinel only: key substring of a
+        # returned language code must not appear in reversible stdout.
+        res=Response(b'{"transcript":"","language_code":"xy-ZZ"}')
+        code,out,err,reads,c,connections=self.invoke(response=res,key="xy")
+        self.assertEqual(code,2);self.assertEqual(out,"");self.assertNotIn("xy",err)
+
     def test_no_endpoint_override_or_model_defaults(self):
         for args in ([str(self.file),"--send"],[str(self.file),"--model",MODEL,"--url","https://invalid.invalid","--send"]):
             stderr=io.StringIO()

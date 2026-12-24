@@ -4,15 +4,18 @@
   const title={accept:"Accept",reject:"Reject",abstain:"Abstain"};
   const descriptions={accept:"Same typed field",reject:"Typed value differs",abstain:"Not safely resolved"};
   const typeLabels={clock:"Clock time",identifier:"Literal code"};
-  let selected=0,selectedPreset="accept";
+  let selected=0,previousSignature=null;
   function scenario() {return examples[selected];}
   function replay() {
     const t=$("#trace"); t.classList.remove("pulse");
     void t.offsetWidth;
     t.classList.add("pulse");
   }
-  function update(animate=true) {
-    const s=scenario(),result=CueLab.compare(s.kind,s.reference,$("#candidate").value,s.cue);
+  function update(forceReplay=false) {
+    const s=scenario(),input=$("#candidate"),value=input.value,result=CueLab.compare(s.kind,s.reference,value,s.cue);
+    const overLimit=value.length>CueLab.MAX_TEXT_LENGTH,counter=$("#candidate-count");
+    counter.textContent=value.length+"/"+CueLab.MAX_TEXT_LENGTH+(overLimit?" characters · too long; nothing truncated":" characters · comparison limit");
+    counter.dataset.overLimit=String(overLimit);input.setAttribute("aria-invalid",String(overLimit));
     $("#decision").dataset.state=result.state;
     $("#state-word").textContent=title[result.state];
     $("#state-desc").textContent=descriptions[result.state];
@@ -21,15 +24,19 @@
     $("#reference-trace").textContent=s.cue;
     $("#candidate-trace").textContent=result.observed??"Unresolved";
     $("#compare-trace").textContent=result.state==="accept"?"Values agree":result.state==="reject"?"Values differ":"Needs review";
-    $("#live-state").textContent=title[result.state]+". "+result.detail;
-    $("#decision").setAttribute("aria-label","Decision: "+title[result.state]+", "+descriptions[result.state]);
-    if(animate)replay();
+    $("#decision-shortcut").dataset.state=result.state;
+    $("#shortcut-state").textContent=title[result.state];
+    $("#replay").disabled=false;
+    const announcement=title[result.state]+". "+result.detail,live=$("#live-state");
+    if(live.textContent!==announcement)live.textContent=announcement;
+    const signature=result.state+"|"+result.reason+"|"+result.detail;
+    if(forceReplay||signature!==previousSignature)replay();
+    previousSignature=signature;
   }
   function loadPreset(k) {
-    selectedPreset=k;
     $("#candidate").value=scenario().candidates[k];
     for(const b of document.querySelectorAll("[data-preset]"))b.setAttribute("aria-pressed",String(b.dataset.preset===k));
-    update();
+    update(true);
   }
   function loadScenario(i) {
     selected=i;
@@ -51,7 +58,7 @@
     b.append(n,t,k);b.addEventListener("click",()=>loadScenario(i));list.append(b);
   });
   for(const b of document.querySelectorAll("[data-preset]"))b.addEventListener("click",()=>loadPreset(b.dataset.preset));
-  $("#candidate").addEventListener("input",()=>{selectedPreset=null;for(const b of document.querySelectorAll("[data-preset]"))b.setAttribute("aria-pressed","false");update()});
+  $("#candidate").addEventListener("input",()=>{for(const b of document.querySelectorAll("[data-preset]"))b.setAttribute("aria-pressed","false");update()});
   $("#replay").addEventListener("click",replay);
   $("#reset").addEventListener("click",()=>loadPreset("accept"));
   // Source-only authored-control closure for the illustrative coverage strip.

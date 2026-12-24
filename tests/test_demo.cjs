@@ -15,3 +15,15 @@ for(const t of [
  ["clock","A lantern starts at 19:26.","A lantern starts at 19:\u200e26.","19:26","abstain"]
 ])assert.equal(compare(...t.slice(0,4)).state,t[4]);
 console.log(n+" constructed illustration labels verified; 10 separate parser guard controls.");
+// Independent technical regressions for full input / one-line boundary.
+const sample=data.examples[0], valid=sample.candidates.accept;
+const long=valid+" ".repeat(480-valid.length)+" but confirmation is still pending.";
+assert.equal(compare(sample.kind,sample.reference,long,sample.cue).reason,"text-too-long");
+assert.equal(compare(sample.kind,sample.reference,valid+" ".repeat(480-valid.length),sample.cue).state,"accept");
+for(const c of ["\u2028","\u2029","\ufeff","\u061c","\u00ad","\u0085","\u0000","\ud800"]){
+ const damaged=valid.replace(" PM",c+"PM");
+ assert.equal(compare(sample.kind,sample.reference,damaged,sample.cue).state,"abstain","invisible/line separator "+c.codePointAt(0).toString(16));
+}
+assert.equal(compare(sample.kind,sample.reference,valid.replace(" PM","\u00a0PM"),sample.cue).state,"accept","ordinary nonbreaking space");
+assert.equal(compare(sample.kind,sample.reference,"<img src=x onerror=alert(1)>",sample.cue).state,"abstain");
+console.log("12 additional input-boundary regressions verified.");

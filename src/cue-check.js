@@ -6,9 +6,12 @@
   const reject = (reason, observed, detail) => ({state:"reject",reason,observed,detail});
   const abstain = (reason, observed=null, detail="") => ({state:"abstain",reason,observed,detail});
   const accept = (observed,detail) => ({state:"accept",reason:"same-value",observed,detail});
+  const MAX_TEXT_LENGTH = 480;
   const uncertain = /\b(?:about|around|approximately|possibly|maybe|or|before|after|until|between|not|by)\b/i;
   function clean(text) {
-    if(typeof text!=="string"||!text.trim()||text.length>480||/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/.test(text)) return null;
+    // Control, format, surrogate and Unicode line/paragraph separators are
+    // not valid in this one-line written illustration. Limit length before trim.
+    if(typeof text!=="string"||text.length>MAX_TEXT_LENGTH||/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(text)||!text.trim()) return null;
     const t=text.trim().replace(/ +/g," ");
     return /[?!]|\.\.$/.test(t)?null:t.replace(/\.$/,"").trim();
   }
@@ -38,6 +41,7 @@
   }
   function compare(kind,reference,candidate,stipulatedCue) {
     if(kind!=="clock"&&kind!=="identifier")return abstain("unsupported-type",null,"Only these two illustrated field types are recognized.");
+    if(typeof candidate==="string"&&candidate.length>MAX_TEXT_LENGTH)return abstain("text-too-long",null,"This text exceeds the comparison limit. Edit it down to 480 characters or fewer; nothing was truncated.");
     const ref=clean(reference),cand=clean(candidate);
     if(!ref||!cand)return abstain("invalid-text",null,"Enter one plain declarative text example.");
     if(uncertain.test(ref)||uncertain.test(cand))return abstain("uncertain-relation",null,"An uncertain, qualified, negated, or competing relation needs review.");
@@ -48,6 +52,6 @@
     if(r.value===c.value)return accept(c.value,c.detail);
     return reject("different-value",c.value,c.detail);
   }
-  const API={compare};
+  const API={compare,MAX_TEXT_LENGTH};
   if(typeof module!=="undefined"&&module.exports)module.exports=API;else root.CueLab=API;
 })(globalThis);
