@@ -6,7 +6,7 @@ The public [transcription reference](https://docs.sarvam.ai/api-reference/speech
 
 ## Local use
 
-Requires modern Python, with the standard library only. Select audio you own or are authorized to share. The following validates one file locally without accessing a key or sending anything. Replace the quoted placeholder with a public model identifier and version from the public reference.
+Requires modern Python, with the standard library only. Select audio you own or are authorized to share. Supply a regular file path, not one ending in a directory separator or terminal dot component. The following validates one file locally without accessing a key or sending anything. Replace the quoted placeholder with a public model identifier and version from the public reference.
 
 ~~~sh
 python transcribe.py chosen.wav --model "PUBLIC_MODEL:VERSION"
@@ -26,4 +26,4 @@ The optional language argument supplies a documented language code. If omitted, 
 python -m unittest discover -s tests -v
 ~~~
 
-Every request/response test uses a mocked connection. Audio-validation tests use technical RIFF byte structures with zero sample bytes or byte sentinels; no recording or generated speech is distributed. No actual service response, account access, or measured recognition performance is asserted. A wired API integration is not evidence of a successful live run. This standalone source is under review; a repository-wide license has not been selected.
+Every request/response test uses a mocked connection; additional cases exercise the actual Python HTTP response parser using in-memory scripted bytes, not a server. Audio-validation tests use technical RIFF byte structures with zero sample bytes or byte sentinels; no recording or generated speech is distributed. No actual service response, account access, or measured recognition performance is asserted. A wired API integration is not evidence of a successful live run. This standalone source is under review; a repository-wide license has not been selected.

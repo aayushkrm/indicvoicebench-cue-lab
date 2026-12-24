@@ -1,6 +1,6 @@
 # Optional public fixture tools
 
-These two local Python standard-library helpers share the six fixed, invented examples from Cue Lab. They do not accept arbitrary text, user recordings, batch requests or URLs. The fixture file is pinned by its SHA-256; any edit is rejected rather than transmitted. The browser UI remains unchanged, local-only and does not use an API key.
+These two local Python standard-library helpers share the six fixed, invented examples from Cue Lab. They do not accept arbitrary text, user recordings, batch requests or URLs. The fixture file is pinned by its size and SHA-256; it must be the regular file selected and opened without a direct symbolic link or special file. Detected changes or replacements are rejected before credential access rather than transmitted. The browser UI remains unchanged, local-only and does not use an API key.
 
 ## Select one fixture locally
 
@@ -36,7 +36,7 @@ The authored variant label is not a newly computed local score. Open the corresp
 
 Consult the public [REST speech synthesis guide](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api) for current public model, voice and language choices. Set SYNTHESIS_MODEL and SYNTHESIS_VOICE to compatible documented identifiers. These authored references are English, so en-IN is the appropriate example language. The caller chooses the language from the documented set.
 
-Choose an existing owner-controlled local directory that is not symlinked or group/world-writable and a **new**, unused WAV filename. This operation needs POSIX directory descriptor and hardlink support (the client fails safely on unsupported systems/filesystems). Preview locally: no key is read, no request is sent, and no file is created; only local path metadata and target-absence preflight are checked:
+Choose an existing owner-controlled, writable and searchable local directory that is not symlinked or group/world-writable, and a **new**, unused WAV filename. Do not use a trailing directory separator or terminal dot component. This operation needs POSIX directory descriptor and hardlink support (the client fails safely on unsupported systems/filesystems). Preview locally: no key is read, no request is sent, and no file is created; only the pinned fixture and current output path identity, access permissions and target-absence preflight are checked. This does not create a write-test file or guarantee that later storage and hardlink operations will succeed:
 
 ~~~sh
 python synthesize.py --fixture clock-a --model "$SYNTHESIS_MODEL" --voice "$SYNTHESIS_VOICE" --language en-IN --output ./new-example.wav
@@ -64,7 +64,7 @@ Manually compare the returned written text to clock-a in the browser lab. This i
 - Local preflight is default. Both helpers require the exact --send option; shortened options, free-form text and endpoint overrides are rejected. Credential read happens only after selections, request and (for synthesis) output preflight validate. There is one fixed HTTPS endpoint per helper, no redirect following, retries, logs of remote error text, or model defaults.
 - Client byte caps, 60-second socket-operation timeout (not a total request deadline), typed JSON validation and exclusive output are local safeguards. They are not a claim of production security or of live endpoint behavior. Real model/voice access, output format and service responses have not been exercised by these tests.
 - The credential stays outside source/commands and browser; it is read from the documented environment variable. Local preview does not echo model or voice parameter values. Outputs include only validated fields, and unexpected sensitive text is withheld.
-- Use Python 3 with its standard library. The test suite replaces the HTTPS constructor with a network-forbidden sentinel and supplies mock connections. Structural WAV validation fixtures contain only technical byte structures, not recorded or generated speech.
+- Use Python 3 with its standard library. The test suite replaces the HTTPS constructor with a network-forbidden sentinel and supplies mock connections. In-memory scripted bytes also test the standard-library HTTP framing parser without a server. Structural WAV validation fixtures contain only technical byte structures, not recorded or generated speech.
 
 ~~~sh
 python -m unittest discover -s tests -v

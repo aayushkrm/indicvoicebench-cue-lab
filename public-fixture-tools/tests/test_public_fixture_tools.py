@@ -1,6 +1,6 @@
 """Offline structural/mocked controls only; never call a provider or play audio."""
 from __future__ import annotations
-import base64,contextlib,hashlib,io,json,os,struct,tempfile,unittest
+import base64,contextlib,hashlib,http.client,io,json,os,struct,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 import advisory as a
@@ -171,6 +171,32 @@ class Tests(unittest.TestCase):
         for key in (None,"bad\nheader",MODEL):
             r=self.invoke(a.main,self.advisory_args("--send"),key=key)
             self.assertEqual(r[0],2);self.assertEqual(r[3],[t.KEY_ENV]);self.assertFalse(r[5]);self.assertFalse(r[4].requests)
+    def test_real_http_response_parser_framing_offline(self):
+        # Exercise stdlib header/chunk normalization with an in-memory fake
+        # socket, not a connection or external server.
+        class MemorySocket:
+            def __init__(self,data):self.data=data
+            def makefile(self,*args,**kwargs):return io.BytesIO(self.data)
+        body=json.dumps(decision_obj()).encode("utf-8")
+        def response(headers,payload):
+            raw=b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n"+headers+b"\r\n"+payload
+            r=http.client.HTTPResponse(MemorySocket(raw));r.begin();return r
+        chunk=format(len(body),"x").encode()+b"\r\n"+body+b"\r\n0\r\n\r\n"
+        valid=response(b"Transfer-Encoding: chunked\r\n",chunk)
+        r=self.invoke(a.main,self.advisory_args("--send"),response=valid)
+        self.assertEqual(r[0],0);self.assert_one(r,t.DECISION_ENDPOINT)
+        size=str(len(body)).encode()
+        headers=[b"Content-Length: "+size+b"\r\nContent-Length: "+size+b"\r\n",
+                 b"Transfer-Encoding: chunked\r\nContent-Length: "+size+b"\r\n",
+                 b"Content-Length: -1\r\n",
+                 b"Transfer-Encoding: gzip\r\n"]
+        for h in headers:
+            resp=response(h,body);r=self.invoke(a.main,self.advisory_args("--send"),response=resp)
+            self.assertEqual(r[0],2);self.assertEqual(r[1],"");self.assert_one(r,t.DECISION_ENDPOINT)
+        incomplete=response(b"Transfer-Encoding: chunked\r\n",b"10\r\n{}")
+        r=self.invoke(a.main,self.advisory_args("--send"),response=incomplete)
+        self.assertEqual(r[0],2);self.assertEqual(r[1],"");self.assert_one(r,t.DECISION_ENDPOINT)
+
     def test_endpoint_allowlist(self):
         with self.assertRaises(t.FixtureError):
             t.post_json("https://invalid.invalid",{},KEY,connection_factory=lambda *a,**k:self.fail("Network entered"))
@@ -236,4 +262,86 @@ class Tests(unittest.TestCase):
         r=self.invoke(s.main,self.synthesis_args("--send"),response=synthesis_response(raw))
         self.assertEqual(r[0],2);self.assert_one(r,t.SYNTHESIS_ENDPOINT)
         self.assertFalse(self.path.exists());self.assertEqual(list(self.path.parent.iterdir()),[])
+    def test_output_directory_syntax_refused_before_key(self):
+        for suffix in ("/","/.","//.","/.."):
+            args=self.synthesis_args("--send")
+            args[args.index("--output")+1]=str(self.path)+suffix
+            r=self.invoke(s.main,args,response=synthesis_response())
+            self.assertEqual(r[0],2);self.assert_no_key_or_call(r)
+            self.assertFalse(self.path.exists());self.assertEqual(list(self.path.parent.iterdir()),[])
+            self.assertNotIn(str(self.path),r[2])
+
+    def test_unwritable_or_unsearchable_output_preflight(self):
+        parent=Path(self.tmp.name)/"restricted"
+        parent.mkdir(mode=0o700);out=parent/"new.wav"
+        try:
+            for mode in (0o500,0o600,0o400):
+                parent.chmod(mode)
+                for flag in ((),("--send",)):
+                    r=self.invoke(s.main,self.synthesis_args(*flag,output=out),response=synthesis_response())
+                    self.assertEqual(r[0],2);self.assert_no_key_or_call(r)
+                parent.chmod(0o700)
+                self.assertEqual(list(parent.iterdir()),[])
+        finally:parent.chmod(0o700)
+
+    def test_access_denied_for_writable_metadata_refused_before_key(self):
+        # A mode-bit check alone is not enough for a local ACL/read-only access denial.
+        real_dir_fd=os.supports_dir_fd
+        real_effective=os.supports_effective_ids
+        with patch("synthesize.os.access",return_value=False)as access,patch.object(os,"supports_dir_fd",real_dir_fd|{access}),patch.object(os,"supports_effective_ids",real_effective|{access}):
+            r=self.invoke(s.main,self.synthesis_args("--send"),response=synthesis_response())
+            self.assertEqual(r[0],2);self.assert_no_key_or_call(r);access.assert_called()
+        self.assertFalse(self.path.exists())
+
+    def test_output_permissions_changed_during_authorized_mock_request(self):
+        parent=Path(self.tmp.name)/"selected";parent.mkdir(mode=0o700);out=parent/"new.wav"
+        try:
+            r=self.invoke(s.main,self.synthesis_args("--send",output=out),response=synthesis_response(),
+                          before_response=lambda:parent.chmod(0o500))
+            self.assertEqual(r[0],2);self.assert_one(r,t.SYNTHESIS_ENDPOINT)
+        finally:parent.chmod(0o700)
+        self.assertEqual(list(parent.iterdir()),[])
+
+    def test_catalog_symlink_and_special_file_refused_before_open_or_key(self):
+        copied=Path(self.tmp.name)/"public-copy.json";copied.write_bytes(f.FIXTURE_PATH.read_bytes())
+        link=Path(self.tmp.name)/"catalog-link";link.symlink_to(copied)
+        fifo=Path(self.tmp.name)/"catalog-fifo";os.mkfifo(fifo)
+        for invalid in (link,fifo,Path(self.tmp.name)):
+            with patch.object(f,"FIXTURE_PATH",invalid),patch("fixtures.os.open",side_effect=AssertionError("Special file opened")):
+                with self.assertRaises(t.FixtureError):f.get_catalog()
+                for main,args in ((a.main,self.advisory_args("--send")),(s.main,self.synthesis_args("--send"))):
+                    r=self.invoke(main,args)
+                    self.assertEqual(r[0],2);self.assert_no_key_or_call(r)
+        self.assertEqual(copied.read_bytes(),f.FIXTURE_PATH.read_bytes())
+
+    def test_catalog_file_identity_replacement_detected(self):
+        raw=f.FIXTURE_PATH.read_bytes()
+        selected=Path(self.tmp.name)/"catalog.json";selected.write_bytes(raw)
+        replacement=Path(self.tmp.name)/"replacement.json";replacement.write_bytes(raw)
+        real=os.open
+        def replace_then_open(path,flags):
+            os.replace(replacement,selected)
+            return real(path,flags)
+        with patch.object(f,"FIXTURE_PATH",selected),patch("fixtures.os.open",side_effect=replace_then_open):
+            with self.assertRaisesRegex(t.FixtureError,"changed before validation"):
+                f.get_catalog()
+        # Replacement had exactly the public bytes, but its selected identity
+        # was not the inode opened during validation.
+        self.assertEqual(selected.read_bytes(),raw)
+
+    def test_catalog_mutation_after_read_detected(self):
+        raw=f.FIXTURE_PATH.read_bytes()
+        selected=Path(self.tmp.name)/"catalog.json";selected.write_bytes(raw)
+        before=selected.stat();real=os.fstat;calls=0
+        def mutate_after_read(fd):
+            nonlocal calls
+            calls+=1
+            if calls==2:
+                selected.write_bytes(raw[:-1]+b" ")
+                os.utime(selected,ns=(before.st_atime_ns,before.st_mtime_ns))
+            return real(fd)
+        with patch.object(f,"FIXTURE_PATH",selected),patch("fixtures.os.fstat",side_effect=mutate_after_read):
+            with self.assertRaisesRegex(t.FixtureError,"changed during validation"):
+                f.get_catalog()
+
 if __name__=="__main__":unittest.main()

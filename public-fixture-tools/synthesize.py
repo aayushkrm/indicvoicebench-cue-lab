@@ -68,6 +68,11 @@ def decode_response(obj,key):
 def _same_inode(a,b):
     return (a.st_dev,a.st_ino)==(b.st_dev,b.st_ino) and a.st_ino!=0 and b.st_ino!=0
 
+def _owner_controlled_writable_directory(info):
+    needed=stat.S_IWUSR|stat.S_IXUSR
+    return (stat.S_ISDIR(info.st_mode) and info.st_uid==os.getuid()
+            and (info.st_mode & 0o022)==0 and (info.st_mode & needed)==needed)
+
 class ExclusiveOutput:
     """Hold the caller's selected private directory; publish a complete file exclusively.
 
@@ -75,7 +80,14 @@ class ExclusiveOutput:
     Never replace an existing name. No automatic directory creation.
     """
     def __init__(self,path):
-        self.path=Path(path)
+        # Check directory-indicating syntax before Path normalization.
+        try:raw_path=os.fspath(path)
+        except TypeError:raise FixtureError("Choose a new WAV output path.") from None
+        require(isinstance(raw_path,str) and bool(raw_path),"Choose a new WAV output path.")
+        syntax=raw_path.replace(os.altsep,os.sep) if os.altsep else raw_path
+        require(syntax.rsplit(os.sep,1)[-1] not in ("",".",".."),
+                "Choose a new WAV file, not directory-indicating path syntax.")
+        self.path=Path(raw_path)
         self.fd=None
         self.initial=None
         self.name=self.path.name
@@ -83,14 +95,14 @@ class ExclusiveOutput:
         require(self.path.suffix.lower()==".wav" and self.name not in (".","..") and
                 all(unicodedata.category(c) not in {"Cc","Cf","Cs","Zl","Zp"} for c in str(self.path)),
                 "Choose a new .wav output path.")
-        require(hasattr(os,"getuid") and all(f in os.supports_dir_fd for f in (os.open,os.stat,os.link,os.unlink)) and
+        require(hasattr(os,"getuid") and all(f in os.supports_dir_fd for f in (os.open,os.stat,os.link,os.unlink,os.access)) and
                 os.stat in os.supports_follow_symlinks and os.link in os.supports_follow_symlinks and
                 hasattr(os,"O_DIRECTORY"),"This helper needs local POSIX directory-descriptor support.")
         try:
             p=self.path.parent
             selected=os.lstat(p)
-            require(stat.S_ISDIR(selected.st_mode) and selected.st_uid==os.getuid() and
-                    selected.st_mode&0o022==0,"Choose an existing owner-controlled, non-symlink output directory.")
+            require(_owner_controlled_writable_directory(selected),
+                    "Choose an existing owner-controlled, writable and searchable non-symlink output directory.")
             self.fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY|getattr(os,"O_NOFOLLOW",0)|getattr(os,"O_CLOEXEC",0))
             self.initial=os.fstat(self.fd)
             require(_same_inode(selected,self.initial),"The selected output directory changed.")
@@ -105,8 +117,12 @@ class ExclusiveOutput:
             raise
     def _check_parent(self):
         p=os.lstat(self.path.parent);now=os.fstat(self.fd)
-        require(stat.S_ISDIR(p.st_mode) and _same_inode(p,self.initial) and _same_inode(now,self.initial) and
-                now.st_uid==os.getuid() and now.st_mode&0o022==0,"The selected output directory changed.")
+        require(stat.S_ISDIR(p.st_mode) and _same_inode(p,self.initial) and _same_inode(now,self.initial),
+                "The selected output directory changed.")
+        require(_owner_controlled_writable_directory(now) and
+                os.access(".",os.W_OK|os.X_OK,dir_fd=self.fd,
+                          effective_ids=os.access in os.supports_effective_ids),
+                "The selected output directory is not writable and searchable.")
     def _require_absent(self):
         try:
             os.stat(self.name,dir_fd=self.fd,follow_symlinks=False)
@@ -172,7 +188,7 @@ def main(argv=None,*,key_reader=None,connection_factory=None,out=None,err=None):
     parser.add_argument("--model",required=True,help="Explicit public versioned synthesis model.")
     parser.add_argument("--voice",required=True,help="Public voice/speaker supported by the supplied model.")
     parser.add_argument("--language",required=True,choices=LANGUAGES,help="Public language code; choose en-IN for the English fixtures.")
-    parser.add_argument("--output",required=True,type=Path,help="New WAV path in an owner-controlled existing directory.")
+    parser.add_argument("--output",required=True,help="New WAV path in an owner-controlled existing directory.")
     parser.add_argument("--send",action="store_true",help="Authorize exactly one request and creation of the selected new output.")
     args=parser.parse_args(argv)
     try:

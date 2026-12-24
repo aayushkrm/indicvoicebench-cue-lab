@@ -18,8 +18,11 @@ Requires Python standard library and Node for the offline test, no account or ne
 python tools/build.py
 python tools/build.py --check
 node tests/test_demo.cjs
+node tests/test_properties.cjs
 python -m unittest discover -s tests -p test_build.py -v
 ~~~
+
+The separate property suite generates 66,920 constructed state checks across each minute of a day in supported clock spellings, deliberate value changes and ambiguity controls, plus all four-digit literal identifiers and digit/leading-zero/format perturbations. It checks arithmetic and notation within the narrow grammar only; it is not a speech benchmark, semantic generalization, or population accuracy result. See tests/property-qa.json for exact generated-case counts.
 
 For an optional local browser check, install Playwright and axe-core in your own development environment and use `node tools/browser_qa.cjs` (set `CHROMIUM_PATH` if needed). The included browser report records checks of invented cases, responsive layout, keyboard and motion, and the input/CSP boundaries; it is not an accessibility certification. The source and HTML are independent and text-only. This is a teaching demo, not a measured benchmark or production service. A repository-wide license has not been selected.
 

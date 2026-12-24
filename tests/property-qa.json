@@ -1,0 +1,23 @@
+{
+  "schema": "cue-lab-constructed-parser-properties/1",
+  "status": "PASS",
+  "scope": "Deterministically generated arithmetic and format cases in fixed authored affirmative contexts, not actual model/speech results, full-sentence semantics, population accuracy or generalization.",
+  "parser_sha256": "afc81bd4b3fcac4e9249b748c956b446eeea3877dba9349f7326300a87f82b3d",
+  "harness_sha256": "4399e8bb3369650e02264e984cbc2a5eb9252f5489a8c8cf9f4150e5f0842d2d",
+  "command": "node tests/test_properties.cjs",
+  "constructed_cases": 66920,
+  "counts": {
+    "clock": {
+      "accept": 8460,
+      "reject": 14400,
+      "abstain": 3060
+    },
+    "identifier": {
+      "accept": 10000,
+      "reject": 21000,
+      "abstain": 10000
+    }
+  },
+  "assertions": "One expected state check for each generated case; decisive cases additionally check matching/not-matching observed value. 66,920 is the case count.",
+  "design": "All 1,440 minute-of-day values, five supported explicit notation variants each with equal, next-minute and opposite-daypart comparisons, plus canonical bare, ambiguous bare and invalid minute controls; all 10,000 four-digit literal digit strings, each with identity, changed value, added leading zero and punctuation controls, plus 1,000 removed leading-zero controls."
+}

@@ -69,7 +69,15 @@ def _file_fingerprint(info):
 def read_owned_wav(path):
     """Read only the selected regular, bounded file; reject observed mutation."""
     try:
-        p = Path(path)
+        # Inspect raw caller syntax before Path can discard trailing directory
+        # separators or a terminal "." component.
+        raw_path = os.fspath(path)
+        require(isinstance(raw_path, str) and bool(raw_path),
+                "Select a WAV file path.")
+        syntax = raw_path.replace(os.altsep, os.sep) if os.altsep else raw_path
+        require(syntax.rsplit(os.sep, 1)[-1] not in ("", ".", ".."),
+                "Select one WAV file, not directory-indicating path syntax.")
+        p = Path(raw_path)
         selected = os.lstat(p)
         require(stat.S_ISREG(selected.st_mode),
                 "Select a regular WAV file, not a symbolic link or special file.")
@@ -92,7 +100,7 @@ def read_owned_wav(path):
                     "The selected file changed during validation.")
         finally:
             os.close(fd)
-    except (OSError, ValueError):
+    except (OSError, ValueError, TypeError):
         raise AdapterError("Cannot safely read the selected WAV.") from None
     validate_pcm_wav(raw)
     return raw
@@ -227,7 +235,7 @@ def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=N
     out = sys.stdout if out is None else out
     err = sys.stderr if err is None else err
     parser = LocalParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("wav", type=Path, help="One short WAV you own or have permission to submit.")
+    parser.add_argument("wav", help="One short WAV you own or have permission to submit.")
     parser.add_argument("--model", required=True, help="Explicit publicly documented model identifier.")
     parser.add_argument("--language", help="Optional publicly documented input-language code.")
     parser.add_argument("--send", action="store_true",

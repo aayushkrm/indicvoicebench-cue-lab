@@ -2,13 +2,14 @@
   "schema": "cue-lab-public-stt-adapter-qa/2",
   "status": "mock transport only; no real service calls or account access",
   "files_sha256": {
-    "README.md": "ad494825db4faf808d19910d8be9666047fd9e457b2e68b873a576669938d5a5",
-    "transcribe.py": "b7d8da3b5c270ed82ae1b139ba61ff1c2c2124c73c07a55bd306ae98a7c6b249",
-    "tests/test_transcribe.py": "6c2f2cc25bb1ed26a37e8df40ba933f4695195aaa550084a4d0bb81559ef31e1"
+    "README.md": "0e7ec6ffae0265b4cb112a1cb7d0821e4e18b4db0da614397cb81c4de07a9bb9",
+    "transcribe.py": "8f8efcc0b02bd276c56d47b00691565dd66e71528f3f42271d672ad76130d13d",
+    "tests/test_transcribe.py": "b8d78348a3c2ef9cb71cc46ed6784d8c52cc002beb04d65a46c33bd15ddf0816"
   },
   "tests": [
     "test_boundary_collision_refused",
     "test_conflicting_response_framing_or_encoding_refused",
+    "test_directory_syntax_refused_before_key",
     "test_dry_run",
     "test_extra_metadata_refused",
     "test_file_replacement_before_open_refused",
@@ -23,18 +24,24 @@
     "test_one_explicit_request",
     "test_path_replacement_after_read_refused",
     "test_pcm_limit_and_integrity",
+    "test_real_http_parser_framing_offline",
     "test_response_key_never_echoed",
     "test_reversible_json_without_extra",
     "test_timeout_no_echo",
     "test_validation_before_key"
   ],
-  "test_count": 20,
+  "test_count": 22,
   "test_failures": 0,
   "offline_cli_entrypoint_verified": true,
   "network": "Production HTTPS constructor patched to fail in unit tests; explicit mock transport only. Actual entry-point local validation and invalid abbreviated flag rejection launched in a minimal key-free process environment. No live request made.",
-  "scope": "Public-docs-only exact user-approved single upload. Tests cover exact consent flag, selected-file identity, detected mutations, bounded response/framing, sanitized errors, no redirect/retry, inert escaped JSON. No raw user files, natural-language model output or real service response. Technical structural test bytes only. No quality/eligibility claim.",
+  "scope": "Public-docs-only exact user-approved single upload. Tests cover exact consent flag, selected-file identity, detected mutations, bounded response/framing, sanitized errors, no redirect/retry, inert escaped JSON. No raw user files, natural-language model output or real service response. Technical structural test bytes only. No quality/eligibility claim. Local file boundary checks include raw directory-indicating path syntax rejection before credential access. Actual stdlib HTTP parsing is tested with in-memory scripted bytes; no network.",
   "public_references": [
     "https://docs.sarvam.ai/api-reference/speech-to-text/transcribe",
     "https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/rest-api"
+  ],
+  "offline_entrypoint_checks": [
+    "local WAV validation",
+    "abbreviated send flag rejected",
+    "directory-indicating syntax rejected"
   ]
 }

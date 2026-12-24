@@ -4,17 +4,21 @@
   "fixture_catalog_sha256": "03258460739c45763039a79f8a4af22259a16589aa35047f7be818d2d89714fe",
   "unchanged_html_sha256": "5ae1d0ffeebd68f68aaceed73af3f971f225d065b460b199101416e5e433ee16",
   "files_sha256": {
-    "README.md": "73e316eb12bcb47c436b30953f91965bb5e22db5ed0db6734b6adb863523efe6",
+    "README.md": "135da467eea644ff5bdd945bed636333bc72b0bd6dd67f37d6f20f7c46938a24",
     "transport.py": "f31c74bd317ebd2029472550f440413f4c975a06bd3696162b50c89a241a3b2c",
-    "fixtures.py": "c84fef618468815dc61c285c7d6ca76ab4e4eba26701735408e603ff56c2379d",
+    "fixtures.py": "c252eb5c4e651e4e0d63facb5420811414d5620663232383ee5e3cb1351dac10",
     "advisory.py": "c5bd705d865f1053cf3989cfa31508052bcfe54b0d6e7d07358d79e5535811ac",
-    "synthesize.py": "1d30df8f108dfaf23624078a774e4fd2365b722d5ecd00093bdae09120db6eab",
-    "tests/test_public_fixture_tools.py": "d6987a57ca2a034832c9e016d9e217262bdab4f27f0865c15472daf2f1ff7fd2"
+    "synthesize.py": "7562e0522334452f90a1004fe48c8211e51d8ab0e35c8af335e6ccc6a339dc3c",
+    "tests/test_public_fixture_tools.py": "a2bf49099c4ab7e3c4884490c9475dcd8b6860b5ac6522fad742740d38337eb2"
   },
   "tests": [
     "test_abbreviated_options_and_arbitrary_url_refused",
+    "test_access_denied_for_writable_metadata_refused_before_key",
     "test_advisory_mock_wire_contract_and_no_label_leak",
     "test_advisory_preview_no_key_no_model_echo",
+    "test_catalog_file_identity_replacement_detected",
+    "test_catalog_mutation_after_read_detected",
+    "test_catalog_symlink_and_special_file_refused_before_open_or_key",
     "test_changed_local_fixture_refused_before_key",
     "test_connection_failure_sanitized",
     "test_endpoint_allowlist",
@@ -27,6 +31,9 @@
     "test_malformed_decisions_rejected",
     "test_malformed_synthesis_responses_never_write",
     "test_no_model_or_voice_defaults",
+    "test_output_directory_syntax_refused_before_key",
+    "test_output_permissions_changed_during_authorized_mock_request",
+    "test_real_http_response_parser_framing_offline",
     "test_review_decision_threshold_and_disagreement",
     "test_sanitized_status_error_no_body_or_retry",
     "test_selected_directory_replaced_during_request_refused",
@@ -35,17 +42,20 @@
     "test_synthesis_mock_wire_and_exact_exclusive_output",
     "test_synthesis_preview_no_key_or_output",
     "test_target_appearing_during_request_not_overwritten",
+    "test_unwritable_or_unsearchable_output_preflight",
     "test_world_writable_or_invalid_path_refused_before_key"
   ],
-  "test_count": 24,
+  "test_count": 32,
   "test_failures": 0,
   "offline_entrypoint_checks": [
     "catalog (six examples)",
     "advisory local preview",
     "synthesis local preview with no output created",
-    "both abbreviated send options rejected in a minimal key-free process"
+    "both abbreviated send options rejected in a minimal key-free process",
+    "synthesis directory syntax rejection",
+    "synthesis unwritable output directory rejection"
   ],
-  "scope": "One selected existing authored pair for advisory, one selected authored reference for optional caller-authorized synthesis. Decision probabilities/top ID and rescaled confidence checked; advisory only and no calibration measured. Returned synthesis bytes must pass local narrow format and exclusive output checks; tests use only technical byte structures with mock response, no recorded or generated speech. No external provider calls, no credentials accessed, no real API success claim.",
+  "scope": "One selected existing authored pair for advisory, one selected authored reference for optional caller-authorized synthesis. Decision probabilities/top ID and rescaled confidence checked; advisory only and no calibration measured. Returned synthesis bytes must pass local narrow format and exclusive output checks; tests use only technical byte structures with mock response, no recorded or generated speech. No external provider calls, no credentials accessed, no real API success claim. Local file boundary checks include raw directory-indicating path syntax rejection, pinned regular catalog identity/special-file safeguards and current output directory writability/searchability before credential access. Actual stdlib HTTP parsing is tested with in-memory scripted bytes; no network.",
   "references": [
     "https://docs.sarvam.ai/api/token-factory/decisions-api",
     "https://docs.sarvam.ai/api/token-factory/models/sarvam-prism",

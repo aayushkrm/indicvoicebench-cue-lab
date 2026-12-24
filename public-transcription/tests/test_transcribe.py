@@ -2,6 +2,7 @@
 from __future__ import annotations
 import contextlib
 import io
+import http.client
 import json
 import os
 from pathlib import Path
@@ -186,6 +187,25 @@ class Tests(unittest.TestCase):
             with self.assertRaisesRegex(t.AdapterError,"changed during validation"):
                 t.read_owned_wav(self.file)
 
+    def test_real_http_parser_framing_offline(self):
+        class MemorySocket:
+            def __init__(self,data):self.data=data
+            def makefile(self,*args,**kwargs):return io.BytesIO(self.data)
+        body=b'{"transcript":"","language_code":null}'
+        def response(headers,payload):
+            raw=b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n"+headers+b"\r\n"+payload
+            r=http.client.HTTPResponse(MemorySocket(raw));r.begin();return r
+        valid=response(b"Transfer-Encoding: chunked\r\n",format(len(body),"x").encode()+b"\r\n"+body+b"\r\n0\r\n\r\n")
+        code,out,err,reads,c,connections=self.invoke(response=valid)
+        self.assertEqual(code,0);self.assertEqual(json.loads(out),{"transcript":"","language_code":None})
+        length=str(len(body)).encode()
+        for headers,payload in (
+            (b"Content-Length: "+length+b"\r\nContent-Length: "+length+b"\r\n",body),
+            (b"Transfer-Encoding: chunked\r\nContent-Length: "+length+b"\r\n",body),
+            (b"Transfer-Encoding: chunked\r\n",b"10\r\n{}")):
+            code,out,err,reads,c,connections=self.invoke(response=response(headers,payload))
+            self.assertEqual(code,2);self.assertEqual(out,"");self.assertTrue(c.closed)
+            self.assertEqual(len(c.calls),1)
     def test_conflicting_response_framing_or_encoding_refused(self):
         for response in (Response(length="20",transfer="chunked"),
                          Response(transfer="gzip"),Response(encoding="gzip"),
@@ -206,6 +226,15 @@ class Tests(unittest.TestCase):
         code,out,err,reads,c,connections=self.invoke(response=res,key="xy")
         self.assertEqual(code,2);self.assertEqual(out,"");self.assertNotIn("xy",err)
 
+    def test_directory_syntax_refused_before_key(self):
+        # argparse must preserve raw syntax rather than silently coerce a
+        # directory-indicating suffix to an existing regular file.
+        for suffix in ("/","/.","//.","/.."):
+            with self.subTest(suffix=suffix):
+                code,out,err,reads,c,connections=self.invoke([str(self.file)+suffix,"--model",MODEL,"--send"])
+                self.assertEqual(code,2);self.assertEqual(out,"")
+                self.assertEqual((reads,connections,c.calls),([],[],[]))
+                self.assertNotIn(str(self.file),err)
     def test_no_endpoint_override_or_model_defaults(self):
         for args in ([str(self.file),"--send"],[str(self.file),"--model",MODEL,"--url","https://invalid.invalid","--send"]):
             stderr=io.StringIO()
