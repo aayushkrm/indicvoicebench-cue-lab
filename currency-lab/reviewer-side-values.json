@@ -1,0 +1,306 @@
+{
+  "schema": "cue-lab-inr-reviewer-side-values/1",
+  "scope": "Fictional policy expected integer minor-unit values, null for unsupported side; not empirical annotations.",
+  "cases": [
+    {
+      "id": "R001",
+      "reference_paise_if_supported": 0,
+      "candidate_paise_if_supported": 0
+    },
+    {
+      "id": "R002",
+      "reference_paise_if_supported": 750,
+      "candidate_paise_if_supported": 750
+    },
+    {
+      "id": "R003",
+      "reference_paise_if_supported": 3,
+      "candidate_paise_if_supported": 3
+    },
+    {
+      "id": "R004",
+      "reference_paise_if_supported": 123456789,
+      "candidate_paise_if_supported": 123456789
+    },
+    {
+      "id": "R005",
+      "reference_paise_if_supported": 9999999999,
+      "candidate_paise_if_supported": 9999999999
+    },
+    {
+      "id": "R006",
+      "reference_paise_if_supported": 99999999999,
+      "candidate_paise_if_supported": 99999999999
+    },
+    {
+      "id": "R007",
+      "reference_paise_if_supported": 98765432,
+      "candidate_paise_if_supported": 98765432
+    },
+    {
+      "id": "R008",
+      "reference_paise_if_supported": 50,
+      "candidate_paise_if_supported": 50
+    },
+    {
+      "id": "R009",
+      "reference_paise_if_supported": 4209,
+      "candidate_paise_if_supported": 4209
+    },
+    {
+      "id": "R010",
+      "reference_paise_if_supported": 1820,
+      "candidate_paise_if_supported": 1820
+    },
+    {
+      "id": "R011",
+      "reference_paise_if_supported": 100,
+      "candidate_paise_if_supported": 100
+    },
+    {
+      "id": "R012",
+      "reference_paise_if_supported": 1,
+      "candidate_paise_if_supported": 1
+    },
+    {
+      "id": "R013",
+      "reference_paise_if_supported": 1200010,
+      "candidate_paise_if_supported": 1200010
+    },
+    {
+      "id": "R014",
+      "reference_paise_if_supported": 385000,
+      "candidate_paise_if_supported": 385000
+    },
+    {
+      "id": "R015",
+      "reference_paise_if_supported": 10000000,
+      "candidate_paise_if_supported": 10000000
+    },
+    {
+      "id": "R016",
+      "reference_paise_if_supported": 501,
+      "candidate_paise_if_supported": 501
+    },
+    {
+      "id": "R017",
+      "reference_paise_if_supported": 750,
+      "candidate_paise_if_supported": 705
+    },
+    {
+      "id": "R018",
+      "reference_paise_if_supported": 3,
+      "candidate_paise_if_supported": 30
+    },
+    {
+      "id": "R019",
+      "reference_paise_if_supported": 12345678,
+      "candidate_paise_if_supported": 1234567
+    },
+    {
+      "id": "R020",
+      "reference_paise_if_supported": 0,
+      "candidate_paise_if_supported": 1
+    },
+    {
+      "id": "R021",
+      "reference_paise_if_supported": 99999999999,
+      "candidate_paise_if_supported": 99999999998
+    },
+    {
+      "id": "R022",
+      "reference_paise_if_supported": 98765,
+      "candidate_paise_if_supported": 98756
+    },
+    {
+      "id": "R023",
+      "reference_paise_if_supported": 1203,
+      "candidate_paise_if_supported": 1230
+    },
+    {
+      "id": "R024",
+      "reference_paise_if_supported": 2001,
+      "candidate_paise_if_supported": 2010
+    },
+    {
+      "id": "R025",
+      "reference_paise_if_supported": 12000050,
+      "candidate_paise_if_supported": 12000005
+    },
+    {
+      "id": "R026",
+      "reference_paise_if_supported": 399,
+      "candidate_paise_if_supported": 400
+    },
+    {
+      "id": "R027",
+      "reference_paise_if_supported": 950000100,
+      "candidate_paise_if_supported": 950001000
+    },
+    {
+      "id": "R028",
+      "reference_paise_if_supported": 520,
+      "candidate_paise_if_supported": 502
+    },
+    {
+      "id": "R029",
+      "reference_paise_if_supported": 90,
+      "candidate_paise_if_supported": 9
+    },
+    {
+      "id": "R030",
+      "reference_paise_if_supported": 10000000000,
+      "candidate_paise_if_supported": 999999900
+    },
+    {
+      "id": "R031",
+      "reference_paise_if_supported": 100,
+      "candidate_paise_if_supported": 200
+    },
+    {
+      "id": "R032",
+      "reference_paise_if_supported": 650012,
+      "candidate_paise_if_supported": 650021
+    },
+    {
+      "id": "R033",
+      "reference_paise_if_supported": 123456700,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R034",
+      "reference_paise_if_supported": 1234567800,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R035",
+      "reference_paise_if_supported": 10000,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R036",
+      "reference_paise_if_supported": 100,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R037",
+      "reference_paise_if_supported": 123,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R038",
+      "reference_paise_if_supported": 50,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R039",
+      "reference_paise_if_supported": 5000,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R040",
+      "reference_paise_if_supported": 99999999999,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R041",
+      "reference_paise_if_supported": 50000,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R042",
+      "reference_paise_if_supported": 50000,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R043",
+      "reference_paise_if_supported": 50000,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R044",
+      "reference_paise_if_supported": 50000,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R045",
+      "reference_paise_if_supported": 50,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R046",
+      "reference_paise_if_supported": 5000,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R047",
+      "reference_paise_if_supported": 5000,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R048",
+      "reference_paise_if_supported": 50000,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R049",
+      "reference_paise_if_supported": 1250,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R050",
+      "reference_paise_if_supported": 1250,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R051",
+      "reference_paise_if_supported": 1200,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R052",
+      "reference_paise_if_supported": 1200,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R053",
+      "reference_paise_if_supported": 5000,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R054",
+      "reference_paise_if_supported": 5000,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R055",
+      "reference_paise_if_supported": 50000,
+      "candidate_paise_if_supported": 50000
+    },
+    {
+      "id": "R056",
+      "reference_paise_if_supported": 5000,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R057",
+      "reference_paise_if_supported": 5000,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R058",
+      "reference_paise_if_supported": 10000000,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R059",
+      "reference_paise_if_supported": 399,
+      "candidate_paise_if_supported": null
+    },
+    {
+      "id": "R060",
+      "reference_paise_if_supported": null,
+      "candidate_paise_if_supported": 5000
+    }
+  ]
+}

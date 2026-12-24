@@ -1,0 +1,706 @@
+{
+  "schema": "cue-lab-inr-development-controls/1",
+  "scope": "Fictional authored policy development fixtures; labels known to implementation author. No actual transcripts or model results.",
+  "cases": [
+    {
+      "id": "D001",
+      "family": "symbol_code",
+      "reference": "The ticket price is ₹83.70.",
+      "candidate": "The ticket price is INR 83.7.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D002",
+      "family": "code_suffix",
+      "reference": "The booking fee is INR 263.",
+      "candidate": "The booking fee is 263 INR.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D003",
+      "family": "indian_grouping",
+      "reference": "The deposit amount is ₹7,32,418.90.",
+      "candidate": "The deposit amount is ₹732418.9.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D004",
+      "family": "western_indian_grouping",
+      "reference": "The ticket price is ₹12,345,678.00.",
+      "candidate": "The ticket price is INR 1,23,45,678.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D005",
+      "family": "one_group_overlap",
+      "reference": "The booking fee is ₹8,613.05.",
+      "candidate": "The booking fee is 8613 Indian rupees and 5 paise.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D006",
+      "family": "integer_suffix",
+      "reference": "The ticket price is ₹602.",
+      "candidate": "The ticket price is 602 Indian rupees.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D007",
+      "family": "singular_component",
+      "reference": "The deposit amount is INR 1.01.",
+      "candidate": "The deposit amount is 1 Indian rupee and 1 paisa.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D008",
+      "family": "explicit_paise_zero_pad",
+      "reference": "The ticket price is ₹33.07.",
+      "candidate": "The ticket price is 33 Indian rupees and 07 paise.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D009",
+      "family": "zero_whole",
+      "reference": "The ticket price is ₹0.",
+      "candidate": "The ticket price is 0 Indian rupees and 00 paise.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D010",
+      "family": "sub_rupee",
+      "reference": "The booking fee is ₹0.09.",
+      "candidate": "The booking fee is 0 Indian rupees and 9 paise.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D011",
+      "family": "decimal_one_digit",
+      "reference": "The ticket price is ₹29.4.",
+      "candidate": "The ticket price is 29 Indian rupees and 40 paise.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D012",
+      "family": "zero_fraction",
+      "reference": "The ticket price is INR 521.00.",
+      "candidate": "The ticket price is ₹ 521.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D013",
+      "family": "devanagari_decimal",
+      "reference": "The ticket price is ₹४२.५०.",
+      "candidate": "The ticket price is 42.5 INR.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D014",
+      "family": "devanagari_grouping",
+      "reference": "The deposit amount is ₹२,४५,६७१.३०.",
+      "candidate": "The deposit amount is INR 245671.3.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D015",
+      "family": "devanagari_explicit",
+      "reference": "The ticket price is ३१२ Indian rupees and ०६ paise.",
+      "candidate": "The ticket price is ₹312.06.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D016",
+      "family": "nbsp",
+      "reference": "The ticket price is INR 560.20.",
+      "candidate": "The ticket price is 560.2 INR.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D017",
+      "family": "nbsp_units",
+      "reference": "The ticket price is 742 Indian rupees and 12 paise.",
+      "candidate": "The ticket price is ₹742.12.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D018",
+      "family": "max_nine_digits",
+      "reference": "The ticket price is ₹999999999.99.",
+      "candidate": "The ticket price is 99,99,99,999 Indian rupees and 99 paise.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D019",
+      "family": "exact_grouped_suffix",
+      "reference": "The booking fee is ₹ 14,60,281.",
+      "candidate": "The booking fee is 1,460,281 Indian rupees.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D020",
+      "family": "plural_spelling_not_label",
+      "reference": "The ticket price is 1 Indian rupees.",
+      "candidate": "The ticket price is ₹1.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D021",
+      "family": "deva_zero",
+      "reference": "The deposit amount is ₹०.०.",
+      "candidate": "The deposit amount is 0 INR.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D022",
+      "family": "one_minor_component",
+      "reference": "The ticket price is ₹18.10.",
+      "candidate": "The ticket price is 18 Indian rupees and 10 paisa.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "D023",
+      "family": "one_paisa",
+      "reference": "The ticket price is ₹68.14.",
+      "candidate": "The ticket price is ₹68.15.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D024",
+      "family": "decimal_position",
+      "reference": "The ticket price is INR 54.7.",
+      "candidate": "The ticket price is INR 54.07.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D025",
+      "family": "missing_paisa",
+      "reference": "The booking fee is ₹91.30.",
+      "candidate": "The booking fee is ₹91.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D026",
+      "family": "whole_digit",
+      "reference": "The ticket price is ₹381.",
+      "candidate": "The ticket price is ₹318.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D027",
+      "family": "grouped_magnitude",
+      "reference": "The ticket price is ₹2,14,080.",
+      "candidate": "The ticket price is ₹21,40,800.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D028",
+      "family": "western_indian_changed",
+      "reference": "The ticket price is ₹3,589,204.12.",
+      "candidate": "The ticket price is ₹35,89,204.21.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D029",
+      "family": "explicit_minor_changed",
+      "reference": "The ticket price is ₹76.01.",
+      "candidate": "The ticket price is 76 Indian rupees and 10 paise.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D030",
+      "family": "explicit_whole_changed",
+      "reference": "The ticket price is ₹971.05.",
+      "candidate": "The ticket price is 917 Indian rupees and 05 paise.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D031",
+      "family": "zero_vs_minor",
+      "reference": "The deposit amount is ₹0.",
+      "candidate": "The deposit amount is ₹0.01.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D032",
+      "family": "deva_one_paisa",
+      "reference": "The ticket price is ₹४८.९२.",
+      "candidate": "The ticket price is ₹48.93.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D033",
+      "family": "deva_whole",
+      "reference": "The ticket price is ₹१०९.",
+      "candidate": "The ticket price is ₹190.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D034",
+      "family": "deva_explicit",
+      "reference": "The ticket price is ७६५ Indian rupees and ४१ paise.",
+      "candidate": "The ticket price is ₹765.14.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D035",
+      "family": "max_minor",
+      "reference": "The ticket price is ₹999999999.99.",
+      "candidate": "The ticket price is ₹999999999.98.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D036",
+      "family": "max_grouped_digit",
+      "reference": "The ticket price is ₹9,99,99,999.",
+      "candidate": "The ticket price is ₹99,99,99,999.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D037",
+      "family": "suffix_currency_change",
+      "reference": "The booking fee is 287.16 INR.",
+      "candidate": "The booking fee is INR 287.61.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D038",
+      "family": "nbsp_change",
+      "reference": "The ticket price is ₹ 42.00.",
+      "candidate": "The ticket price is INR 43.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D039",
+      "family": "plural_not_value",
+      "reference": "The ticket price is 2 Indian rupee.",
+      "candidate": "The ticket price is 1 Indian rupees.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D040",
+      "family": "same_integer_other_fraction",
+      "reference": "The ticket price is 59 Indian rupees and 9 paise.",
+      "candidate": "The ticket price is 59 Indian rupees and 90 paise.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D041",
+      "family": "whole_zero_padding_minor",
+      "reference": "The ticket price is 0 Indian rupees and 09 paise.",
+      "candidate": "The ticket price is 0 Indian rupees and 00 paise.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D042",
+      "family": "decimal_zero_to_one",
+      "reference": "The ticket price is ₹1.00.",
+      "candidate": "The ticket price is ₹1.1.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D043",
+      "family": "currency_prefix_suffix_value",
+      "reference": "The deposit amount is ₹703.34.",
+      "candidate": "The deposit amount is 730.34 INR.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D044",
+      "family": "sub_rupee_boundary",
+      "reference": "The ticket price is ₹0.99.",
+      "candidate": "The ticket price is ₹1.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "D045",
+      "family": "bare_rupee",
+      "reference": "The ticket price is ₹82.",
+      "candidate": "The ticket price is 82 rupees.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D046",
+      "family": "ambiguous_rs",
+      "reference": "The ticket price is ₹82.",
+      "candidate": "The ticket price is Rs. 82.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D047",
+      "family": "wrong_currency",
+      "reference": "The ticket price is ₹82.",
+      "candidate": "The ticket price is USD 82.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D048",
+      "family": "duplicate_currency",
+      "reference": "The ticket price is ₹82.",
+      "candidate": "The ticket price is ₹82 INR.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D049",
+      "family": "missing_currency",
+      "reference": "The ticket price is ₹82.",
+      "candidate": "The ticket price is 82.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D050",
+      "family": "paise_only",
+      "reference": "The ticket price is ₹0.42.",
+      "candidate": "The ticket price is 42 paise.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D051",
+      "family": "missing_code_separator",
+      "reference": "The ticket price is INR 82.",
+      "candidate": "The ticket price is INR82.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D052",
+      "family": "suffix_symbol",
+      "reference": "The ticket price is ₹82.",
+      "candidate": "The ticket price is 82 ₹.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D053",
+      "family": "leading_zero",
+      "reference": "The ticket price is ₹82.",
+      "candidate": "The ticket price is ₹082.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D054",
+      "family": "too_many_digits",
+      "reference": "The ticket price is ₹999999999.99.",
+      "candidate": "The ticket price is ₹1000000000.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D055",
+      "family": "too_precise",
+      "reference": "The ticket price is ₹82.",
+      "candidate": "The ticket price is ₹82.000.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D056",
+      "family": "decimal_without_integer",
+      "reference": "The ticket price is ₹0.50.",
+      "candidate": "The ticket price is ₹.50.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D057",
+      "family": "decimal_without_fraction",
+      "reference": "The ticket price is ₹8.",
+      "candidate": "The ticket price is ₹8..",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D058",
+      "family": "malformed_group",
+      "reference": "The ticket price is ₹123456.",
+      "candidate": "The ticket price is ₹1,234,56.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D059",
+      "family": "malformed_group",
+      "reference": "The ticket price is ₹12345.",
+      "candidate": "The ticket price is ₹12,34,5.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D060",
+      "family": "ambiguous_separator",
+      "reference": "The ticket price is ₹15.50.",
+      "candidate": "The ticket price is ₹15,50.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D061",
+      "family": "space_group",
+      "reference": "The ticket price is ₹2000.",
+      "candidate": "The ticket price is ₹2 000.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D062",
+      "family": "group_leading_zero",
+      "reference": "The ticket price is ₹5300.",
+      "candidate": "The ticket price is ₹05,300.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D063",
+      "family": "negative",
+      "reference": "The ticket price is ₹82.",
+      "candidate": "The ticket price is ₹-82.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D064",
+      "family": "plus",
+      "reference": "The ticket price is ₹82.",
+      "candidate": "The ticket price is ₹+82.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D065",
+      "family": "accounting",
+      "reference": "The ticket price is ₹82.",
+      "candidate": "The ticket price is (₹82).",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D066",
+      "family": "scientific",
+      "reference": "The ticket price is ₹8000.",
+      "candidate": "The ticket price is ₹8e3.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D067",
+      "family": "scale",
+      "reference": "The ticket price is ₹300000.",
+      "candidate": "The ticket price is ₹3 lakh.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D068",
+      "family": "words",
+      "reference": "The ticket price is ₹84.",
+      "candidate": "The ticket price is eighty-four Indian rupees.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D069",
+      "family": "component_overflow",
+      "reference": "The ticket price is ₹84.50.",
+      "candidate": "The ticket price is 83 Indian rupees and 150 paise.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D070",
+      "family": "component_double_fraction",
+      "reference": "The ticket price is ₹84.50.",
+      "candidate": "The ticket price is 84.5 Indian rupees and 0 paise.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D071",
+      "family": "component_decimal",
+      "reference": "The ticket price is ₹84.50.",
+      "candidate": "The ticket price is 84 Indian rupees and 50.0 paise.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D072",
+      "family": "mixed_numeric_scripts",
+      "reference": "The ticket price is ₹123.",
+      "candidate": "The ticket price is ₹१२3.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D073",
+      "family": "mixed_fraction_scripts",
+      "reference": "The ticket price is ₹123.5.",
+      "candidate": "The ticket price is ₹१२३.5.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D074",
+      "family": "mixed_components",
+      "reference": "The ticket price is ₹81.50.",
+      "candidate": "The ticket price is ८१ Indian rupees and 50 paise.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D075",
+      "family": "unsupported_digit_script",
+      "reference": "The ticket price is ₹42.",
+      "candidate": "The ticket price is ₹４２.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D076",
+      "family": "invisible_control",
+      "reference": "The ticket price is ₹42.",
+      "candidate": "The ticket price is ₹4‍2.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D077",
+      "family": "bidi_control",
+      "reference": "The ticket price is ₹42.",
+      "candidate": "The ticket price is ₹‏42.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D078",
+      "family": "repeated_separator",
+      "reference": "The ticket price is ₹42.",
+      "candidate": "The ticket price is INR  42.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D079",
+      "family": "context_change",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The booking fee is ₹29.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D080",
+      "family": "modality",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The ticket price may be ₹29.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D081",
+      "family": "negation",
+      "reference": "The ticket price is not ₹29.",
+      "candidate": "The ticket price is ₹29.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D082",
+      "family": "trailing_context",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The ticket price is ₹29. plus tax",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D083",
+      "family": "trim_forbidden",
+      "reference": "The ticket price is ₹29.",
+      "candidate": " The ticket price is ₹29.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D084",
+      "family": "line_ending",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The ticket price is ₹29.\n",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D085",
+      "family": "missing_period",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The ticket price is ₹29",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D086",
+      "family": "case_sensitive_code",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The ticket price is inr 29.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D087",
+      "family": "reference_unsupported",
+      "reference": "The ticket price is Rs. 29.",
+      "candidate": "The ticket price is ₹29.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D088",
+      "family": "overlength",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The ticket price is ₹99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D089",
+      "family": "unknown_context",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The new ticket price is ₹29.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D090",
+      "family": "ambiguity_word",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The ticket price is about ₹29.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D091",
+      "family": "range",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The ticket price is ₹29–30.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D092",
+      "family": "case_sensitive_unit",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The ticket price is 29 indian rupees.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D093",
+      "family": "unsupported_nbsp_context",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The ticket price is ₹29.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D094",
+      "family": "paired_rupee_integer_leading_zero",
+      "reference": "The ticket price is ₹29.05.",
+      "candidate": "The ticket price is 029 Indian rupees and 05 paise.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D095",
+      "family": "three_paise_digits",
+      "reference": "The ticket price is ₹29.05.",
+      "candidate": "The ticket price is 29 Indian rupees and 005 paise.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D096",
+      "family": "not_strings",
+      "reference": null,
+      "candidate": "The ticket price is ₹29.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D097",
+      "family": "superscript_digits",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The ticket price is ₹²⁹.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D098",
+      "family": "tab_separator",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The ticket price is INR\t29.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D099",
+      "family": "currency_code_spoof",
+      "reference": "The ticket price is ₹29.",
+      "candidate": "The ticket price is ＩＮＲ 29.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "D100",
+      "family": "duplicate_component",
+      "reference": "The ticket price is ₹29.01.",
+      "candidate": "The ticket price is 29 Indian rupees and 1 paise and 0 paise.",
+      "expected": "ABSTAIN"
+    }
+  ]
+}

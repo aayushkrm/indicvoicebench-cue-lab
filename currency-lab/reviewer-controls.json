@@ -1,0 +1,426 @@
+{
+  "schema": "cue-lab-inr-reviewer-controls/1",
+  "scope": "Fictional policy reviewer controls authored before implementation, not seen by implementer before source lock. Now included for reproducible regression replay, not a fresh holdout or real-world data.",
+  "cases": [
+    {
+      "id": "R001",
+      "family": "zero",
+      "reference": "The ticket price is ₹0.",
+      "candidate": "The ticket price is INR 0.00.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R002",
+      "family": "fraction",
+      "reference": "The deposit amount is ₹7.5.",
+      "candidate": "The deposit amount is 7 Indian rupees and 50 paise.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R003",
+      "family": "minor_unit",
+      "reference": "The booking fee is ₹0.03.",
+      "candidate": "The booking fee is 0 Indian rupees and 03 paise.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R004",
+      "family": "grouping",
+      "reference": "The ticket price is INR 12,34,567.89.",
+      "candidate": "The ticket price is 1,234,567.89 INR.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R005",
+      "family": "grouping",
+      "reference": "The deposit amount is ₹9,99,99,999.99.",
+      "candidate": "The deposit amount is 99999999.99 INR.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R006",
+      "family": "digit_bound",
+      "reference": "The booking fee is 999,999,999.99 INR.",
+      "candidate": "The booking fee is ₹99,99,99,999.99.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R007",
+      "family": "devanagari",
+      "reference": "The ticket price is ₹९,८७,६५४.३२.",
+      "candidate": "The ticket price is INR 987654.32.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R008",
+      "family": "devanagari",
+      "reference": "The deposit amount is ₹०.५.",
+      "candidate": "The deposit amount is ० Indian rupees and ५० paise.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R009",
+      "family": "space",
+      "reference": "The booking fee is INR 42.09.",
+      "candidate": "The booking fee is 42 Indian rupees and 9 paise.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R010",
+      "family": "space",
+      "reference": "The ticket price is 18.20 INR.",
+      "candidate": "The ticket price is ₹18.2.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R011",
+      "family": "plurality",
+      "reference": "The deposit amount is 1 Indian rupees.",
+      "candidate": "The deposit amount is ₹1.0.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R012",
+      "family": "minor_unit",
+      "reference": "The booking fee is 0 Indian rupee and 1 paisa.",
+      "candidate": "The booking fee is INR 0.01.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R013",
+      "family": "grouping",
+      "reference": "The ticket price is ₹ 12,000.1.",
+      "candidate": "The ticket price is 12000.10 INR.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R014",
+      "family": "devanagari",
+      "reference": "The deposit amount is ₹३,८५०.",
+      "candidate": "The deposit amount is ३,८५० Indian rupees and ०० paise.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R015",
+      "family": "grouping",
+      "reference": "The booking fee is ₹1,00,000.",
+      "candidate": "The booking fee is 100,000 INR.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R016",
+      "family": "minor_unit",
+      "reference": "The ticket price is ₹5.01.",
+      "candidate": "The ticket price is 5 Indian rupee and 01 paisa.",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "R017",
+      "family": "fraction",
+      "reference": "The deposit amount is ₹7.5.",
+      "candidate": "The deposit amount is INR 7.05.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R018",
+      "family": "minor_unit",
+      "reference": "The booking fee is ₹0.03.",
+      "candidate": "The booking fee is 0 Indian rupees and 30 paise.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R019",
+      "family": "grouping",
+      "reference": "The ticket price is ₹1,23,456.78.",
+      "candidate": "The ticket price is 12,345.67 INR.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R020",
+      "family": "zero",
+      "reference": "The deposit amount is INR 0.00.",
+      "candidate": "The deposit amount is ₹0.01.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R021",
+      "family": "digit_bound",
+      "reference": "The booking fee is ₹99,99,99,999.99.",
+      "candidate": "The booking fee is 999999999.98 INR.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R022",
+      "family": "devanagari",
+      "reference": "The ticket price is ₹९८७.६५.",
+      "candidate": "The ticket price is 987.56 INR.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R023",
+      "family": "devanagari",
+      "reference": "The deposit amount is १२ Indian rupees and ०३ paise.",
+      "candidate": "The deposit amount is ₹१२.३०.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R024",
+      "family": "space",
+      "reference": "The booking fee is INR 20.01.",
+      "candidate": "The booking fee is 20.10 INR.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R025",
+      "family": "grouping",
+      "reference": "The ticket price is ₹1,20,000.50.",
+      "candidate": "The ticket price is 120,000.05 INR.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R026",
+      "family": "minor_unit",
+      "reference": "The deposit amount is 3 Indian rupees and 99 paise.",
+      "candidate": "The deposit amount is ₹4.00.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R027",
+      "family": "grouping",
+      "reference": "The booking fee is ₹95,00,001.",
+      "candidate": "The booking fee is 9,500,010 INR.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R028",
+      "family": "fraction",
+      "reference": "The ticket price is 5.2 Indian rupees.",
+      "candidate": "The ticket price is 5 Indian rupees and 2 paise.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R029",
+      "family": "zero",
+      "reference": "The deposit amount is ₹0.9.",
+      "candidate": "The deposit amount is 0 Indian rupee and 09 paise.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R030",
+      "family": "digit_bound",
+      "reference": "The booking fee is ₹100,000,000.",
+      "candidate": "The booking fee is 99,99,999 INR.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R031",
+      "family": "plurality",
+      "reference": "The ticket price is 1 Indian rupee.",
+      "candidate": "The ticket price is 2 Indian rupee.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R032",
+      "family": "devanagari",
+      "reference": "The deposit amount is ₹६,५००.१२.",
+      "candidate": "The deposit amount is INR 6,500.21.",
+      "expected": "REJECT"
+    },
+    {
+      "id": "R033",
+      "family": "bad_grouping",
+      "reference": "The ticket price is ₹1234567.",
+      "candidate": "The ticket price is ₹12,345,67.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R034",
+      "family": "bad_grouping",
+      "reference": "The deposit amount is ₹12345678.",
+      "candidate": "The deposit amount is 123,45,678 INR.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R035",
+      "family": "leading_zero",
+      "reference": "The booking fee is ₹100.",
+      "candidate": "The booking fee is INR 0,100.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R036",
+      "family": "leading_zero",
+      "reference": "The ticket price is ₹1.00.",
+      "candidate": "The ticket price is ₹01.00.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R037",
+      "family": "excess_precision",
+      "reference": "The deposit amount is ₹1.23.",
+      "candidate": "The deposit amount is ₹1.234.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R038",
+      "family": "missing_major",
+      "reference": "The booking fee is ₹0.50.",
+      "candidate": "The booking fee is ₹.50.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R039",
+      "family": "precision",
+      "reference": "The ticket price is ₹50.",
+      "candidate": "The ticket price is ₹50.0.0.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R040",
+      "family": "digit_cap",
+      "reference": "The deposit amount is ₹999999999.99.",
+      "candidate": "The deposit amount is INR 1000000000.00.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R041",
+      "family": "unsupported_currency",
+      "reference": "The booking fee is ₹500.",
+      "candidate": "The booking fee is Rs. 500.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R042",
+      "family": "unsupported_currency",
+      "reference": "The ticket price is ₹500.",
+      "candidate": "The ticket price is 500 rupees.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R043",
+      "family": "unsupported_currency",
+      "reference": "The deposit amount is ₹500.",
+      "candidate": "The deposit amount is USD 500.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R044",
+      "family": "duplicate_currency",
+      "reference": "The booking fee is ₹500.",
+      "candidate": "The booking fee is INR ₹500.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R045",
+      "family": "paise_only",
+      "reference": "The ticket price is ₹0.50.",
+      "candidate": "The ticket price is 50 paise.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R046",
+      "family": "negative_accounting",
+      "reference": "The deposit amount is ₹50.",
+      "candidate": "The deposit amount is -₹50.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R047",
+      "family": "negative_accounting",
+      "reference": "The booking fee is ₹50.",
+      "candidate": "The booking fee is (INR 50).",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R048",
+      "family": "unsupported_suffix",
+      "reference": "The ticket price is ₹500.",
+      "candidate": "The ticket price is ₹500/-.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R049",
+      "family": "mixed_script",
+      "reference": "The deposit amount is ₹१२.५०.",
+      "candidate": "The deposit amount is ₹१२.50.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R050",
+      "family": "mixed_script",
+      "reference": "The booking fee is ₹१२.५०.",
+      "candidate": "The booking fee is १२ Indian rupees and 50 paise.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R051",
+      "family": "other_script",
+      "reference": "The ticket price is ₹12.",
+      "candidate": "The ticket price is ₹١٢.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R052",
+      "family": "confusable",
+      "reference": "The deposit amount is ₹12.",
+      "candidate": "The deposit amount is ₹１２.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R053",
+      "family": "bad_space",
+      "reference": "The booking fee is ₹50.",
+      "candidate": "The booking fee is INR  50.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R054",
+      "family": "control",
+      "reference": "The ticket price is ₹50.",
+      "candidate": "The ticket price is ₹​50.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R055",
+      "family": "context_change",
+      "reference": "The deposit amount is ₹500.",
+      "candidate": "The booking fee is ₹500.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R056",
+      "family": "case_change",
+      "reference": "The booking fee is ₹50.",
+      "candidate": "the booking fee is ₹50.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R057",
+      "family": "qualifier",
+      "reference": "The ticket price is ₹50.",
+      "candidate": "The ticket price is about ₹50.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R058",
+      "family": "scale",
+      "reference": "The deposit amount is ₹1,00,000.",
+      "candidate": "The deposit amount is INR 1 lakh.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R059",
+      "family": "minor_unit",
+      "reference": "The booking fee is ₹3.99.",
+      "candidate": "The booking fee is 3 Indian rupees and 100 paise.",
+      "expected": "ABSTAIN"
+    },
+    {
+      "id": "R060",
+      "family": "unsupported_reference",
+      "reference": "The ticket price is 50.",
+      "candidate": "The ticket price is ₹50.",
+      "expected": "ABSTAIN"
+    }
+  ]
+}

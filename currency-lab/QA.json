@@ -1,0 +1,98 @@
+{
+  "adaptations": "Comparator docstring only; evaluator decision/aggregation function exact; local CLI I/O adapter separately hardened for regular file/path identity and exclusive complete report publication. Development metadata neutralized; reviewer metadata and row IDs neutralized, exact inputs/labels and side values preserved. No comparison logic, label, or frozen decision result changed.",
+  "audio_files": 0,
+  "cli_example_verified": "Same fixed invented ticket-price context, exact 23456780 integer paise, ACCEPT. Both documented evaluator commands passed as local regression replay.",
+  "comparator_functional_body_sha256": "ed9d228cfd1027209a8414aa7a902cde8847c31a9434cfb785587ea5ac2bcfa1",
+  "comparator_functional_body_unchanged_from_pre_review_implementation": true,
+  "constructed_arithmetic_assertions": 60654,
+  "development_controls": {
+    "abstain_count": 56,
+    "decisive_count": 44,
+    "determinate_abstentions": 0,
+    "false_decisive_count": 0,
+    "label_agreement_count": 100,
+    "matrix_expected_to_actual": {
+      "ABSTAIN": {
+        "ABSTAIN": 56,
+        "ACCEPT": 0,
+        "REJECT": 0
+      },
+      "ACCEPT": {
+        "ABSTAIN": 0,
+        "ACCEPT": 22,
+        "REJECT": 0
+      },
+      "REJECT": {
+        "ABSTAIN": 0,
+        "ACCEPT": 0,
+        "REJECT": 22
+      }
+    },
+    "n": 100
+  },
+  "files_sha256": {
+    "POLICY.md": "6884c1a0ebbd0e4ed9eb4b6b6123c2fee657d603853e19e5a115604ddfb97a4b",
+    "README.md": "b3df8630610adf1cc3d9b57572c486a59340bc83756d162cb1a717dc31ef322f",
+    "development-controls.json": "79a47471b4b7087c502cd6e466da32ec45daf13655116c3645ff64b911d47133",
+    "evaluate_controls.py": "f7b10d311f9f26e4f56e5d36ab6f99384d6b20abfa76b8f2f7c32bde83174926",
+    "inr_comparator.py": "270385a1a870a0bc56d2018a4baee4fe14e8633bf8a38c852ba4c42a9884b733",
+    "local_io.py": "a9c59a7af5da294e111a51b7a97c20442df717bb9f559d859f3cf64caeb9e596",
+    "reviewer-controls.json": "0f26179f7f8d6781ff073da525d45e8db047f6325e843de845eb069895da765a",
+    "reviewer-side-values.json": "ac13879cf9bc59796457eb3c7443f7b41b754734e68296ca49496cb89bb50929",
+    "test_inr_comparator.py": "c2febb3ccd6958b1643c32e2df1f3aed6dc3278fdb89f864d6489d17c539a97a",
+    "test_local_io.py": "5b729a136e3515630b680abacad659e9f9a29260c7235bf0dfca38fe731df816",
+    "test_reviewer_regression.py": "64c9557d1b3046a7ca43caccc01ee3f905bd09487e689c017488c0a167c0e4fd"
+  },
+  "local_file_boundary_test_methods": 23,
+  "local_io_regressions": {
+    "complete_report_mode": "0600",
+    "direct_symlink_and_fifo_refused": true,
+    "existing_target_and_late_collision_never_replaced": true,
+    "malformed_input_errors_do_not_echo_path_or_data": true,
+    "nonblocking_regular_file_identity_and_size_validation": true,
+    "owner_controlled_output_directory_pinned": true,
+    "posix_requirements_explicit": true,
+    "raw_directory_path_syntax_refused": true,
+    "simulated_failure_no_incomplete_target": true,
+    "temporary_file_cleanup_checked": true
+  },
+  "network_requests_for_currency_module": 0,
+  "provider_calls": 0,
+  "regression_report_bytes_unchanged_after_io_hardening": {
+    "development_sha256": "a5c06f5901bd24d682cc7576ffdb33b4c055d07561675bde66fa259b23861298",
+    "reviewer_sha256": "23018817bd97f8e27a12c3e8832c4a3a9194603ec225bdd4a5109ea073cc8102"
+  },
+  "reviewer_regression_controls": {
+    "abstain_count": 28,
+    "decisive_count": 32,
+    "determinate_abstentions": 0,
+    "false_decisive_count": 0,
+    "label_agreement_count": 60,
+    "matrix_expected_to_actual": {
+      "ABSTAIN": {
+        "ABSTAIN": 28,
+        "ACCEPT": 0,
+        "REJECT": 0
+      },
+      "ACCEPT": {
+        "ABSTAIN": 0,
+        "ACCEPT": 16,
+        "REJECT": 0
+      },
+      "REJECT": {
+        "ABSTAIN": 0,
+        "ACCEPT": 0,
+        "REJECT": 16
+      }
+    },
+    "n": 60
+  },
+  "reviewer_side_annotation_matches": {
+    "supported_exact_minor_units": 93,
+    "unsupported_null": 27
+  },
+  "schema": "cue-lab-inr-qa/1",
+  "scope": "Invented policy controls and generated exact arithmetic/format tests only. Previously frozen fictional reviewer controls are now visible regression replay; not a new holdout, empirical speech, linguistic or financial validity.",
+  "test_failures": 0,
+  "unit_test_methods": 54
+}
