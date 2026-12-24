@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An invented text-only demonstration of typed time and code comparison."><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>IndicVoiceBench · Cue Lab</title><style>:root{--paper:#f3f0e8;--surface:#fcfaf4;--ink:#152c33;--muted:#52656c;--line:#c8c9bf;--dark:#132b32;--lime:#d5f488;--amber:#f6cd78;--red:#ff9a85;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--display:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}button,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #246d91;outline-offset:4px}a{color:inherit}h1,h2,h3,p{margin:0}.container{width:min(1360px,calc(100% - clamp(32px,6vw,104px)));margin-inline:auto}.skip{position:absolute;left:-9999px;background:white;padding:8px;z-index:10}.skip:focus{left:8px}header{border-bottom:1px solid var(--line)}.topbar{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;line-height:1}.glyph{width:34px;height:34px;border-radius:7px;background:var(--dark);display:grid;place-items:center}.glyph svg{width:25px;height:25px}.brand-text{font:800 22px/1 var(--display);letter-spacing:-.065em}.brand-text small{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.09em;color:var(--muted);margin-top:3px}.topnav{display:flex;align-items:center;gap:21px;font-size:13px;font-weight:650}.topnav a{text-decoration:none}.topnav a:hover{text-decoration:underline}.tag{font:650 10px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid #96a49e;border-radius:4px;padding:7px 9px;color:#34524f;white-space:nowrap}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:24px;align-items:end;padding:36px 0 29px}.eyebrow{font:650 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}h1{font-family:var(--display);font-size:clamp(48px,6.6vw,92px);line-height:.94;letter-spacing:-.082em;margin:11px 0 0}h1 em{font-family:Georgia,serif;font-weight:400;color:#3e635b;letter-spacing:-.08em}.hero-aside{border-left:2px solid var(--ink);padding-left:18px;font-size:15px;color:var(--muted);max-width:400px}.hero-aside strong{color:var(--ink);display:block;font-size:15px;margin-bottom:5px}.lab{display:grid;grid-template-columns: minmax(170px,.65fr) minmax(0,1.65fr) minmax(260px,1fr);gap:15px;align-items:stretch}.rail,.editor,.decision{min-width:0;border-radius:9px;border:1px solid var(--line);background:var(--surface);padding:16px}.rail h2{font:750 19px/1.15 var(--display);letter-spacing:-.05em;margin:8px 0 13px}.example-list{display:grid;gap:6px}.scenario{display:grid;grid-template-columns:24px 1fr auto;align-items:center;text-align:left;gap:6px;width:100%;border:1px solid #c4c8bf;border-radius:6px;background:#f5f4eb;padding:12px 8px;min-height:49px;transition:background .2s,transform .2s}.scenario:hover{transform:translateY(-1px)}.scenario[aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark)}.scenario-index,.scenario-kind{font:650 10px var(--mono);letter-spacing:.03em;opacity:.8}.scenario-title{font-weight:750;font-size:12px;line-height:1.2}.rail-foot{border-top:1px solid var(--line);margin-top:15px;padding-top:13px;font-size:12px;color:var(--muted)}.rail-foot b{font-size:18px;color:var(--ink);letter-spacing:-.04em}.editor{padding:20px;display:flex;flex-direction:column;gap:16px}.editor-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.editor h2{font:750 25px/1.05 var(--display);letter-spacing:-.05em;margin-top:6px}.field-tag{font:650 10px var(--mono);text-transform:uppercase;padding:6px 9px;border:1px solid #c3cfc3;border-radius:4px;background:#edf2e3;white-space:nowrap}.reference{border:1px solid #becabf;padding:14px;border-radius:7px;background:#edf2e5;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}.reference p{font-size:14px;color:#415650;margin-top:4px}.cue{font:750 clamp(34px,3.1vw,45px)/1 var(--display);letter-spacing:-.075em;color:#274d40}.candidate-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}.candidate-label label{font-weight:750;font-size:13px}.quiet-btn{border:none;background:none;color:#395b54;text-decoration:underline;font-size:12px;padding:4px}.candidate{display:block;width:100%;resize:vertical;min-height:98px;border:1px solid #9aaea0;border-radius:7px;background:white;padding:14px;color:var(--ink);font-size:18px;line-height:1.4;font-weight:550}.presets{display:flex;gap:7px;flex-wrap:wrap}.preset{border:1px solid #a7b6a6;background:#fffefa;border-radius:6px;padding:9px 11px;font-size:12px;font-weight:700;min-height:42px}.preset[aria-pressed=true]{background:#e0ead3;border-color:#64825d}.preset:hover{background:#edf2e5}.hint{font-size:12px;line-height:1.5;color:var(--muted)}.decision{background:var(--dark);color:#f7f6ee;border-color:var(--dark);padding:19px;display:flex;flex-direction:column;gap:14px;--status:var(--lime)}.decision[data-state=reject]{--status:var(--red)}.decision[data-state=abstain]{--status:var(--amber)}.decision .eyebrow{color:#b8c9c3}.decision-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.signal{height:11px;width:11px;border-radius:50%;background:var(--status);box-shadow:0 0 0 4px #ffffff12}.stateword{font:800 clamp(42px,4.2vw,62px)/.95 var(--display);letter-spacing:-.075em;color:var(--status);margin-top:4px;transition:color .25s}.state-desc{font-size:15px;font-weight:700;color:#e9fff3;margin-top:8px}.reason{color:#cbdad5;font-size:13px;min-height:42px}.trace{position:relative;display:grid;gap:7px}.trace-row{position:relative;isolation:isolate;display:grid;grid-template-columns:24px 1fr;gap:8px;border:1px solid #617874;border-radius:6px;background:#203d42;padding:9px;overflow:hidden}.trace-row:before{content:"";position:absolute;inset:0;background:var(--status);opacity:0;transform:translateX(-100%);z-index:-1}.trace.pulse .trace-row:before{animation:traceSweep .58s ease-out both}.trace.pulse .trace-row:nth-child(2):before{animation-delay:.18s}.trace.pulse .trace-row:nth-child(3):before{animation-delay:.34s}@keyframes traceSweep{0%{transform:translateX(-100%);opacity:0}50%{opacity:.20}100%{transform:translateX(100%);opacity:0}}.trace-step{font:700 11px var(--mono);color:var(--status);margin-top:2px}.trace-row p{font-size:10px;letter-spacing:.08em;color:#c1d2cc;text-transform:uppercase}.trace-row b{display:block;font-size:13px;line-height:1.25;margin-top:3px;color:white;overflow-wrap:anywhere}.trace-pair{display:flex;gap:11px;align-items:center;flex-wrap:wrap}.trace-pair span{font-size:12px;color:#ecf4ed}.trace-pair b{display:inline;color:white}.replay{border:1px solid #78948d;background:transparent;color:#eff8f1;border-radius:6px;padding:9px 12px;min-height:42px;font-size:13px;font-weight:680;margin-top:auto;text-align:left}.replay:hover{background:#2d484b}.boundary{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0 0}.boundary article{border-top:1px solid var(--line);padding-top:13px;display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:start}.boundary .eyebrow{color:#38584d}.boundary strong{font-size:13px;display:block}.boundary p{color:var(--muted);font-size:12px}.method{border-top:1px solid var(--line);margin:28px 0 0;padding-top:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}.method article h2{font:750 23px/1.1 var(--display);letter-spacing:-.05em;margin:8px 0}.method p{font-size:13px;color:var(--muted);max-width:44ch}.footer{border-top:1px solid var(--line);margin-top:23px;padding:14px 0 20px;display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted)}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:1050px){.lab{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.rail{grid-column:1/-1}.example-list{grid-template-columns:repeat(6,minmax(0,1fr))}.scenario{grid-template-columns:1fr;gap:5px;text-align:left}.scenario-kind{display:none}.rail h2{margin-bottom:9px}.rail-foot{margin-top:9px;padding-top:7px}.rail-foot b{font-size:15px}.hero{padding-top:26px}.hero-aside{font-size:14px}}@media(max-width:680px){.container{width:calc(100% - 28px)}.topbar{min-height:64px;gap:8px}.brand-text{font-size:19px}.brand-text small{font-size:8px}.topnav a{display:none}.tag{font-size:9px;padding:5px}.glyph{width:30px;height:30px}.hero{grid-template-columns:1fr;gap:13px;padding:27px 0 20px}.hero h1{font-size:clamp(42px,10vw,59px)}.hero-aside{max-width:none;font-size:13px;padding-left:12px}.lab{grid-template-columns:1fr;gap:11px}.rail,.editor,.decision{padding:14px}.example-list{grid-template-columns:repeat(3,minmax(0,1fr))}.scenario{padding:8px;min-height:54px}.rail-foot{font-size:11px}.editor{gap:12px}.editor h2{font-size:23px}.reference{padding:11px}.reference p{font-size:12px}.cue{font-size:34px}.candidate{font-size:16px;min-height:90px;padding:11px}.preset{padding:8px;flex:1}.decision{gap:10px}.stateword{font-size:52px}.reason{min-height:0}.trace-row{padding:10px}.boundary,.method{grid-template-columns:1fr;gap:12px}.boundary article{grid-template-columns:1fr;gap:3px}.method{margin-top:22px}.footer{flex-wrap:wrap}.field-tag{font-size:9px}}@media(max-width:350px){.brand-text{font-size:16px}.brand-text small{letter-spacing:.04em}.tag{font-size:8px}.candidate-label{align-items:flex-start}.presets{display:grid;grid-template-columns:1fr}.reference{grid-template-columns:1fr}.cue{font-size:32px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><a class="skip" href="#main">Skip to lab</a>
+<header><div class="container topbar"><div class="brand"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 29 29" fill="none"><path d="M5 15h5l3-8 4 15 3-7h4" stroke="#d5f488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="brand-text">IndicVoiceBench<small> / CUE LAB</small></div></div><nav class="topnav" aria-label="Page sections"><a href="#lab">Explore</a><a href="#method">Method</a><span class="tag">Synthetic text only</span></nav></div></header>
+<main id="main" class="container" tabindex="-1"><section class="hero" aria-labelledby="headline"><div><span class="eyebrow">One field. Three outcomes.</span><h1 id="headline">Meaning, <em>not surface.</em></h1></div><div class="hero-aside"><strong>Does a different written form preserve the crucial detail?</strong>Try a time or access code in a fixed, affirmative invented context. The lab accepts a matching typed value, rejects a different value, and abstains when it cannot compare safely.</div></section>
+<section class="lab" id="lab" aria-label="Interactive typed text comparison">
+ <aside class="rail"><span class="eyebrow">Choose an authored example</span><h2>Meaning-critical fields</h2><div class="example-list" id="examples" aria-label="Example scenarios"></div><div class="rail-foot"><b id="fixture-count">18</b> constructed controls<br><span>No recorded speech or model outputs.</span></div></aside>
+ <section class="editor" aria-labelledby="scenario-title">
+  <div class="editor-head"><div><span class="eyebrow" id="slot-label">Example 01</span><h2 id="scenario-title">Gallery shutters</h2></div><span class="field-tag" id="field-name">Clock time</span></div>
+  <div class="reference"><div><span class="eyebrow">01 / Intended text</span><p id="reference-text"></p></div><b class="cue" id="cue-value" aria-label="Stipulated typed value"></b></div>
+  <div><div class="candidate-label"><label for="candidate">02 / Compare a candidate text</label><button type="button" class="quiet-btn" id="reset">Reset example</button></div><textarea id="candidate" maxlength="480" class="candidate" aria-describedby="candidate-note" spellcheck="false"></textarea></div>
+  <div class="presets" aria-label="Authored candidate variants"><button type="button" class="preset" data-preset="accept">Equivalent surface</button><button type="button" class="preset" data-preset="reject">Different value</button><button type="button" class="preset" data-preset="abstain">Ambiguous case</button></div>
+  <p class="hint" id="candidate-note">Edit the candidate freely or switch fixtures. The reference context is fixed. This checks one typed text field, not overall sentence meaning or what a listener heard.</p>
+ </section>
+ <section class="decision" id="decision" data-state="accept" aria-labelledby="state-word"><div class="decision-head"><span class="eyebrow">03 / Decision</span><span class="signal" aria-hidden="true"></span></div><div><h2 class="stateword" id="state-word">Accept</h2><p class="state-desc" id="state-desc">Same typed field</p></div><p class="reason" id="reason-detail"></p><div id="trace" class="trace" aria-label="Decision trace"><div class="trace-row"><span class="trace-step">01</span><div><p>Type</p><b id="field-trace"></b></div></div><div class="trace-row"><span class="trace-step">02</span><div><p>Read the field</p><div class="trace-pair"><span>Ref <b id="reference-trace"></b></span><span>Candidate <b id="candidate-trace"></b></span></div></div></div><div class="trace-row"><span class="trace-step">03</span><div><p>Compare</p><b id="compare-trace"></b></div></div></div><button type="button" class="replay" id="replay">Replay explanation ↗</button><div class="visually-hidden" id="live-state" role="status" aria-live="polite"></div></section>
+</section>
+<section class="boundary" aria-label="Evidence boundary"><article><span class="eyebrow">WHAT IS HERE</span><div><strong id="fixture-closure">Authored illustration controls</strong><p>Use these intentionally constructed cases to inspect arithmetic and conservative decisions, not to estimate a model's performance.</p></div></article><article><span class="eyebrow">WHAT IS NOT HERE</span><div><strong>No acoustic or comparative quality result.</strong><p>No recorded speech or measured model results are embedded. Human perception and full sentence meaning remain separate questions.</p></div></article></section>
+<section class="method" id="method" aria-label="Research method"><article><span class="eyebrow">01 · Type first</span><h2>Not all numbers agree.</h2><p>A clock value has hour and minute semantics. An identifier retains literal digits and leading zeros. One global numeric cleanup would be unsafe.</p></article><article><span class="eyebrow">02 · Preserve ambiguity</span><h2>Abstain is an answer.</h2><p>Missing AM/PM, changed event context, competing tokens, or unsupported forms remain unresolved. No fuzzy correction is inferred.</p></article><article><span class="eyebrow">03 · Evidence discipline</span><h2>Separate text from speech.</h2><p>This is a source-only interface for invented written examples. Any future measured work would need separately defined evidence and independently reviewed observations.</p></article></section>
+<footer class="footer"><span>IndicVoiceBench / Independent text-field illustration</span><span>LOCAL · INVENTED TEXT · NO MEASURED RESULTS</span></footer>
+</main><script type="application/json" id="example-data">{"schema":"cue-lab-synthetic/1","status":"authored invented text examples only","examples":[{"id":"clock-a","number":"01","kind":"clock","title":"Gallery shutters","cue":"21:46","reference":"The gallery shutters lock at 21:46.","candidates":{"accept":"The gallery shutters lock at 9:46 PM.","reject":"The gallery shutters lock at 9:47 PM.","abstain":"The gallery shutters lock at 9:46."}},{"id":"clock-b","number":"02","kind":"clock","title":"Dock beacon","cue":"03:57","reference":"The dock beacon glows at 03:57.","candidates":{"accept":"The dock beacon glows at 3:57 AM.","reject":"The dock beacon glows at 3:57 PM.","abstain":"The dock beacon glows around 03:57."}},{"id":"clock-c","number":"03","kind":"clock","title":"Ticket kiosk","cue":"14:22","reference":"The ticket kiosk opens at 14:22.","candidates":{"accept":"The ticket kiosk opens at 14.22.","reject":"The ticket kiosk opens at 14:23.","abstain":"The ticket kiosk opens after 14:22."}},{"id":"code-a","number":"04","kind":"identifier","title":"Parcel locker","cue":"0048","reference":"The parcel locker PIN is 0048.","candidates":{"accept":"The parcel locker PIN is 0048.","reject":"The parcel locker PIN is 48.","abstain":"The parcel locker PIN is 00.48."}},{"id":"code-b","number":"05","kind":"identifier","title":"Studio check-in","cue":"7305","reference":"The studio check-in code is 7305.","candidates":{"accept":"The studio check-in code is 7305.","reject":"The studio check-in code is 7350.","abstain":"The studio check-in code is 7305 or 7350."}},{"id":"code-c","number":"06","kind":"identifier","title":"Tool cabinet","cue":"0009","reference":"The tool cabinet token is 0009.","candidates":{"accept":"The tool cabinet token is 0009.","reject":"The tool cabinet token is 0090.","abstain":"The tool cabinet token is possibly 0009."}}]}</script><script>/* A deliberately narrow, standalone synthetic text-field illustration.
+   General clock notation and literal code handling; not speech analysis. */
+(function(root) {
+  "use strict";
+  const checkToken = (value) => typeof value === "string" && /^[0-9]{1,32}$/.test(value);
+  const reject = (reason, observed, detail) => ({state:"reject",reason,observed,detail});
+  const abstain = (reason, observed=null, detail="") => ({state:"abstain",reason,observed,detail});
+  const accept = (observed,detail) => ({state:"accept",reason:"same-value",observed,detail});
+  const uncertain = /\b(?:about|around|approximately|possibly|maybe|or|before|after|until|between|not|by)\b/i;
+  function clean(text) {
+    if(typeof text!=="string"||!text.trim()||text.length>480||/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/.test(text)) return null;
+    const t=text.trim().replace(/ +/g," ");
+    return /[?!]|\.\.$/.test(t)?null:t.replace(/\.$/,"").trim();
+  }
+  function clockValue(token,meridiem) {
+    const m=token.match(/^([0-9]{1,2})[:.]([0-9]{2})$/);
+    if(!m)return {reason:"unsupported-form",detail:"The illustration needs digits in an hour:minute or hour.minute token."};
+    const h=Number(m[1]),min=Number(m[2]);
+    if(h>23||min>59)return {reason:"invalid-range",detail:"The token is outside the valid clock-hour or minute range."};
+    if(meridiem) {
+      if(h<1||h>12)return {reason:"conflicting-notation",detail:"AM/PM conflicts with the supplied hour."};
+      return {value:String(h%12+(meridiem.toLowerCase().startsWith("p")?12:0)).padStart(2,"0")+":"+m[2],detail:"Explicit AM or PM resolves the written hour."};
+    }
+    if(h===0||h>12||(m[1].length===2&&m[1][0]==="0"&&token.includes(":")))return {value:String(h).padStart(2,"0")+":"+m[2],detail:"The written clock token is unambiguous in this narrow grammar."};
+    return {reason:"missing-daypart",detail:"A bare twelve-hour-compatible time can refer to either half of the day."};
+  }
+  function readClock(text) {
+    const x=text.match(/^(.+?) at ([0-9]{1,2}[:.][0-9]{2})(?:\s*([ap]\.?m\.?))?$/i);
+    if(!x)return {reason:"unsupported-relation",detail:"The illustration accepts one exact 'at' time, not a different or uncertain relation."};
+    if(/[0-9]/.test(x[1]))return {reason:"extra-number",detail:"A second numeric field makes this narrow comparison uncertain."};
+    return {...clockValue(x[2],x[3]),context:x[1].toLowerCase()};
+  }
+  function readCode(text) {
+    const x=text.match(/^(.+?\b(?:code|pin|token) is) ([0-9]{1,32})$/i);
+    if(!x)return {reason:"not-literal-code",detail:"A literal digit sequence is required; punctuation and leading zeroes cannot be normalized away."};
+    if(/[0-9]/.test(x[1]))return {reason:"extra-number",detail:"This narrow comparison does not support a second numeric field."};
+    return {value:x[2],context:x[1].toLowerCase(),detail:"A code is a literal sequence, not a numeric quantity."};
+  }
+  function compare(kind,reference,candidate,stipulatedCue) {
+    if(kind!=="clock"&&kind!=="identifier")return abstain("unsupported-type",null,"Only these two illustrated field types are recognized.");
+    const ref=clean(reference),cand=clean(candidate);
+    if(!ref||!cand)return abstain("invalid-text",null,"Enter one plain declarative text example.");
+    if(uncertain.test(ref)||uncertain.test(cand))return abstain("uncertain-relation",null,"An uncertain, qualified, negated, or competing relation needs review.");
+    const read=kind==="clock"?readClock:readCode,r=read(ref),c=read(cand);
+    if(!r.value||r.value!==stipulatedCue||(kind==="identifier"&&!checkToken(stipulatedCue)))return abstain("reference-not-resolved",null,"The illustrated reference cannot be verified under the field grammar.");
+    if(!c.value)return abstain(c.reason,null,c.detail);
+    if(r.context!==c.context)return abstain("context-changed",c.value,"Text outside the typed field differs. This narrow checker cannot decide general meaning.");
+    if(r.value===c.value)return accept(c.value,c.detail);
+    return reject("different-value",c.value,c.detail);
+  }
+  const API={compare};
+  if(typeof module!=="undefined"&&module.exports)module.exports=API;else root.CueLab=API;
+})(globalThis);
+</script><script>(() => {
+  "use strict";
+  const $=s=>document.querySelector(s),data=JSON.parse($("#example-data").textContent),examples=data.examples;
+  const title={accept:"Accept",reject:"Reject",abstain:"Abstain"};
+  const descriptions={accept:"Same typed field",reject:"Typed value differs",abstain:"Not safely resolved"};
+  const typeLabels={clock:"Clock time",identifier:"Literal code"};
+  let selected=0,selectedPreset="accept";
+  function scenario() {return examples[selected];}
+  function replay() {
+    const t=$("#trace"); t.classList.remove("pulse");
+    void t.offsetWidth;
+    t.classList.add("pulse");
+  }
+  function update(animate=true) {
+    const s=scenario(),result=CueLab.compare(s.kind,s.reference,$("#candidate").value,s.cue);
+    $("#decision").dataset.state=result.state;
+    $("#state-word").textContent=title[result.state];
+    $("#state-desc").textContent=descriptions[result.state];
+    $("#reason-detail").textContent=result.detail;
+    $("#field-trace").textContent=typeLabels[s.kind];
+    $("#reference-trace").textContent=s.cue;
+    $("#candidate-trace").textContent=result.observed??"Unresolved";
+    $("#compare-trace").textContent=result.state==="accept"?"Values agree":result.state==="reject"?"Values differ":"Needs review";
+    $("#live-state").textContent=title[result.state]+". "+result.detail;
+    $("#decision").setAttribute("aria-label","Decision: "+title[result.state]+", "+descriptions[result.state]);
+    if(animate)replay();
+  }
+  function loadPreset(k) {
+    selectedPreset=k;
+    $("#candidate").value=scenario().candidates[k];
+    for(const b of document.querySelectorAll("[data-preset]"))b.setAttribute("aria-pressed",String(b.dataset.preset===k));
+    update();
+  }
+  function loadScenario(i) {
+    selected=i;
+    const s=scenario();
+    $("#scenario-title").textContent=s.title;
+    $("#field-name").textContent=typeLabels[s.kind];
+    $("#reference-text").textContent=s.reference;
+    $("#cue-value").textContent=s.cue;
+    $("#slot-label").textContent="Example "+s.number+" / "+String(examples.length).padStart(2,"0");
+    for(const b of document.querySelectorAll("[data-example]"))b.setAttribute("aria-pressed",String(Number(b.dataset.example)===i));
+    loadPreset("accept");
+  }
+  const list=$("#examples");
+  examples.forEach((s,i)=>{
+    const b=document.createElement("button");b.type="button";b.dataset.example=String(i);b.className="scenario";
+    const n=document.createElement("span");n.className="scenario-index";n.textContent=s.number;
+    const t=document.createElement("span");t.className="scenario-title";t.textContent=s.title;
+    const k=document.createElement("span");k.className="scenario-kind";k.textContent=s.kind==="clock"?"TIME":"CODE";
+    b.append(n,t,k);b.addEventListener("click",()=>loadScenario(i));list.append(b);
+  });
+  for(const b of document.querySelectorAll("[data-preset]"))b.addEventListener("click",()=>loadPreset(b.dataset.preset));
+  $("#candidate").addEventListener("input",()=>{selectedPreset=null;for(const b of document.querySelectorAll("[data-preset]"))b.setAttribute("aria-pressed","false");update()});
+  $("#replay").addEventListener("click",replay);
+  $("#reset").addEventListener("click",()=>loadPreset("accept"));
+  // Source-only authored-control closure for the illustrative coverage strip.
+  // No accuracy or performance claim: these are constructed examples.
+  let n=0,pass=0;
+  for(const s of examples)for(const [label,text] of Object.entries(s.candidates)){n++;if(CueLab.compare(s.kind,s.reference,text,s.cue).state===label)pass++}
+  $("#fixture-count").textContent=String(n);$("#fixture-closure").textContent=pass+"/"+n+" authored cases match their illustration labels";
+  loadScenario(0);
+})();
+</script></body></html>

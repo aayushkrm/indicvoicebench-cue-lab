@@ -1,0 +1,84 @@
+{
+  "schema": "cue-lab-synthetic/1",
+  "status": "authored invented text examples only",
+  "examples": [
+    {
+      "id": "clock-a",
+      "number": "01",
+      "kind": "clock",
+      "title": "Gallery shutters",
+      "cue": "21:46",
+      "reference": "The gallery shutters lock at 21:46.",
+      "candidates": {
+        "accept": "The gallery shutters lock at 9:46 PM.",
+        "reject": "The gallery shutters lock at 9:47 PM.",
+        "abstain": "The gallery shutters lock at 9:46."
+      }
+    },
+    {
+      "id": "clock-b",
+      "number": "02",
+      "kind": "clock",
+      "title": "Dock beacon",
+      "cue": "03:57",
+      "reference": "The dock beacon glows at 03:57.",
+      "candidates": {
+        "accept": "The dock beacon glows at 3:57 AM.",
+        "reject": "The dock beacon glows at 3:57 PM.",
+        "abstain": "The dock beacon glows around 03:57."
+      }
+    },
+    {
+      "id": "clock-c",
+      "number": "03",
+      "kind": "clock",
+      "title": "Ticket kiosk",
+      "cue": "14:22",
+      "reference": "The ticket kiosk opens at 14:22.",
+      "candidates": {
+        "accept": "The ticket kiosk opens at 14.22.",
+        "reject": "The ticket kiosk opens at 14:23.",
+        "abstain": "The ticket kiosk opens after 14:22."
+      }
+    },
+    {
+      "id": "code-a",
+      "number": "04",
+      "kind": "identifier",
+      "title": "Parcel locker",
+      "cue": "0048",
+      "reference": "The parcel locker PIN is 0048.",
+      "candidates": {
+        "accept": "The parcel locker PIN is 0048.",
+        "reject": "The parcel locker PIN is 48.",
+        "abstain": "The parcel locker PIN is 00.48."
+      }
+    },
+    {
+      "id": "code-b",
+      "number": "05",
+      "kind": "identifier",
+      "title": "Studio check-in",
+      "cue": "7305",
+      "reference": "The studio check-in code is 7305.",
+      "candidates": {
+        "accept": "The studio check-in code is 7305.",
+        "reject": "The studio check-in code is 7350.",
+        "abstain": "The studio check-in code is 7305 or 7350."
+      }
+    },
+    {
+      "id": "code-c",
+      "number": "06",
+      "kind": "identifier",
+      "title": "Tool cabinet",
+      "cue": "0009",
+      "reference": "The tool cabinet token is 0009.",
+      "candidates": {
+        "accept": "The tool cabinet token is 0009.",
+        "reject": "The tool cabinet token is 0090.",
+        "abstain": "The tool cabinet token is possibly 0009."
+      }
+    }
+  ]
+}

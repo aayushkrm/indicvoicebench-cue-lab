@@ -1,0 +1,35 @@
+{
+  "schema": "cue-lab-public-stt-adapter-qa/1",
+  "status": "mock transport only; no real service calls or account access",
+  "files_sha256": {
+    "README.md": "805407e96dad127c39cf8b15ba58c4c63a4e24a11aaeef699ba70bccae2d353c",
+    "transcribe.py": "bb40851b616fde9d6ba2a77e6be2cad1f6b0c56dd6f254db16d0fd0b60ea67f3",
+    "tests/test_transcribe.py": "050a5ac0010c0d01851a129cf7a95cfa4d801eac3330c5ddc6205a0d7d496182"
+  },
+  "tests": [
+    "test_boundary_collision_refused",
+    "test_dry_run",
+    "test_extra_metadata_refused",
+    "test_malformed_response",
+    "test_no_endpoint_override_or_model_defaults",
+    "test_no_redirect_or_error_body_or_retry",
+    "test_nonfile_or_symlink",
+    "test_omitted_language",
+    "test_one_explicit_request",
+    "test_pcm_limit_and_integrity",
+    "test_response_key_never_echoed",
+    "test_reversible_json_without_extra",
+    "test_timeout_no_echo",
+    "test_validation_before_key"
+  ],
+  "test_count": 14,
+  "test_failures": 0,
+  "clean_extraction_repeat_verified": true,
+  "offline_cli_entrypoint_verified": true,
+  "network": "Production HTTPS constructor patched to fail in test suite; explicit mocked transport only. Entry-point dry-run launched with a minimal key-free process environment. No live request made.",
+  "scope": "Public-docs-only single user-approved upload, no defaults or batch, no raw file or natural-language transcript in artifact. Technical zero-sample PCM byte fixture only in tests. No claims about service response or competition qualification.",
+  "public_references": [
+    "https://docs.sarvam.ai/api-reference/speech-to-text/transcribe",
+    "https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/rest-api"
+  ]
+}

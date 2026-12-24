@@ -1,0 +1,64 @@
+{
+  "schema": "cue-lab-source-only-browser-proof/1",
+  "status": "authored invented text demo only",
+  "html_sha256": "d0a86d7474de3c543c986390c73041a96b8629b7fb5d0405c8a43a5dd30fa3dd",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 960,
+      "overflow": false,
+      "all18FixtureUI": true,
+      "animationObserved": true
+    },
+    {
+      "width": 1024,
+      "height": 800,
+      "overflow": false,
+      "all18FixtureUI": true,
+      "animationObserved": true
+    },
+    {
+      "width": 768,
+      "height": 960,
+      "overflow": false,
+      "all18FixtureUI": true,
+      "animationObserved": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "all18FixtureUI": true,
+      "animationObserved": true
+    },
+    {
+      "width": 320,
+      "height": 760,
+      "overflow": false,
+      "all18FixtureUI": true,
+      "animationObserved": true
+    }
+  ],
+  "axe": {
+    "accept-1440": [],
+    "abstain-1440": [],
+    "accept-390": [],
+    "abstain-390": []
+  },
+  "network_requests": [],
+  "page_errors": [],
+  "reduced_motion": true,
+  "browser": "131.0.6778.0",
+  "visible_trace_animation": true,
+  "fixture_ui_checks": 90,
+  "created_by_merge_of_exact_individual_viewport_proofs": {
+    "1440": "2c28ad7e263289650bd4051ca5e06fb337be53f499baaa1bc2f66385cabb1b6f",
+    "1024": "d58dccc31e12eaac780ef87ca2be05c834aa5213edcfbe50f235d0d22a7f4566",
+    "768": "bd51a9f5e109e398f44f8caa20fe937ef8cc777a13e4e07041e7251aaa1c88d6",
+    "390": "7cb1ac12075236c445c4c8d3dc35cb14a41baf8e129309213575d81efdcc2f3c",
+    "320": "4c922965b1a81ca889a09bf56662e2c0e410f3a4908eb0d9deb2a8cbd752a097"
+  },
+  "workflows": [
+    "Six authored scenario buttons then three variants each at five widths; direct candidate edit and reset; keyboard replay and reduced-motion verification. No recordings or observed outputs."
+  ]
+}
