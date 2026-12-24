@@ -67,4 +67,35 @@
   for(const s of examples)for(const [label,text] of Object.entries(s.candidates)){n++;if(CueLab.compare(s.kind,s.reference,text,s.cue).state===label)pass++}
   $("#fixture-count").textContent=String(n);$("#fixture-closure").textContent=pass+"/"+n+" authored cases match their illustration labels";
   loadScenario(0);
+  // Separate local walkthrough. Only authored static DOM sections are
+  // selected: no API, key, file, audio or network operation.
+  const flowButtons=[...document.querySelectorAll("[data-workflow-stage]")],
+        flowPanels=flowButtons.map(b=>document.getElementById(b.getAttribute("aria-controls"))),
+        runner=$("#workflow-runner");
+  runner.dataset.enhanced="true";
+  let activeStage=-1;
+  function selectStage(index,announce=true) {
+    if(!Number.isInteger(index)||index<0||index>=flowButtons.length||index===activeStage)return;
+    activeStage=index;runner.dataset.stage=String(index);
+    $("#workflow-position").textContent=String(index+1).padStart(2,"0")+" / 03";
+    flowButtons.forEach((b,i)=>{
+      b.setAttribute("aria-pressed",String(i===index));
+      flowPanels[i].hidden=i!==index;
+      flowPanels[i].classList.toggle("is-active",i===index);
+    });
+    if(announce)$("#workflow-status").textContent="Stage "+(index+1)+" of 3: "+flowButtons[index].querySelector(".step-title").textContent;
+  }
+  flowButtons.forEach((b,i)=>{
+    b.disabled=false;
+    b.addEventListener("click",()=>selectStage(i));
+    b.addEventListener("keydown",e=>{
+      let next=null;
+      if(e.key==="ArrowRight"||e.key==="ArrowDown")next=(i+1)%flowButtons.length;
+      else if(e.key==="ArrowLeft"||e.key==="ArrowUp")next=(i-1+flowButtons.length)%flowButtons.length;
+      else if(e.key==="Home")next=0;
+      else if(e.key==="End")next=flowButtons.length-1;
+      if(next!==null){e.preventDefault();flowButtons[next].focus();selectStage(next);}
+    });
+  });
+  selectStage(0,false);
 })();

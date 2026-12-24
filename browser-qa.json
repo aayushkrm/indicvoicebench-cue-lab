@@ -1,7 +1,7 @@
 {
-  "schema": "cue-lab-source-only-browser-proof/2",
-  "status": "authored invented text UI and technical regression controls only",
-  "html_sha256": "5ae1d0ffeebd68f68aaceed73af3f971f225d065b460b199101416e5e433ee16",
+  "schema": "cue-lab-source-only-browser-proof/3",
+  "status": "authored invented text UI and technical workflow regression controls only",
+  "html_sha256": "651eeffecdf86e9e9bf363cd7961903941c6b5385e88faaadfb793b6491f899c",
   "browser": "131.0.6778.0",
   "axe_version": "4.10.3",
   "viewports": [
@@ -19,6 +19,19 @@
       "trace_motion_observed": true,
       "dark_focus_color": "rgb(213, 244, 136)",
       "unapproved_inline_script_blocked": true,
+      "workflow_stage_checks": 3,
+      "workflow_exact_external_links": 6,
+      "workflow_no_audio_or_credentials": true,
+      "workflow_keyboard_navigation": true,
+      "workflow_progress_samples": [
+        0.3333,
+        0.4744,
+        0.6191,
+        0.6578,
+        0.6667
+      ],
+      "workflow_motion_observed": true,
+      "workflow_lab_unchanged": true,
       "external_request_count": 0,
       "page_error_count": 0
     },
@@ -36,6 +49,19 @@
       "trace_motion_observed": true,
       "dark_focus_color": "rgb(213, 244, 136)",
       "unapproved_inline_script_blocked": true,
+      "workflow_stage_checks": 3,
+      "workflow_exact_external_links": 6,
+      "workflow_no_audio_or_credentials": true,
+      "workflow_keyboard_navigation": true,
+      "workflow_progress_samples": [
+        0.3333,
+        0.4745,
+        0.61,
+        0.6578,
+        0.6667
+      ],
+      "workflow_motion_observed": true,
+      "workflow_lab_unchanged": true,
       "external_request_count": 0,
       "page_error_count": 0
     },
@@ -53,6 +79,19 @@
       "trace_motion_observed": true,
       "dark_focus_color": "rgb(213, 244, 136)",
       "unapproved_inline_script_blocked": true,
+      "workflow_stage_checks": 3,
+      "workflow_exact_external_links": 6,
+      "workflow_no_audio_or_credentials": true,
+      "workflow_keyboard_navigation": true,
+      "workflow_progress_samples": [
+        0.3333,
+        0.5041,
+        0.6191,
+        0.6596,
+        0.6667
+      ],
+      "workflow_motion_observed": true,
+      "workflow_lab_unchanged": true,
       "external_request_count": 0,
       "page_error_count": 0
     },
@@ -70,6 +109,19 @@
       "trace_motion_observed": true,
       "dark_focus_color": "rgb(213, 244, 136)",
       "unapproved_inline_script_blocked": true,
+      "workflow_stage_checks": 3,
+      "workflow_exact_external_links": 6,
+      "workflow_no_audio_or_credentials": true,
+      "workflow_keyboard_navigation": true,
+      "workflow_progress_samples": [
+        0.3333,
+        0.4744,
+        0.6191,
+        0.6578,
+        0.6666
+      ],
+      "workflow_motion_observed": true,
+      "workflow_lab_unchanged": true,
       "external_request_count": 0,
       "page_error_count": 0
     },
@@ -87,6 +139,19 @@
       "trace_motion_observed": true,
       "dark_focus_color": "rgb(213, 244, 136)",
       "unapproved_inline_script_blocked": true,
+      "workflow_stage_checks": 3,
+      "workflow_exact_external_links": 6,
+      "workflow_no_audio_or_credentials": true,
+      "workflow_keyboard_navigation": true,
+      "workflow_progress_samples": [
+        0.3333,
+        0.5041,
+        0.6191,
+        0.6596,
+        0.6666
+      ],
+      "workflow_motion_observed": true,
+      "workflow_lab_unchanged": true,
       "external_request_count": 0,
       "page_error_count": 0
     },
@@ -104,6 +169,19 @@
       "trace_motion_observed": true,
       "dark_focus_color": "rgb(213, 244, 136)",
       "unapproved_inline_script_blocked": true,
+      "workflow_stage_checks": 3,
+      "workflow_exact_external_links": 6,
+      "workflow_no_audio_or_credentials": true,
+      "workflow_keyboard_navigation": true,
+      "workflow_progress_samples": [
+        0.3333,
+        0.5041,
+        0.6191,
+        0.6596,
+        0.6666
+      ],
+      "workflow_motion_observed": true,
+      "workflow_lab_unchanged": true,
       "external_request_count": 0,
       "page_error_count": 0
     },
@@ -121,6 +199,19 @@
       "trace_motion_observed": true,
       "dark_focus_color": "rgb(213, 244, 136)",
       "unapproved_inline_script_blocked": true,
+      "workflow_stage_checks": 3,
+      "workflow_exact_external_links": 6,
+      "workflow_no_audio_or_credentials": true,
+      "workflow_keyboard_navigation": true,
+      "workflow_progress_samples": [
+        0.3333,
+        0.5041,
+        0.6191,
+        0.6596,
+        0.6667
+      ],
+      "workflow_motion_observed": true,
+      "workflow_lab_unchanged": true,
       "external_request_count": 0,
       "page_error_count": 0
     },
@@ -138,6 +229,19 @@
       "trace_motion_observed": true,
       "dark_focus_color": "rgb(213, 244, 136)",
       "unapproved_inline_script_blocked": true,
+      "workflow_stage_checks": 3,
+      "workflow_exact_external_links": 6,
+      "workflow_no_audio_or_credentials": true,
+      "workflow_keyboard_navigation": true,
+      "workflow_progress_samples": [
+        0.3333,
+        0.5041,
+        0.6191,
+        0.6596,
+        0.6666
+      ],
+      "workflow_motion_observed": true,
+      "workflow_lab_unchanged": true,
       "external_request_count": 0,
       "page_error_count": 0
     },
@@ -155,6 +259,19 @@
       "trace_motion_observed": true,
       "dark_focus_color": "rgb(213, 244, 136)",
       "unapproved_inline_script_blocked": true,
+      "workflow_stage_checks": 3,
+      "workflow_exact_external_links": 6,
+      "workflow_no_audio_or_credentials": true,
+      "workflow_keyboard_navigation": true,
+      "workflow_progress_samples": [
+        0.3333,
+        0.5041,
+        0.619,
+        0.6595,
+        0.6666
+      ],
+      "workflow_motion_observed": true,
+      "workflow_lab_unchanged": true,
       "external_request_count": 0,
       "page_error_count": 0
     }
@@ -163,31 +280,43 @@
     "accept-1440": [],
     "reject-1440": [],
     "abstain-1440": [],
+    "workflow-1-1440": [],
+    "workflow-2-1440": [],
+    "workflow-3-1440": [],
     "accept-390": [],
     "reject-390": [],
     "abstain-390": [],
+    "workflow-1-390": [],
+    "workflow-2-390": [],
+    "workflow-3-390": [],
     "accept-320": [],
     "reject-320": [],
-    "abstain-320": []
+    "abstain-320": [],
+    "workflow-1-320": [],
+    "workflow-2-320": [],
+    "workflow-3-320": []
   },
   "external_request_count": 0,
   "page_error_count": 0,
   "reduced_motion": true,
-  "no_js": "unevaluated status and explicit notice",
+  "no_js": "unevaluated lab; explicit notice; all three static workflow panels and links visible; stage controls disabled",
   "fixture_ui_checks": 162,
+  "workflow_stage_checks": 27,
+  "workflow_external_link_checks": 54,
   "individual_viewport_proof_sha256": {
-    "1440": "853c633630c2cc578c48bdc06459d9fbe214c6d3c270ab755dd2d8644e3238a6",
-    "1051": "0aa1d11b80be00d15fc2ec0e250d5650b034f9dac1d09bcb4769d124c38a15e1",
-    "1024": "c33bf6ca978e7f3b239c08e676e4833567caa0babbc3d58aef2ba65b49ea3b86",
-    "768": "518e6704430a8a2cbc85fcb119692ca5f83d75ff89c45de816bae759d02a7ddb",
-    "681": "eba873ec2596b138f28753187a9dd9603e4b793a641ac2957ebca7c5867c00fc",
-    "680": "2ad2a90b5afc65d6ef570a8d24514487fcda9d271312b2de12ce46dae40a1aea",
-    "390": "d0b520f7fb1381d05f909cef92523fd28cc3533fc4c496209b218fa83ca5b65f",
-    "320": "e36ef22660784588a84ae9f02bce183b3eddfb9ed50f956e9f8ff7991e604c24",
-    "280": "4ae9031be49727d9e9a406eaf46f1366bd77fb4a335be82dea2593abf0a8ceb7"
+    "1440": "953599d2dfe3edc2809494840a3dc3aed13c790a1f0bd584baf62729ef9d748b",
+    "1051": "8e2e6705a1343fb46944ce0a41d296b83516bec7c79e5a2ee29d4b94942c2f1e",
+    "1024": "4c121374bcdcb40dcbaf6f932d0a0091ba11e0edc61a2de04f28dffb533153de",
+    "768": "7b6fb3b3040502d5d1fcc904d2152b43b2c8aa8e6ed2faa0483d6842805d1cd0",
+    "681": "d00e2f2d8fcb01a50a1e941aaea66db266926ee1f77a0318b1d1b406b1515771",
+    "680": "e0ef8824a94641351ef0db8c366a534eafb23cbdcd5079ec2ea1fa1f5ec1b0d2",
+    "390": "ad0cd9059925905fdbb058b25e4115f69f4780c1a7dcad926e43a246aadf84fb",
+    "320": "5695b52ed5e6e8a6162ada0e2f3a046922156cf412a1441105bcfbc4e3745bbc",
+    "280": "e081d74debd4bd142980b1cccbb8af8ded6dbca24921bbcf955cb46a468e2ff2"
   },
   "workflows": [
-    "All 18 fixed authored controls at every viewport, untruncated overlong input with abstention, Unicode line guard, inert markup, keyboard activation, mobile decision jump, actual trace motion, hashed CSP blocks unapproved inline script, visible keyboard focus; no external requests or service calls."
+    "All 18 fixed authored controls at every viewport, untruncated overlong input with abstention, Unicode line guard, inert markup, keyboard activation, mobile decision jump, actual trace motion, hashed CSP blocks unapproved inline script, visible keyboard focus; no external requests or service calls.",
+    "Workflow: 3 stages per viewport, explicit external guide/documentation destinations inspected but not opened, local navigation and keyboard activation, actual progress motion, reduced-motion and static no-JS fallback, no audio/credential/upload controls and no changes to the lab decision."
   ],
-  "limitations": "Local Chromium check at selected viewport sizes; automated axe scans of selected states, not a full accessibility certification; no speech, real service data or measured model results."
+  "limitations": "Local Chromium check at selected viewport sizes with automated axe scans of selected states; not a complete accessibility certification. Authored text and mock-only optional CLI guides, no audio, provider requests, live model responses or measured results. External guide/documentation links verified as exact destinations without opening them."
 }

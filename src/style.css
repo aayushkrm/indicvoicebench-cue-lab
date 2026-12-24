@@ -33,3 +33,63 @@
   .decision-shortcut:hover{text-decoration:underline}
 }
 @media(max-width:350px){.topbar{gap:1px 6px}.brand{gap:7px}.topnav{gap:13px}.decision-shortcut{font-size:11px}}
+
+/* Integrated source-only workflow: a visual reading path, never a service UI. */
+.local-note{display:flex;align-items:flex-start;gap:7px;margin-top:12px;color:#315b4b;font-size:12px;font-weight:700;line-height:1.35}
+.local-note>span,.advisory-boundary>span{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#64825d;margin-top:5px}
+#workflow{scroll-margin-top:14px}
+#workflow:focus-visible{outline:3px solid #246d91;outline-offset:4px}
+.workflow{border-top:1px solid var(--line);margin-top:29px;padding-top:25px}
+.workflow-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px, .44fr);gap:32px;align-items:end;margin-bottom:18px}
+.workflow-head h2{font:750 clamp(31px,3.6vw,49px)/1.02 var(--display);letter-spacing:-.062em;margin:7px 0 9px}
+.workflow-head h2 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.06em;color:#3e635b}
+.workflow-head>div:first-child p{font-size:14px;color:var(--muted);max-width:68ch}
+.workflow-scope{border-left:2px solid #68856d;padding:2px 0 2px 15px}
+.workflow-scope strong{display:block;font-size:15px;margin-top:4px;color:var(--ink)}
+.workflow-scope p{font-size:12px;line-height:1.5;color:var(--muted);margin-top:4px}
+.workflow-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.43fr);gap:15px;align-items:stretch}
+.workflow-runner,.workflow-advisory{min-width:0;border:1px solid var(--line);border-radius:9px;padding:19px;background:var(--surface)}
+.workflow-runner-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.workflow-runner-head h3{font:750 23px/1.1 var(--display);letter-spacing:-.045em;margin-top:4px}
+.workflow-position{font:700 12px/1 var(--mono);color:#426358;letter-spacing:.12em;white-space:nowrap;border:1px solid #bdcdbd;background:#edf2e5;border-radius:4px;padding:8px 9px}
+.workflow-track{height:4px;border-radius:3px;overflow:hidden;background:#d9ded0;margin:17px 0 10px}
+.workflow-progress{display:block;height:100%;width:33.333%;background:#3b6a51;border-radius:3px;transition:width .55s cubic-bezier(.22,.8,.26,1)}
+.workflow-runner[data-stage="1"] .workflow-progress{width:66.666%}
+.workflow-runner[data-stage="2"] .workflow-progress{width:100%}
+.workflow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}
+.workflow-steps li{min-width:0}
+.workflow-step{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;position:relative;width:100%;min-height:117px;padding:11px 10px;border:1px solid #c4c8bf;border-radius:6px;background:#f5f4eb;color:var(--ink);transition:background .25s,border-color .25s,transform .2s}
+.workflow-step:hover:not(:disabled){transform:translateY(-2px);border-color:#68856d}
+.workflow-step[aria-pressed=true]{background:#e6eddc;border-color:#68856d;box-shadow:inset 0 3px #50745b}
+.workflow-step:disabled{cursor:default}
+.step-no{font:650 10px/1.2 var(--mono);letter-spacing:.09em;color:#426358}
+.step-title{font:750 17px/1.08 var(--display);letter-spacing:-.035em}
+.step-summary{color:var(--muted);font-size:12px;line-height:1.25}
+.step-badge{margin-top:auto;font:650 9px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#3d5e51}
+.workflow-panels{margin-top:13px;border-top:1px solid var(--line)}
+.workflow-panel{display:grid;gap:6px;padding-top:15px}
+.workflow-panel[hidden]{display:none}
+.workflow-panel.is-active{animation:workflowReveal .42s cubic-bezier(.22,.8,.26,1) both}
+@keyframes workflowReveal{from{opacity:.42;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.workflow-runner:not([data-enhanced=true]) .workflow-panel+.workflow-panel{margin-top:13px;border-top:1px solid var(--line)}
+.panel-kicker{font:650 10px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#426358}
+.workflow-panel h4{font:750 22px/1.13 var(--display);letter-spacing:-.045em;margin:0;color:var(--ink)}
+.workflow-panel p{font-size:13px;color:var(--muted);max-width:75ch;line-height:1.52}
+.workflow-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:5px}
+.workflow-links a,.advisory-links a{display:inline-flex;min-height:44px;align-items:center;gap:5px;color:#315b4b;font-size:12px;font-weight:700;text-underline-offset:3px}
+.workflow-links .flow-primary{border:1px solid #a8b8a3;border-radius:5px;background:#e7efdd;text-decoration:none;padding:8px 12px}
+.workflow-links .flow-primary:hover{background:#dbe8cf;border-color:#68856d}
+.flow-local{font:600 10px/1.45 var(--mono);color:var(--muted);letter-spacing:.03em}
+.workflow-advisory{display:flex;flex-direction:column;gap:11px;background:#e9eee4;border-color:#baccba}
+.workflow-advisory h3{font:750 32px/.98 var(--display);letter-spacing:-.06em;color:#274d40}
+.advisory-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:10px 0;border-block:1px solid #bccab9}
+.advisory-flow>span:not(.advisory-arrow){font-weight:750;font-size:12px;line-height:1.2;color:#254b3e}
+.advisory-arrow{font:700 18px/1 var(--display);color:#50745b}
+.workflow-advisory p{font-size:13px;line-height:1.5;color:#435c50}
+.advisory-boundary{display:flex;align-items:flex-start;gap:7px;font-size:12px;font-weight:750;color:#315b4b}
+.advisory-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:auto}
+.advisory-links a{min-height:34px}
+@media(max-width:1050px){.workflow-head{gap:20px}.workflow-runner,.workflow-advisory{padding:15px}.workflow-layout{grid-template-columns:minmax(0,1fr) minmax(230px,.42fr)}.step-title{font-size:15px}.workflow-step{padding:10px 9px}}
+@media(max-width:800px){.workflow-layout{grid-template-columns:1fr}.workflow-advisory{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 16px;align-items:start}.workflow-advisory>.eyebrow,.workflow-advisory h3,.advisory-flow{grid-column:1}.workflow-advisory p{grid-column:2;grid-row:1/4}.advisory-boundary{grid-column:1}.advisory-links{grid-column:2;margin-top:0}.workflow-advisory h3{font-size:29px}}
+@media(max-width:680px){.local-note{font-size:11px;margin-top:8px}.workflow{margin-top:22px;padding-top:19px}.workflow-head{grid-template-columns:1fr;gap:12px;margin-bottom:14px}.workflow-head h2{font-size:36px}.workflow-head>div:first-child p{font-size:13px}.workflow-scope{padding-left:12px}.workflow-runner,.workflow-advisory{padding:14px}.workflow-runner-head h3{font-size:21px}.workflow-position{font-size:10px;padding:6px}.workflow-track{margin-top:12px}.workflow-steps{gap:5px}.workflow-step{min-height:117px;gap:5px;padding:9px 7px}.step-title{font-size:13px}.step-summary{font-size:11px}.step-badge{font-size:8px}.workflow-panel h4{font-size:21px}.workflow-links{gap:0 12px}.workflow-links a{min-height:44px}.workflow-advisory{display:flex;gap:10px;align-items:stretch}.advisory-links a{min-height:40px}.workflow-advisory h3{font-size:31px}}
+@media(max-width:350px){.topnav{gap:10px}.topnav a{font-size:12px}.workflow-runner,.workflow-advisory{padding:11px}.workflow-head h2{font-size:32px}.workflow-step{padding:8px 5px;min-height:118px}.step-title{font-size:11px;overflow-wrap:anywhere}.step-summary{font-size:10px}.step-badge{font-size:8px;overflow-wrap:anywhere}.workflow-links .flow-primary{padding:8px 10px}.advisory-flow{gap:5px}}
