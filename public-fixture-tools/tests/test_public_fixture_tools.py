@@ -1,0 +1,239 @@
+"""Offline structural/mocked controls only; never call a provider or play audio."""
+from __future__ import annotations
+import base64,contextlib,hashlib,io,json,os,struct,tempfile,unittest
+from pathlib import Path
+from unittest.mock import patch
+import advisory as a
+import fixtures as f
+import synthesize as s
+import transport as t
+MODEL="mock-decision";TTS_MODEL="mock:fixture";VOICE="mock_voice";KEY="MOCK_ONLY_KEY_NOT_A_CREDENTIAL"
+class Response:
+    def __init__(self,body,status=200,ctype="application/json",length=None,transfer=None,encoding=None):
+        self.body=body;self.status=status;self.reads=[]
+        self.headers={"Content-Type":ctype,"Content-Length":length,"Transfer-Encoding":transfer,"Content-Encoding":encoding}
+    def getheader(self,name):return self.headers.get(name)
+    def read(self,n):self.reads.append(n);return self.body[:n]
+class Connection:
+    def __init__(self,response,error=None,before_response=None):
+        self.response=response;self.error=error;self.before_response=before_response;self.requests=[];self.closed=False
+    def request(self,method,path,body,headers):
+        self.requests.append((method,path,body,headers))
+        if self.error:raise self.error
+    def getresponse(self):
+        if self.before_response:self.before_response()
+        return self.response
+    def close(self):self.closed=True
+def decision_obj(choice="equivalent",probs=None,confidence=None):
+    probs=probs if probs is not None else {"equivalent":.92,"different":.05,"unresolved":.03}
+    if confidence is None:confidence=(probs[choice]-1/3)/(1-1/3)
+    return {"model":MODEL,"answers":{a.QUESTION_ID:{"type":"choice","choice":choice,
+            "confidence":confidence,"probabilities":probs}},"usage":{"input_tokens":100,"output_tokens":0}}
+def response_json(obj,**kw):return Response(json.dumps(obj,ensure_ascii=True).encode(),**kw)
+def structural_pcm(frames=10,rate=16000,channels=1,bits=16):
+    # Technical RIFF bytes only (silence); no recorded/synthesized speech.
+    n=frames*channels*(bits//8)
+    return (b"RIFF"+struct.pack("<I",36+n)+b"WAVEfmt "+
+            struct.pack("<IHHIIHH",16,1,channels,rate,rate*channels*(bits//8),channels*(bits//8),bits)
+            +b"data"+struct.pack("<I",n)+bytes(n))
+def synthesis_response(raw=None):
+    return response_json({"audios":[base64.b64encode(raw if raw is not None else structural_pcm()).decode("ascii")],
+                          "request_id":"MOCK_ONLY"})
+class Tests(unittest.TestCase):
+    def setUp(self):
+        self.patch=patch("http.client.HTTPSConnection",side_effect=AssertionError("Real network forbidden in tests"))
+        self.patch.start();self.tmp=tempfile.TemporaryDirectory();self.path=Path(self.tmp.name)/"new.wav"
+    def tearDown(self):self.tmp.cleanup();self.patch.stop()
+    def advisory_args(self,*extra,variant="accept"):
+        return ["--fixture","clock-a","--variant",variant,"--model",MODEL,*extra]
+    def synthesis_args(self,*extra,output=None):
+        return ["--fixture","clock-a","--model",TTS_MODEL,"--voice",VOICE,"--language","en-IN","--output",str(output or self.path),*extra]
+    def invoke(self,main,args,response=None,error=None,key=KEY,before_response=None):
+        conn=Connection(response or response_json(decision_obj()),error,before_response)
+        calls=[];reads=[];out=io.StringIO();err=io.StringIO()
+        def factory(host,port,timeout,context):calls.append((host,port,timeout,context));return conn
+        def reader(name):reads.append(name);return key
+        code=main(args,key_reader=reader,connection_factory=factory,out=out,err=err)
+        return code,out.getvalue(),err.getvalue(),reads,conn,calls
+    def assert_one(self,result,endpoint):
+        code,out,err,reads,conn,calls=result
+        self.assertEqual(reads,[t.KEY_ENV]);self.assertEqual(len(calls),1)
+        self.assertEqual(calls[0][:3],(t.HOST,443,t.SOCKET_TIMEOUT_SECONDS));self.assertTrue(calls[0][3].check_hostname)
+        self.assertEqual(len(conn.requests),1);method,path,body,headers=conn.requests[0]
+        self.assertEqual((method,path),("POST",endpoint));self.assertEqual(headers["api-subscription-key"],KEY)
+        self.assertNotIn(KEY.encode(),body);self.assertEqual(int(headers["Content-Length"]),len(body))
+        self.assertTrue(conn.closed);self.assertNotIn(KEY,out+err)
+        return json.loads(body)
+    def assert_no_key_or_call(self,result):
+        code,out,err,reads,conn,calls=result
+        self.assertEqual((reads,conn.requests,calls),([],[],[]))
+    def test_exact_pinned_catalog(self):
+        catalog=f.get_catalog();self.assertEqual(len(catalog),6)
+        self.assertEqual(hashlib.sha256(f.FIXTURE_PATH.read_bytes()).hexdigest(),f.FIXTURE_SHA256)
+        for row in catalog.values():
+            for variant in f.LABELS:
+                wire=a.build_payload(row["id"],variant,MODEL)
+                self.assertEqual(wire["state"]["reference_text"],row["reference"])
+                self.assertEqual(wire["state"]["candidate_text"],row["candidates"][variant])
+                self.assertEqual(set(wire["state"]),{"field_type","stipulated_reference_field","reference_text","candidate_text"})
+                self.assertEqual(set(wire["questions"]),{a.QUESTION_ID})
+        for bad in ("unknown","../../secret"):
+            with self.assertRaises(t.FixtureError):f.select_fixture(bad)
+    def test_changed_local_fixture_refused_before_key(self):
+        fake=Path(self.tmp.name)/"catalog.json";fake.write_bytes(f.FIXTURE_PATH.read_bytes()+b" ")
+        with patch.object(f,"FIXTURE_PATH",fake):
+            for main,args in ((a.main,self.advisory_args("--send")),(s.main,self.synthesis_args("--send"))):
+                r=self.invoke(main,args);self.assertEqual(r[0],2);self.assert_no_key_or_call(r)
+    def test_advisory_preview_no_key_no_model_echo(self):
+        args=self.advisory_args();args[-1]="UnexpectedSecretLookingModelInput"
+        r=self.invoke(a.main,args);self.assertEqual(r[0],0);self.assert_no_key_or_call(r)
+        obj=json.loads(r[1]);self.assertEqual(obj["status"],"local_preview_no_request");self.assertNotIn(args[-1],r[1]+r[2])
+        self.assertEqual(obj["selected_state"]["candidate_text"],f.select_fixture("clock-a")["candidates"]["accept"])
+    def test_synthesis_preview_no_key_or_output(self):
+        r=self.invoke(s.main,self.synthesis_args());self.assertEqual(r[0],0);self.assert_no_key_or_call(r)
+        self.assertFalse(self.path.exists());self.assertEqual(list(self.path.parent.iterdir()),[])
+    def test_abbreviated_options_and_arbitrary_url_refused(self):
+        for main,args in ((a.main,self.advisory_args()),(s.main,self.synthesis_args())):
+            for bad in ("--s","--se","--sen","--send=true","--url=https://invalid.invalid","--mod","--fi"):
+                with self.subTest(main=main.__module__,flag=bad),contextlib.redirect_stderr(io.StringIO()) as stderr,self.assertRaises(SystemExit)as e:
+                    main(args+[bad],key_reader=lambda _:self.fail("Credential accessed"),connection_factory=lambda *a,**k:self.fail("Network entered"))
+                self.assertEqual(e.exception.code,2);self.assertNotIn("invalid.invalid",stderr.getvalue());self.assertNotIn(str(self.path),stderr.getvalue())
+    def test_no_model_or_voice_defaults(self):
+        for main,args in ((a.main,["--fixture","clock-a","--variant","accept","--send"]),
+                          (s.main,["--fixture","clock-a","--model",TTS_MODEL,"--language","en-IN","--output",str(self.path),"--send"])):
+            with contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):
+                main(args,key_reader=lambda _:self.fail("Credential accessed"))
+    def test_invalid_model_or_fixture_before_key(self):
+        for main,args in ((a.main,["--fixture","clock-a","--variant","accept","--model","bad\r\n","--send"]),
+                          (a.main,["--fixture","not-a-fixture","--variant","accept","--model",MODEL,"--send"]),
+                          (s.main,["--fixture","clock-a","--model","unversioned","--voice",VOICE,"--language","en-IN","--output",str(self.path),"--send"])):
+            r=self.invoke(main,args);self.assertEqual(r[0],2);self.assert_no_key_or_call(r)
+    def test_advisory_mock_wire_contract_and_no_label_leak(self):
+        r=self.invoke(a.main,self.advisory_args("--send"));self.assertEqual(r[0],0);wire=self.assert_one(r,t.DECISION_ENDPOINT)
+        self.assertEqual(set(wire),{"model","state","questions"});self.assertEqual(wire["model"],MODEL)
+        self.assertEqual(wire["questions"][a.QUESTION_ID]["type"],"choice");self.assertEqual(set(wire["questions"][a.QUESTION_ID]["criteria"]),set(a.OPTIONS))
+        self.assertNotIn("authored_variant",json.dumps(wire));self.assertNotIn("clock-a",json.dumps(wire));self.assertNotIn("accept",wire["state"])
+        obj=json.loads(r[1]);self.assertEqual(obj["review"]["disposition"],"aligned_advisory_only")
+        self.assertTrue(obj["review"]["never_overrides_local_result"]);self.assertAlmostEqual(obj["advisory"]["top_probability"],.92)
+        self.assertAlmostEqual(obj["advisory"]["rescaled_confidence"],.88)
+    def test_review_decision_threshold_and_disagreement(self):
+        for choice,probs,v,expected in (
+            ("equivalent",{"equivalent":.85,"different":.1,"unresolved":.05},"accept","review_needed"),
+            ("different",{"equivalent":.03,"different":.95,"unresolved":.02},"accept","review_needed"),
+            ("unresolved",{"equivalent":.02,"different":.01,"unresolved":.97},"abstain","review_needed"),
+            ("different",{"equivalent":.06,"different":.91,"unresolved":.03},"reject","aligned_advisory_only")):
+            answer=a.parse_advisory(decision_obj(choice,probs),MODEL)
+            self.assertEqual(a.review_result(answer,v)["disposition"],expected)
+    def test_malformed_decisions_rejected(self):
+        def altered(fn):
+            x=decision_obj();fn(x);return response_json(x)
+        rows=[
+            altered(lambda x:x.update({"model":"another-model"})),
+            altered(lambda x:x.update({"answers":{}})),
+            altered(lambda x:x["answers"].update({"extra":{}})),
+            altered(lambda x:x["answers"][a.QUESTION_ID].update({"type":"score"})),
+            altered(lambda x:x["answers"][a.QUESTION_ID].update({"choice":"other"})),
+            altered(lambda x:x["answers"][a.QUESTION_ID].update({"choice":"different"})),
+            altered(lambda x:x["answers"][a.QUESTION_ID]["probabilities"].update({"equivalent":True})),
+            altered(lambda x:x["answers"][a.QUESTION_ID]["probabilities"].update({"equivalent":1.03})),
+            altered(lambda x:x["answers"][a.QUESTION_ID]["probabilities"].update({"equivalent":.55})),
+            altered(lambda x:x["answers"][a.QUESTION_ID]["probabilities"].update({"equivalent":float("nan")})),
+            altered(lambda x:x["answers"][a.QUESTION_ID]["probabilities"].pop("different")),
+            altered(lambda x:x["answers"][a.QUESTION_ID]["probabilities"].update({"other":0})),
+            altered(lambda x:x["answers"][a.QUESTION_ID].update({"confidence":True})),
+            altered(lambda x:x["answers"][a.QUESTION_ID].update({"confidence":.92})),
+            altered(lambda x:x["usage"].update({"output_tokens":1})),
+            altered(lambda x:x["usage"].update({"input_tokens":True})),
+            Response(b'{"model":"x","model":"y","answers":{}}'),Response(b'{"not_json":NaN}')]
+        for resp in rows:
+            r=self.invoke(a.main,self.advisory_args("--send"),response=resp)
+            self.assertEqual(r[0],2);self.assertEqual(r[1],"");self.assert_one(r,t.DECISION_ENDPOINT)
+    def test_sanitized_status_error_no_body_or_retry(self):
+        for endpoint,main,args in ((t.DECISION_ENDPOINT,a.main,self.advisory_args("--send")),(t.SYNTHESIS_ENDPOINT,s.main,self.synthesis_args("--send"))):
+            for status in (301,302,307,308,400,402,403,404,422,429,500,503):
+                resp=Response(KEY.encode(),status=status);r=self.invoke(main,args,response=resp)
+                self.assertEqual(r[0],2);self.assertEqual(r[1],"");self.assert_one(r,endpoint)
+                self.assertEqual(resp.reads,[]);self.assertFalse(self.path.exists())
+    def test_connection_failure_sanitized(self):
+        r=self.invoke(a.main,self.advisory_args("--send"),error=TimeoutError(KEY))
+        self.assertEqual(r[0],2);self.assert_one(r,t.DECISION_ENDPOINT);self.assertEqual(r[1],"")
+    def test_framing_and_size_caps(self):
+        invalid=[Response(b"{}",ctype="text/html"),Response(b"{}",length="bad"),Response(b"{}",length="3"),
+                 Response(b"{}",length="2",transfer="chunked"),Response(b"{}",encoding="gzip"),
+                 Response(b"{}",transfer="gzip"),Response(b"x"*(t.RESPONSE_CAPS[t.DECISION_ENDPOINT]+1)),
+                 Response(b"{}",length=str(t.RESPONSE_CAPS[t.DECISION_ENDPOINT]+1))]
+        for resp in invalid:
+            r=self.invoke(a.main,self.advisory_args("--send"),response=resp)
+            self.assertEqual(r[0],2);self.assert_one(r,t.DECISION_ENDPOINT);self.assertEqual(r[1],"")
+        r=self.invoke(a.main,self.advisory_args("--send"),response=response_json(decision_obj(),transfer="chunked",encoding="identity"))
+        self.assertEqual(r[0],0);self.assert_one(r,t.DECISION_ENDPOINT)
+    def test_key_validation_and_accidental_payload_credential(self):
+        for key in (None,"bad\nheader",MODEL):
+            r=self.invoke(a.main,self.advisory_args("--send"),key=key)
+            self.assertEqual(r[0],2);self.assertEqual(r[3],[t.KEY_ENV]);self.assertFalse(r[5]);self.assertFalse(r[4].requests)
+    def test_endpoint_allowlist(self):
+        with self.assertRaises(t.FixtureError):
+            t.post_json("https://invalid.invalid",{},KEY,connection_factory=lambda *a,**k:self.fail("Network entered"))
+    def test_synthesis_mock_wire_and_exact_exclusive_output(self):
+        raw=structural_pcm();r=self.invoke(s.main,self.synthesis_args("--send"),response=synthesis_response(raw))
+        self.assertEqual(r[0],0);wire=self.assert_one(r,t.SYNTHESIS_ENDPOINT)
+        self.assertEqual(wire,{"text":f.select_fixture("clock-a")["reference"],"model":TTS_MODEL,
+                              "speaker":VOICE,"language_code":"en-IN","speech_sample_rate":16000,"output_audio_codec":"wav"})
+        self.assertEqual(self.path.read_bytes(),raw);self.assertEqual(self.path.stat().st_mode&0o777,0o600)
+        out=json.loads(r[1]);self.assertEqual(out["sha256"],hashlib.sha256(raw).hexdigest())
+        self.assertNotIn(str(self.path),r[1]+r[2]);self.assertNotIn("MOCK_ONLY",r[1]);self.assertEqual(list(self.path.parent.iterdir()),[self.path])
+    def test_existing_output_refused_before_key(self):
+        self.path.write_bytes(b"EXISTING")
+        r=self.invoke(s.main,self.synthesis_args("--send"),response=synthesis_response())
+        self.assertEqual(r[0],2);self.assert_no_key_or_call(r);self.assertEqual(self.path.read_bytes(),b"EXISTING")
+    def test_symlink_target_or_parent_refused_before_key(self):
+        target=Path(self.tmp.name)/"target";target.write_bytes(b"sentinel");self.path.symlink_to(target)
+        r=self.invoke(s.main,self.synthesis_args("--send"));self.assertEqual(r[0],2);self.assert_no_key_or_call(r)
+        link=Path(self.tmp.name)/"dir-link";link.symlink_to(Path(self.tmp.name),target_is_directory=True)
+        r=self.invoke(s.main,self.synthesis_args("--send",output=link/"other.wav"));self.assertEqual(r[0],2);self.assert_no_key_or_call(r)
+        self.assertEqual(target.read_bytes(),b"sentinel")
+    def test_world_writable_or_invalid_path_refused_before_key(self):
+        p=Path(self.tmp.name)/"shared";p.mkdir(mode=0o777);p.chmod(0o777)
+        for path in (p/"other.wav",self.path.with_suffix(".mp3"),p/"bad\nname.wav"):
+            r=self.invoke(s.main,self.synthesis_args("--send",output=path));self.assertEqual(r[0],2);self.assert_no_key_or_call(r)
+        p.chmod(0o700)
+    def test_target_appearing_during_request_not_overwritten(self):
+        r=self.invoke(s.main,self.synthesis_args("--send"),response=synthesis_response(),
+                      before_response=lambda:self.path.write_bytes(b"OTHER"))
+        self.assertEqual(r[0],2);self.assert_one(r,t.SYNTHESIS_ENDPOINT)
+        self.assertEqual(self.path.read_bytes(),b"OTHER");self.assertEqual(list(self.path.parent.iterdir()),[self.path])
+    def test_late_link_collision_no_partial_or_overwrite(self):
+        real=os.link
+        def collide(*args,**kwargs):
+            self.path.write_bytes(b"OTHER")
+            return real(*args,**kwargs)
+        # Keep platform support predicate recognizing the patched operation.
+        with patch("synthesize.os.link",side_effect=collide)as link,patch.object(os,"supports_dir_fd",os.supports_dir_fd|{link}),patch.object(os,"supports_follow_symlinks",os.supports_follow_symlinks|{link}):
+            r=self.invoke(s.main,self.synthesis_args("--send"),response=synthesis_response())
+        self.assertEqual(r[0],2);self.assert_one(r,t.SYNTHESIS_ENDPOINT);self.assertEqual(self.path.read_bytes(),b"OTHER")
+        self.assertEqual(list(self.path.parent.iterdir()),[self.path])
+    def test_selected_directory_replaced_during_request_refused(self):
+        old=Path(self.tmp.name)/"selected";old.mkdir(mode=0o700);new=Path(self.tmp.name)/"moved";path=old/"output.wav"
+        def replace():old.rename(new);old.mkdir(mode=0o700)
+        r=self.invoke(s.main,self.synthesis_args("--send",output=path),response=synthesis_response(),before_response=replace)
+        self.assertEqual(r[0],2);self.assert_one(r,t.SYNTHESIS_ENDPOINT)
+        self.assertEqual(list(old.iterdir()),[]);self.assertEqual(list(new.iterdir()),[])
+    def test_malformed_synthesis_responses_never_write(self):
+        raw=structural_pcm()
+        bad=[response_json({"audios":[]}),response_json({"audios":["x","y"]}),response_json({"audios":[17]}),
+             response_json({"audios":["not base64!*"]}),response_json({"audios":[base64.b64encode(raw).decode()+"\n"]}),
+             synthesis_response(raw[:-1]),synthesis_response(raw+b"\0"),synthesis_response(structural_pcm(rate=8000)),
+             synthesis_response(structural_pcm(channels=2)),synthesis_response(structural_pcm(frames=0)),
+             synthesis_response(structural_pcm(frames=s.RATE*s.MAX_SECONDS+1)),
+             Response(b"x"*(t.RESPONSE_CAPS[t.SYNTHESIS_ENDPOINT]+1))]
+        for resp in bad:
+            r=self.invoke(s.main,self.synthesis_args("--send"),response=resp)
+            self.assertEqual(r[0],2);self.assert_one(r,t.SYNTHESIS_ENDPOINT)
+            self.assertFalse(self.path.exists());self.assertEqual(list(self.path.parent.iterdir()),[])
+    def test_sensitive_audio_bytes_withheld(self):
+        # Technical PCM structure, not speech. Key sentinel must not be saved.
+        raw=structural_pcm(frames=100);raw=raw[:44]+KEY.encode()+raw[44+len(KEY):]
+        r=self.invoke(s.main,self.synthesis_args("--send"),response=synthesis_response(raw))
+        self.assertEqual(r[0],2);self.assert_one(r,t.SYNTHESIS_ENDPOINT)
+        self.assertFalse(self.path.exists());self.assertEqual(list(self.path.parent.iterdir()),[])
+if __name__=="__main__":unittest.main()

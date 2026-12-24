@@ -1,0 +1,73 @@
+# Optional public fixture tools
+
+These two local Python standard-library helpers share the six fixed, invented examples from Cue Lab. They do not accept arbitrary text, user recordings, batch requests or URLs. The fixture file is pinned by its SHA-256; any edit is rejected rather than transmitted. The browser UI remains unchanged, local-only and does not use an API key.
+
+## Select one fixture locally
+
+From this directory:
+
+~~~sh
+python fixtures.py
+~~~
+
+The catalog lists IDs such as clock-a and code-a and the three authored variants. Select one of them. In every command, supply the public model identifier from the current official documentation. Model/voice syntax is checked locally, but availability and compatibility are not proven until a caller explicitly requests the service. The shell variables below are caller-supplied and have no defaults.
+
+## 1. Advisory decision on a fixed written pair
+
+Consult the public [Decisions API guide](https://docs.sarvam.ai/api/token-factory/decisions-api), [Sarvam Prism model documentation](https://docs.sarvam.ai/api/token-factory/models/sarvam-prism), and [endpoint reference](https://docs.sarvam.ai/api-reference/decisions/systemone).
+
+Set DECISION_MODEL to the public Prism model identifier from those docs. Inspect one fixed example and its candidate **without** a request or credential:
+
+~~~sh
+python advisory.py --fixture clock-a --variant abstain --model "$DECISION_MODEL"
+~~~
+
+To authorize a single request, supply your own key in the documented SARVAM_API_KEY environment variable, and use the full flag:
+
+~~~sh
+python advisory.py --fixture clock-a --variant abstain --model "$DECISION_MODEL" --send
+~~~
+
+The client submits only the authored reference, stipulated typed field, candidate surface, field type, and one typed decision question. It does not send the candidate's expected variant label or a local decision. It checks the returned answer type, all option probabilities, their approximate sum, highest-probability choice, rescaled confidence and reported token usage. It displays the top probability and rescaled confidence separately. Its illustrative 0.9 threshold applies to the **top probability**, not the rescaled confidence. Either unresolved/disagreement/low top probability means review is needed; aligned advisory is still an advisory, not an automated acceptance.
+
+The authored variant label is not a newly computed local score. Open the corresponding fixture and variant in Cue Lab to examine its deterministic result. The model receives the stipulated reference field; this is an example of structured advisory triage, not a blinded benchmark or calibration study. No results from the service have been measured by this helper's tests.
+
+## 2. Optional synthesis → transcription → written comparison
+
+Consult the public [REST speech synthesis guide](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api) for current public model, voice and language choices. Set SYNTHESIS_MODEL and SYNTHESIS_VOICE to compatible documented identifiers. These authored references are English, so en-IN is the appropriate example language. The caller chooses the language from the documented set.
+
+Choose an existing owner-controlled local directory that is not symlinked or group/world-writable and a **new**, unused WAV filename. This operation needs POSIX directory descriptor and hardlink support (the client fails safely on unsupported systems/filesystems). Preview locally: no key is read, no request is sent, and no file is created; only local path metadata and target-absence preflight are checked:
+
+~~~sh
+python synthesize.py --fixture clock-a --model "$SYNTHESIS_MODEL" --voice "$SYNTHESIS_VOICE" --language en-IN --output ./new-example.wav
+~~~
+
+Only if you authorize the request and creation of that one new file, use your documented SARVAM_API_KEY environment variable and the full flag:
+
+~~~sh
+python synthesize.py --fixture clock-a --model "$SYNTHESIS_MODEL" --voice "$SYNTHESIS_VOICE" --language en-IN --output ./new-example.wav --send
+~~~
+
+The request contains the fixed authored reference, the caller's explicit model/voice/language, and a WAV/16 kHz output request. The client validates one bounded base64 response and accepts only canonical mono PCM16 WAV at 16 kHz, 30 seconds or less (a local subset, not a promise of the service output). It writes complete validated bytes to a private temporary name, then atomically creates the selected new filename using an exclusive hardlink. Existing paths, symlinks, observed identity changes and unsupported filesystems fail safely; no overwrite or conversion. A concurrent OS/directory failure can leave a temporary name or a complete output, so inspect the directory before explicitly retrying. The client does not play, convert, repair, or automatically upload the output.
+
+If you obtained that file and authorize a separate transcription request, choose a publicly documented transcription model as described in the [public transcription helper](../public-transcription/README.md). First validate locally, then explicitly send if authorized. Run from this same directory using your chosen public transcription model:
+
+~~~sh
+python ../public-transcription/transcribe.py ./new-example.wav --model "$TRANSCRIPTION_MODEL" --language en-IN
+python ../public-transcription/transcribe.py ./new-example.wav --model "$TRANSCRIPTION_MODEL" --language en-IN --send
+~~~
+
+Manually compare the returned written text to clock-a in the browser lab. This is not an automated evaluation or a claim that the synthesized audio or recognition preserved meaning. The advisory tool above is limited to existing authored candidate variants, not an automatic judge of the returned transcript. Neither helper changes the public UI, local fixture labels, or source files. No playback or generated audio is distributed with this source.
+
+## Safeguards and testing
+
+- Local preflight is default. Both helpers require the exact --send option; shortened options, free-form text and endpoint overrides are rejected. Credential read happens only after selections, request and (for synthesis) output preflight validate. There is one fixed HTTPS endpoint per helper, no redirect following, retries, logs of remote error text, or model defaults.
+- Client byte caps, 60-second socket-operation timeout (not a total request deadline), typed JSON validation and exclusive output are local safeguards. They are not a claim of production security or of live endpoint behavior. Real model/voice access, output format and service responses have not been exercised by these tests.
+- The credential stays outside source/commands and browser; it is read from the documented environment variable. Local preview does not echo model or voice parameter values. Outputs include only validated fields, and unexpected sensitive text is withheld.
+- Use Python 3 with its standard library. The test suite replaces the HTTPS constructor with a network-forbidden sentinel and supplies mock connections. Structural WAV validation fixtures contain only technical byte structures, not recorded or generated speech.
+
+~~~sh
+python -m unittest discover -s tests -v
+~~~
+
+This source is a fixed synthetic workflow illustration, not measured speech or model performance evidence. No live request, private model configuration, audio playback, or automatic adjudication result is bundled.

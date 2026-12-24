@@ -1,0 +1,55 @@
+{
+  "schema": "cue-lab-public-fixture-tools-qa/1",
+  "status": "Public-docs-only fixed invented text workflow; mock transport and local preflights only. No actual service call or audio playback.",
+  "fixture_catalog_sha256": "03258460739c45763039a79f8a4af22259a16589aa35047f7be818d2d89714fe",
+  "unchanged_html_sha256": "5ae1d0ffeebd68f68aaceed73af3f971f225d065b460b199101416e5e433ee16",
+  "files_sha256": {
+    "README.md": "73e316eb12bcb47c436b30953f91965bb5e22db5ed0db6734b6adb863523efe6",
+    "transport.py": "f31c74bd317ebd2029472550f440413f4c975a06bd3696162b50c89a241a3b2c",
+    "fixtures.py": "c84fef618468815dc61c285c7d6ca76ab4e4eba26701735408e603ff56c2379d",
+    "advisory.py": "c5bd705d865f1053cf3989cfa31508052bcfe54b0d6e7d07358d79e5535811ac",
+    "synthesize.py": "1d30df8f108dfaf23624078a774e4fd2365b722d5ecd00093bdae09120db6eab",
+    "tests/test_public_fixture_tools.py": "d6987a57ca2a034832c9e016d9e217262bdab4f27f0865c15472daf2f1ff7fd2"
+  },
+  "tests": [
+    "test_abbreviated_options_and_arbitrary_url_refused",
+    "test_advisory_mock_wire_contract_and_no_label_leak",
+    "test_advisory_preview_no_key_no_model_echo",
+    "test_changed_local_fixture_refused_before_key",
+    "test_connection_failure_sanitized",
+    "test_endpoint_allowlist",
+    "test_exact_pinned_catalog",
+    "test_existing_output_refused_before_key",
+    "test_framing_and_size_caps",
+    "test_invalid_model_or_fixture_before_key",
+    "test_key_validation_and_accidental_payload_credential",
+    "test_late_link_collision_no_partial_or_overwrite",
+    "test_malformed_decisions_rejected",
+    "test_malformed_synthesis_responses_never_write",
+    "test_no_model_or_voice_defaults",
+    "test_review_decision_threshold_and_disagreement",
+    "test_sanitized_status_error_no_body_or_retry",
+    "test_selected_directory_replaced_during_request_refused",
+    "test_sensitive_audio_bytes_withheld",
+    "test_symlink_target_or_parent_refused_before_key",
+    "test_synthesis_mock_wire_and_exact_exclusive_output",
+    "test_synthesis_preview_no_key_or_output",
+    "test_target_appearing_during_request_not_overwritten",
+    "test_world_writable_or_invalid_path_refused_before_key"
+  ],
+  "test_count": 24,
+  "test_failures": 0,
+  "offline_entrypoint_checks": [
+    "catalog (six examples)",
+    "advisory local preview",
+    "synthesis local preview with no output created",
+    "both abbreviated send options rejected in a minimal key-free process"
+  ],
+  "scope": "One selected existing authored pair for advisory, one selected authored reference for optional caller-authorized synthesis. Decision probabilities/top ID and rescaled confidence checked; advisory only and no calibration measured. Returned synthesis bytes must pass local narrow format and exclusive output checks; tests use only technical byte structures with mock response, no recorded or generated speech. No external provider calls, no credentials accessed, no real API success claim.",
+  "references": [
+    "https://docs.sarvam.ai/api/token-factory/decisions-api",
+    "https://docs.sarvam.ai/api/token-factory/models/sarvam-prism",
+    "https://docs.sarvam.ai/api-reference/decisions/systemone",
+    "https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api"
+  ]
+}

@@ -26,3 +26,7 @@ For an optional local browser check, install Playwright and axe-core in your own
 ## Optional public transcription
 
 The separate [public transcription client](public-transcription/README.md) is an opt-in example using the documented public speech-to-text API. A caller can manually compare returned text with the fixed, authored Cue Lab examples. The integration has mock-only request/response tests and a local preflight check—not evidence of live-service success. Cue Lab remains a synthetic, text-only illustration with no measured results.
+
+## Optional public fixed-fixture workflow
+
+The separate [fixture tools](public-fixture-tools/README.md) use the same six invented examples: list the catalog, ask the documented Decisions API for a **separate advisory** on an authored pair, or request synthesis of one authored reference to a new local WAV. If the returned file meets the narrow local format check, the optional [transcription client](public-transcription/README.md) can transcribe it after a second explicit upload authorization; compare the returned written text manually in Cue Lab. These are opt-in local command-line examples with mock-only API tests. No fetched or synthesized model result is embedded, no live-service success is claimed, and the advisory never replaces the lab's deterministic field decision.
