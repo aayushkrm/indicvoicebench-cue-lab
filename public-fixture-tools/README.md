@@ -50,14 +50,14 @@ python synthesize.py --fixture clock-a --model "$SYNTHESIS_MODEL" --voice "$SYNT
 
 The request contains the fixed authored reference, the caller's explicit model/voice/language, and a WAV/16 kHz output request. The client validates one bounded base64 response and accepts only canonical mono PCM16 WAV at 16 kHz, 30 seconds or less (a local subset, not a promise of the service output). It writes complete validated bytes to a private temporary name, then atomically creates the selected new filename using an exclusive hardlink. Existing paths, symlinks, observed identity changes and unsupported filesystems fail safely; no overwrite or conversion. A concurrent OS/directory failure can leave a temporary name or a complete output, so inspect the directory before explicitly retrying. The client does not play, convert, repair, or automatically upload the output.
 
-If you obtained that file and authorize a separate transcription request, choose a publicly documented transcription model as described in the [public transcription helper](../public-transcription/README.md). First validate locally, then explicitly send if authorized. Run from this same directory using your chosen public transcription model:
+If you obtained that file and authorize a separate transcription request, choose a publicly documented transcription model as described in the [public transcription helper](../public-transcription/README.md). For optional exact-byte lineage, manually copy the SHA-256 reported by the earlier synthesis result into EXPECTED_WAV_SHA256; do not substitute a new hash of a later selected file. First validate locally, then explicitly send if authorized. Run from this same directory using your chosen public transcription model:
 
 ~~~sh
-python ../public-transcription/transcribe.py ./new-example.wav --model "$TRANSCRIPTION_MODEL" --language en-IN
-python ../public-transcription/transcribe.py ./new-example.wav --model "$TRANSCRIPTION_MODEL" --language en-IN --send
+python ../public-transcription/transcribe.py ./new-example.wav --model "$TRANSCRIPTION_MODEL" --language en-IN --expected-wav-sha256 "$EXPECTED_WAV_SHA256"
+python ../public-transcription/transcribe.py ./new-example.wav --model "$TRANSCRIPTION_MODEL" --language en-IN --expected-wav-sha256 "$EXPECTED_WAV_SHA256" --send
 ~~~
 
-Manually compare the returned written text to clock-a in the browser lab. This is not an automated evaluation or a claim that the synthesized audio or recognition preserved meaning. The advisory tool above is limited to existing authored candidate variants, not an automatic judge of the returned transcript. Neither helper changes the public UI, local fixture labels, or source files. No playback or generated audio is distributed with this source.
+The optional digest pin checks the exact validated captured bytes before credential access and refuses a mismatch; omitting it retains the original selected-file behavior. It is not automatic chaining, a proof of earlier authenticity, or a new send authorization. Manually compare the returned written text to clock-a in the browser lab. This is not an automated evaluation or a claim that the synthesized audio or recognition preserved meaning. The advisory tool above is limited to existing authored candidate variants, not an automatic judge of the returned transcript. Neither helper changes the public UI, local fixture labels, or source files. No playback or generated audio is distributed with this source.
 
 ## Safeguards and testing
 
@@ -72,4 +72,4 @@ Manually compare the returned written text to clock-a in the browser lab. This i
 python -m unittest discover -s tests -v
 ~~~
 
-This source is a fixed synthetic workflow illustration, not measured speech or model performance evidence. No live request, private model configuration, audio playback, or automatic adjudication result is bundled.
+The historical QA.json retains its earlier README digest and original fixture-tool receipt; this documentation update only describes the transcription client’s separate optional pin. Current source verification uses the exact current manifests. This source is a fixed synthetic workflow illustration, not measured speech or model performance evidence. No live request, private model configuration, audio playback, or automatic adjudication result is bundled.

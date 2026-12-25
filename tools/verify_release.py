@@ -102,21 +102,23 @@ c5afabb3b20357f2d64780d97174dfcb9a3e1edf2d2b7a95bfc774830bb1f344  listener-audit
 c49bc7395173af6abb779e7ba36f42cd51a348de23fa77701593bfc9a30f1fa0  listener-audit/examples/template-observations.json
 b76c55afaa25b07393c1d22c09ecf5470b46e2c72b0f7e9323521a41d8baa89f  listener-audit/tests/test_validate.py
 8619e72a69cda9eab08e9bb594ebfa1f6881921c125f5eddbb3d862f7a1897f4  listener-audit/validate.py
-516ec0a259189a1a87cfeac6185d3230f1c8ff43ae5a42dc3ee7fb5f30386dd1  public-fixture-tools/MANIFEST.sha256
+0602085b8463b850d48d1b468177f894bbc98090494329850a8821ead9107300  public-fixture-tools/MANIFEST.sha256
 bbafd57cd747998bb0864a034b10d3848b5ae150b0489360f3562141eff6b08e  public-fixture-tools/QA.json
-4ff30c6ea6dbfc3a1700bc624855112336f81251484db9d9cac44260b5d888f6  public-fixture-tools/README.md
+a2a64c1bb2ab9785fa8089d479b3ef4a08745876232d3e9dd97c5bfc11471509  public-fixture-tools/README.md
 0eaa20834b5a8d6466b5f6725a5dc1986fe458793949734b3b2c0fd24869262f  public-fixture-tools/advisory.py
 c252eb5c4e651e4e0d63facb5420811414d5620663232383ee5e3cb1351dac10  public-fixture-tools/fixtures.py
 eaaa44f192e93c4eb7db8ad7bfe755e3205eecf39ad6ae9e614ed4a3d9166b87  public-fixture-tools/http_body.py
 239e21e478ce01758d3ac5bde4b77d8c6cc04951a5b9ddbcd9ebbb546d510cf0  public-fixture-tools/synthesize.py
 ccac5b4719295ef336e1453e8d08edbf93080bce58d4f4d6a5e03089a2601421  public-fixture-tools/tests/test_public_fixture_tools.py
 1efa931cc978b04ffbb3e4bfd304e24f0285b1fa26a2e9647b502ad5c670e9cc  public-fixture-tools/transport.py
-de25e4dbe55a190aa2ba805b8d56d6f2a9927f7ab4cd1974906ea054f64e6c6a  public-transcription/MANIFEST.sha256
+f4258403a2b2191fb8f2060fea43065f49ac0e8af8bcb1ec30ff23fc8d2249a6  public-transcription/MANIFEST.sha256
 505c4d702552fe8ae856cb7ecc371632e9205de8b2d3855ef756a6ebd3f39b8d  public-transcription/QA.json
-06d92726b6058945b18cb80d836132a11b931ce432dcfc4c79c88359c7ebb5f3  public-transcription/README.md
+cc21a35bc49079396381ca8cec663208a4e548b6765942503c5fee8d60a9da63  public-transcription/README.md
 eaaa44f192e93c4eb7db8ad7bfe755e3205eecf39ad6ae9e614ed4a3d9166b87  public-transcription/http_body.py
+0149c047b214ccef980600e2754f14086e4475dd529ff1e91e2972432d385e14  public-transcription/tests/expected-wav-sha-controls.json
+1250d993074569eb66c8e1daee0783b993e95c65181ece8a9bb4c91fb0056431  public-transcription/tests/test_expected_wav_sha256.py
 0835754a195a388531e618c0766999071d33cce4ac1cde9f75ed6e298e9b16ac  public-transcription/tests/test_transcribe.py
-bc8a9349cd18fc3dc0ec614353772bdf48efb1b55345bbbbcae9886548ce3729  public-transcription/transcribe.py
+84faa7a47a835e00e252584269a89ca4e061475780eedb29ec7a4862bc19266d  public-transcription/transcribe.py
 afc81bd4b3fcac4e9249b748c956b446eeea3877dba9349f7326300a87f82b3d  src/cue-check.js
 b70a53a058fa3ea8a7dfac5a6c0acb2dc053d8973e947a89017ad3c45b4b39fc  src/index.template.html
 655469cd736d3a863e916352080c482ade2b10f912590b8184cdee9aa99e3ac7  src/style.css
@@ -128,7 +130,7 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = '80f600456c0ee1153f97b005cce494341430d8fd5be08b5637901c9a58482033'
+PINNED['tests/test_verify_release.py'] = '88044bbd86c5c15d3f9c267eb0b9e9bf4ae4e242438b3e7b475301fd643f1896'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'field-batch', 'hindi-clock', 'listener-audit', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -173,7 +175,7 @@ SUITES = (
     ('civil-date-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'civil-date', '-p', 'test_*.py', '-q'), 'unittest', 17, 'constructed civil-date full trace, Gregorian arithmetic and fixed replay methods'),
     ('field-batch-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch.py', '-q'), 'unittest', 15, 'explicit in-memory route, direct-trace and fixed-source boundary methods'),
     ('field-batch-v2-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch_v2.py', '-q'), 'unittest', 16, 'explicit v2 route, v1 compatibility, direct-trace and fixed-source boundary methods'),
-    ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 32, 'mock transcription and local-input methods'),
+    ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 35, 'mock transcription, local-input and optional captured-WAV digest methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 42, 'mock fixture helpers and local-output methods'),
     ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 20, 'unfilled template and artificial structure methods'),
     ('listener-concordance-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'concordance_tests', '-q'), 'unittest', 18, 'invented paired-report literal count, binding, refusal and CLI methods'),

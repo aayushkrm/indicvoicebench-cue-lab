@@ -4,6 +4,7 @@ No retries, redirects, logs, persistence, model defaults or automatic uploads.
 """
 from __future__ import annotations
 import argparse
+import hashlib
 import http.client
 import json
 import os
@@ -29,6 +30,7 @@ SOCKET_TIMEOUT_SECONDS = 30
 MODEL_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,47}:[A-Za-z0-9][A-Za-z0-9_.-]{0,47}", re.ASCII)
 LANG_PATTERN = re.compile(r"(?:[A-Za-z]{2,3}(?:-[A-Za-z]{2})?|unknown)", re.ASCII)
 BOUNDARY_PATTERN = re.compile(r"[A-Za-z0-9_-]{20,70}", re.ASCII)
+WAV_SHA256_PATTERN = re.compile(r"[0-9a-f]{64}", re.ASCII)
 
 class AdapterError(Exception):
     """Fixed sanitized errors, never remote response bodies."""
@@ -230,6 +232,14 @@ class LocalParser(argparse.ArgumentParser):
         self.print_usage(sys.stderr)
         self.exit(2, "Invalid or incomplete arguments. Use --help.\n")
 
+class _ExpectedWavSha256Once(argparse.Action):
+    """Reject duplicate optional byte pins without changing older flags."""
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest, None) is not None:
+            parser.error("Duplicate expected WAV SHA-256.")
+        setattr(namespace, self.dest, values)
+
+
 def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=None):
     out = sys.stdout if out is None else out
     err = sys.stderr if err is None else err
@@ -237,12 +247,22 @@ def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=N
     parser.add_argument("wav", help="One short WAV you own or have permission to submit.")
     parser.add_argument("--model", required=True, help="Explicit publicly documented model identifier.")
     parser.add_argument("--language", help="Optional publicly documented input-language code.")
+    parser.add_argument("--expected-wav-sha256", action=_ExpectedWavSha256Once,
+                        help="Optional exact lowercase SHA-256 of the intended WAV bytes.")
     parser.add_argument("--send", action="store_true",
                         help="Authorize one upload of the selected audio to the public service.")
     args = parser.parse_args(argv)
     try:
         validate_options(args.model, args.language)
+        expected = args.expected_wav_sha256
+        if expected is not None:
+            require(bool(WAV_SHA256_PATTERN.fullmatch(expected)),
+                    "Provide an exact lowercase SHA-256 for the selected WAV.")
         raw = read_owned_wav(args.wav)
+        if expected is not None:
+            # Bind the exact captured bytes, never a second pathname read.
+            require(hashlib.sha256(raw).hexdigest() == expected,
+                    "Selected WAV bytes do not match the expected SHA-256.")
         if not args.send:
             print("Validated locally. No request sent. Use --send only if you authorize this clip upload.", file=out)
             return 0
