@@ -24,7 +24,11 @@ The 18 methods cover seven previously specified exact reports across three inven
 
 ## Use the count-only interface
 
-For a future real workflow, first arrange an authorized blinded session and seal the manifest bytes before any listening, following the single-record template. Two completed structures must independently pass the unchanged validator against that same exact recorded manifest, in the original row order. A and B must have different opaque listener codes, which does **not** prove they identify two distinct consenting people. The unfilled template cannot become concordance evidence. Never give this tool actual audio, a reference key, model/voice identity, personal name, or expected answer. Keep original records unchanged and the report private.
+For a future authorized, consented blinded session, seal each original presentation manifest before listening, following the single-record template. Retain verbatim free responses and any original typed records in each listener’s actual presentation order, and seal both original response records before any alignment. Keep free responses separately and privately.
+
+Concordance requires two completed typed structures that independently pass the unchanged validator against the **same sealed recorded-mode manifest in its exact row order**. If both originals already bind that manifest, no alignment is needed. If presentation orders differ, only after both originals are locked may an authorized custodian prepare canonical aligned typed projections against a separately sealed analysis manifest. Document the row correspondence, original and derived manifest/record byte hashes, and derivation provenance separately. Never reorder or overwrite originals, normalize literal fields, or force unclear responses to reported; preserve every assigned clip and its uncertainty or skip. The tool does not automatically align records, convert free text or infer missing fields.
+
+A and B must have different opaque listener codes, which does **not** prove they identify two distinct consenting people. The unfilled template cannot become concordance evidence. Never give this tool actual audio, a reference key, model/voice identity, personal name, or expected answer. Keep originals, projections and report private. This prospective procedure is not an executed listening study or permission to disclose.
 
 The byte-oriented API, from the trusted directory:
 
