@@ -372,4 +372,52 @@ class Tests(unittest.TestCase):
                 t.main(args,key_reader=lambda _:self.fail("no key access"))
             self.assertNotIn("invalid.invalid",stderr.getvalue())
 
+    def test_final_serialized_output_sensitive_marker_withheld(self):
+        # Printable synthetic sentinels only, not service credential syntax.
+        # Raw UTF-8 and decoded text can omit a literal escape-like marker
+        # that reversible ASCII JSON recreates in the final report.
+        import hashlib
+        digest = hashlib.sha256(self.file.read_bytes()).hexdigest()
+        cases = (
+            (r"SYNTHETIC_\u2603", "SYNTHETIC_☃", None, True),
+            (r"SYNTHETIC_\ud83d\ude00", "SYNTHETIC_😀", None, True),
+            (KEY, "prefix " + KEY, None, True),
+            (KEY, "SYNTHETIC_☃😀", "irrelevant", False),
+            (KEY, "unrelated safe text", KEY, False),
+        )
+        for receipt in (False, True):
+            for key, text, ignored, refused in cases:
+                with self.subTest(receipt=receipt, collision=refused):
+                    args = [str(self.file), "--model", MODEL, "--send"]
+                    if receipt:
+                        args += ["--expected-wav-sha256", digest, "--receipt"]
+                    projected = {"transcript": text, "language_code": "en-IN"}
+                    response = json.dumps({**projected, "ignored": ignored},
+                                          ensure_ascii=False).encode("utf-8")
+                    if key.startswith("SYNTHETIC_"):
+                        self.assertNotIn(key, text)
+                        self.assertNotIn(key.encode("ascii"), response)
+                        self.assertIn(key, json.dumps(projected, ensure_ascii=True))
+                    fake = Response(response)
+                    code, out, err, reads, conn, calls = self.invoke(args, response=fake, key=key)
+                    self.assertEqual(reads, [t.KEY_ENV])
+                    self.assertEqual((len(calls), len(conn.calls)), (1, 1))
+                    self.assertTrue(conn.closed and fake.closed)
+                    self.assertNotIn(key, out + err)
+                    if refused:
+                        self.assertEqual((code, out, err), (2, "",
+                            "The service returned unexpected sensitive text; output withheld.\n"))
+                    else:
+                        if receipt:
+                            projected = {"schema": "cue-lab-local-transcription-receipt/1",
+                                         "wav_sha256": digest, **projected}
+                        self.assertEqual((code, out, err),
+                                         (0, json.dumps(projected, ensure_ascii=True) + "\n", ""))
+        for options in ([], ["--expected-wav-sha256", digest]):
+            code, out, err, reads, conn, calls = self.invoke(
+                [str(self.file), "--model", MODEL, *options])
+            self.assertEqual((code, out, err), (0,
+                "Validated locally. No request sent. Use --send only if you authorize this clip upload.\n", ""))
+            self.assertEqual((reads, calls, conn.calls), ([], [], []))
+
 if __name__=="__main__":unittest.main()

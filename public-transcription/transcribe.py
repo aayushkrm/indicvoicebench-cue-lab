@@ -282,7 +282,8 @@ def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=N
             return 0
         require_no_tls_keylog()
         reader = key_reader or os.environ.get
-        result = transcribe_once(raw, args.model, args.language, reader(KEY_ENV),
+        key = reader(KEY_ENV)
+        result = transcribe_once(raw, args.model, args.language, key,
                                  connection_factory=connection_factory)
         if args.receipt:
             # Local envelope only: the matching digest came from the captured
@@ -294,7 +295,10 @@ def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=N
                 local["language_code"] = result["language_code"]
             result = local
         # Reversible ASCII JSON escapes terminal controls; no automatic file output.
-        print(json.dumps(result, ensure_ascii=True), file=out)
+        report = json.dumps(result, ensure_ascii=True)
+        require(key not in report,
+                "The service returned unexpected sensitive text; output withheld.")
+        print(report, file=out)
         return 0
     except AdapterError as exc:
         print(str(exc), file=err)

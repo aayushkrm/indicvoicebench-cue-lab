@@ -51,7 +51,7 @@ The JSON output preserves different units rather than pooling them into a score:
 | document-source-review-tests | 10 | Fixed synthetic document and source metadata, original written traces, uncertainty/absence/geometry refusal and mandatory visible-only hold methods |
 | document-source-walkthrough-tests | 5 | Actual fixed five-case reviewer walkthrough, exact output, source-pin and local refusal methods |
 | gate-stdin-tests | 20 | Nineteen constructed raw JSON/FD, exact gate report and fixed-source transport methods plus one fixed invented voice-workflow recipe method |
-| transcription-tests | 35 | Mock transport/input-boundary methods including TLS debug-environment refusal and optional captured-WAV SHA pin |
+| transcription-tests | 36 | Mock transport/input-boundary methods including TLS debug-environment refusal, optional captured-WAV SHA pin and final serialized-output guard |
 | dictate-review-tests | 22 | Invented raw/finished written transitions, conservative holds, degradation, exact review-only snapshot provenance, one-shot public mock transport and local receipt binding/refusal and serialized-output marker methods |
 | transcript-review-tests | 16 | Constructed declared-intent/receipt exact original Core and mock transcription stdout handoff, bounded input/source/worker/FD and explicit paired-file capture methods |
 | bound-receipt-tests | 8 | Constructed local bound receipt mock handoff, exact old client/v1 parity, stale-digest and original Core v2 review, capture/transport refusals |
