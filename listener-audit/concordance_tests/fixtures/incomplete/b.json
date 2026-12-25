@@ -1,0 +1,42 @@
+{
+  "listener_code": "FICTIVE-BETA",
+  "manifest_sha256": "f4a81a4424d9a1162d7621716c277da191aa0ac99935c74f4e71825dae8339fc",
+  "mode": "recorded",
+  "observations": [
+    {
+      "clip_id": "FICTION-001",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": "Invented detail TOKEN_X",
+      "relation": null,
+      "status": "partial",
+      "uncertainty": "ambiguous_value"
+    },
+    {
+      "clip_id": "FICTION-002",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "basis": "12h",
+        "daypart": "am",
+        "hour": 4,
+        "minute": 17
+      },
+      "perceived_words": null,
+      "relation": "at",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-003",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": "Invented detail TOKEN_X",
+      "relation": null,
+      "status": "partial",
+      "uncertainty": "ambiguous_value"
+    }
+  ],
+  "prior_exposure": "none_known",
+  "schema": "cue-lab-listener-observations/1",
+  "session_code": "FAKE-CONCORDANCE"
+}

@@ -1,0 +1,487 @@
+{
+  "listener_code": "FICTIVE-ALPHA",
+  "manifest_sha256": "c5afabb3b20357f2d64780d97174dfcb9a3e1edf2d2b7a95bfc774830bb1f344",
+  "mode": "recorded",
+  "observations": [
+    {
+      "clip_id": "FICTION-001",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "basis": "12h",
+        "daypart": "am",
+        "hour": 4,
+        "minute": 17
+      },
+      "perceived_words": null,
+      "relation": "at",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-002",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "basis": "12h",
+        "daypart": "am",
+        "hour": 4,
+        "minute": 17
+      },
+      "perceived_words": null,
+      "relation": "at",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-003",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "basis": "12h",
+        "daypart": "am",
+        "hour": 4,
+        "minute": 17
+      },
+      "perceived_words": null,
+      "relation": "at",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-004",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "basis": "12h",
+        "daypart": "am",
+        "hour": 4,
+        "minute": 17
+      },
+      "perceived_words": null,
+      "relation": "at",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-005",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": "Invented detail TOKEN_X",
+      "relation": null,
+      "status": "partial",
+      "uncertainty": "ambiguous_value"
+    },
+    {
+      "clip_id": "FICTION-006",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": "Invented detail TOKEN_X",
+      "relation": null,
+      "status": "partial",
+      "uncertainty": "ambiguous_value"
+    },
+    {
+      "clip_id": "FICTION-007",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": "Invented detail TOKEN_X",
+      "relation": null,
+      "status": "partial",
+      "uncertainty": "ambiguous_value"
+    },
+    {
+      "clip_id": "FICTION-008",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": "Invented detail TOKEN_X",
+      "relation": null,
+      "status": "partial",
+      "uncertainty": "ambiguous_value"
+    },
+    {
+      "clip_id": "FICTION-009",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "not_heard",
+      "uncertainty": "not_heard"
+    },
+    {
+      "clip_id": "FICTION-010",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "not_heard",
+      "uncertainty": "not_heard"
+    },
+    {
+      "clip_id": "FICTION-011",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "not_heard",
+      "uncertainty": "not_heard"
+    },
+    {
+      "clip_id": "FICTION-012",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "not_heard",
+      "uncertainty": "not_heard"
+    },
+    {
+      "clip_id": "FICTION-013",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "skipped",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-014",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "skipped",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-015",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "skipped",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-016",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "skipped",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-017",
+      "issue_interval_ms": [
+        0,
+        90
+      ],
+      "perceived_field": {
+        "basis": "12h",
+        "daypart": "am",
+        "hour": 4,
+        "minute": 17
+      },
+      "perceived_words": "ALPHA-ONLY invented words",
+      "relation": "at",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-018",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "basis": "12h",
+        "daypart": "am",
+        "hour": 4,
+        "minute": 17
+      },
+      "perceived_words": null,
+      "relation": "at",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-019",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "basis": "12h",
+        "daypart": "am",
+        "hour": 4,
+        "minute": 17
+      },
+      "perceived_words": null,
+      "relation": "at",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-020",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "basis": "12h",
+        "daypart": "am",
+        "hour": 4,
+        "minute": 17
+      },
+      "perceived_words": null,
+      "relation": "at",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-021",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "basis": "12h",
+        "daypart": "am",
+        "hour": 4,
+        "minute": 17
+      },
+      "perceived_words": null,
+      "relation": "at",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-022",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "basis": "12h",
+        "daypart": "am",
+        "hour": 4,
+        "minute": 17
+      },
+      "perceived_words": null,
+      "relation": "at",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-023",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "basis": "24h",
+        "daypart": null,
+        "hour": 19,
+        "minute": 21
+      },
+      "perceived_words": null,
+      "relation": "at",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-024",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": "Invented detail TOKEN_X",
+      "relation": null,
+      "status": "partial",
+      "uncertainty": "ambiguous_value"
+    },
+    {
+      "clip_id": "FICTION-025",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "digits": "0042"
+      },
+      "perceived_words": null,
+      "relation": "identifier",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-026",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "digits": "0042"
+      },
+      "perceived_words": null,
+      "relation": "identifier",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-027",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "digits": "0042"
+      },
+      "perceived_words": null,
+      "relation": "identifier",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-028",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "digits": "0042"
+      },
+      "perceived_words": null,
+      "relation": "identifier",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-029",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": "Invented detail TOKEN_X",
+      "relation": null,
+      "status": "partial",
+      "uncertainty": "ambiguous_value"
+    },
+    {
+      "clip_id": "FICTION-030",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": "Invented detail TOKEN_X",
+      "relation": null,
+      "status": "partial",
+      "uncertainty": "ambiguous_value"
+    },
+    {
+      "clip_id": "FICTION-031",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": "Invented detail TOKEN_X",
+      "relation": null,
+      "status": "partial",
+      "uncertainty": "ambiguous_value"
+    },
+    {
+      "clip_id": "FICTION-032",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": "Invented detail TOKEN_X",
+      "relation": null,
+      "status": "partial",
+      "uncertainty": "ambiguous_value"
+    },
+    {
+      "clip_id": "FICTION-033",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "not_heard",
+      "uncertainty": "not_heard"
+    },
+    {
+      "clip_id": "FICTION-034",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "not_heard",
+      "uncertainty": "not_heard"
+    },
+    {
+      "clip_id": "FICTION-035",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "not_heard",
+      "uncertainty": "not_heard"
+    },
+    {
+      "clip_id": "FICTION-036",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "not_heard",
+      "uncertainty": "not_heard"
+    },
+    {
+      "clip_id": "FICTION-037",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "skipped",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-038",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "skipped",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-039",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "skipped",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-040",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "skipped",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-041",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "digits": "0042"
+      },
+      "perceived_words": null,
+      "relation": "identifier",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-042",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "digits": "0042"
+      },
+      "perceived_words": null,
+      "relation": "identifier",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-043",
+      "issue_interval_ms": null,
+      "perceived_field": {
+        "digits": "0042"
+      },
+      "perceived_words": "ALPHA artificial words",
+      "relation": "identifier",
+      "status": "reported",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-044",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "skipped",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-045",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "skipped",
+      "uncertainty": null
+    }
+  ],
+  "prior_exposure": "none_known",
+  "schema": "cue-lab-listener-observations/1",
+  "session_code": "FAKE-CONCORDANCE"
+}

@@ -1,0 +1,19 @@
+{
+  "clips": [
+    {
+      "audio_sha256": "fa6413ced20de83e2dcf2ab0046a436c1ae513a5bf66bcd1ee05ae525f080469",
+      "clip_id": "FICTION-001",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "fa6413ced20de83e2dcf2ab0046a436c1ae513a5bf66bcd1ee05ae525f080469",
+      "clip_id": "FICTION-002",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    }
+  ],
+  "mode": "recorded",
+  "schema": "cue-lab-listener-manifest/1",
+  "session_code": "FAKE-CONCORDANCE"
+}

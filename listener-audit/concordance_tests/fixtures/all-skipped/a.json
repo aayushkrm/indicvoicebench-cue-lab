@@ -1,0 +1,28 @@
+{
+  "listener_code": "FICTIVE-ALPHA",
+  "manifest_sha256": "546f8c6312750ab958a4d2d1bd6dbea9f91864d1725feb7a0b4f23d8795bf0c4",
+  "mode": "recorded",
+  "observations": [
+    {
+      "clip_id": "FICTION-001",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "skipped",
+      "uncertainty": null
+    },
+    {
+      "clip_id": "FICTION-002",
+      "issue_interval_ms": null,
+      "perceived_field": null,
+      "perceived_words": null,
+      "relation": null,
+      "status": "skipped",
+      "uncertainty": null
+    }
+  ],
+  "prior_exposure": "unsure",
+  "schema": "cue-lab-listener-observations/1",
+  "session_code": "FAKE-CONCORDANCE"
+}

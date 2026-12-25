@@ -1,0 +1,277 @@
+{
+  "clips": [
+    {
+      "audio_sha256": "789bfb63d8775764c1e519c54fda43eaaae900a0a452bfcb90292ad504fcdd44",
+      "clip_id": "FICTION-001",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "789bfb63d8775764c1e519c54fda43eaaae900a0a452bfcb90292ad504fcdd44",
+      "clip_id": "FICTION-002",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "fab15680b5e47a5725aaedbfab3c71506056298d59a66cc2faa567224a4c6007",
+      "clip_id": "FICTION-003",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "4fb3714f51db7073b35753f37ed8c538540b70ce4c1b3285025610b3dfde651e",
+      "clip_id": "FICTION-004",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "bd6c162594f8afd0e4c78e52da1cd8481b75f77515b8a0f2f6aeb99e731bb0c2",
+      "clip_id": "FICTION-005",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "2c501d3fd34e555307d3c57300183b617ab7b935c43c40bae4b62256e336e373",
+      "clip_id": "FICTION-006",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "145fb0ca85fc97ce85dc5075bb728fef743fe52ec957fff85e74a8e85b70c3d5",
+      "clip_id": "FICTION-007",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "fab9c13d3730cf5cbf76505b8456ab2bc51f1c3b12021f7329cb7e3d901b71fa",
+      "clip_id": "FICTION-008",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "7372c7a5d43ab5c4dfa9f23ad069d5ab0b0018e8c6d637ce870d163dbc30719e",
+      "clip_id": "FICTION-009",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "05d57b39fc86f29db86c72edc376f29ce64ab7f46d6111bdace048f59dd8ba39",
+      "clip_id": "FICTION-010",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "80456b49a8c5c0587d90c8aa61f28159fb2cea72f8e5ebc6ddfd625b5804d5c7",
+      "clip_id": "FICTION-011",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "58ffb1304a51eb305f38b53ec302010d9395dfe3272930de5d6b90eedff6e974",
+      "clip_id": "FICTION-012",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "6673196c6759697297209dd19712e9a88415afbcacf81724c259e1250c6e15e1",
+      "clip_id": "FICTION-013",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "05006c72762d89240980c0f40238f4cc26bc2b74920e429ca564e163c72ec7ad",
+      "clip_id": "FICTION-014",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "0e1c218fe1e38a579bea4b027bcfdedb39b68f8936bb7be7385b35390dbb85a1",
+      "clip_id": "FICTION-015",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "1688d7a93d40429aa692c2229f6d1ac78dd0c086dcfe6c7340869f090bacd953",
+      "clip_id": "FICTION-016",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "b6b8dc250c27c99adbc2773cff0fce9591e3bf18a7a26324b9c4de09907d88d4",
+      "clip_id": "FICTION-017",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "ce21a8ecd702906b55e332859f393ae2b835882535d317c85e6540f2a4cfd872",
+      "clip_id": "FICTION-018",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "1ec5901f0abbd5b53936150615f67e85ef5d6572206d3455fa8432a4fca13627",
+      "clip_id": "FICTION-019",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "d56c64ba4ca2a20e95a8790dc0f5b754fe810a7908b1d6f754250e1025f27359",
+      "clip_id": "FICTION-020",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "fa2818fc9676eff7424a6faecd5e2b8bc66f428e5aa786ae2f64451b6ebb50ea",
+      "clip_id": "FICTION-021",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "4d9786e7c4de3c73bd277b08e445ffaf0ddb0762f8305d0a27530a7efc536b7a",
+      "clip_id": "FICTION-022",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "fc17a3dc7edc10e77f5391513cf96222a98ad1ad352af20e85200d778e788b2f",
+      "clip_id": "FICTION-023",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "787b39d6e057c49185bded659383f9f13ca258a7c293d19a3a8b7ba5ec57004b",
+      "clip_id": "FICTION-024",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "789bfb63d8775764c1e519c54fda43eaaae900a0a452bfcb90292ad504fcdd44",
+      "clip_id": "FICTION-025",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "d7870963d2b31fcc03b20882589dfa3c92c0fcfa279451a2178f3b502f4c9308",
+      "clip_id": "FICTION-026",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "f0b2a39976c9cb9398547ae49d43b514eba92ed3d1d8064660cb66e268e6822a",
+      "clip_id": "FICTION-027",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "d45a16064a91e8db70a07f4447acf81633253f5dc804ccf44eee066fcc7f7700",
+      "clip_id": "FICTION-028",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "a9856fed033e4f6bef4f0e35eef4be239bd740bd20a08e37efda63c5e38947d0",
+      "clip_id": "FICTION-029",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "545a07cfdcda94de4a060306abce08a67d9e4c796c4d421c72d8dbe9c8833365",
+      "clip_id": "FICTION-030",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "1a9949cccfbecf7ea94fde1061f18870f4349694a7a5605226c02f4159d9cf09",
+      "clip_id": "FICTION-031",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "2aa9de102adecca52b3667a9115808c46bff9448e569667ccf92330721b20784",
+      "clip_id": "FICTION-032",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "232b35aadbb38c98682de0b5c88bbefdd9cd5521b427e61dbbbeae17c24f0d24",
+      "clip_id": "FICTION-033",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "9f333d701211e72c9ffe2f705d3b7b180eaaff642f23f74abe39c37e09a0264c",
+      "clip_id": "FICTION-034",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "3702ffe48abb9845db25c6dfa4d76d489d6a3d35d5ebeaf9bdc01a177e7ee5aa",
+      "clip_id": "FICTION-035",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "c59276e3307a4d3441a267eafbc147eacc34f6e614855f49a34896819d21dd7c",
+      "clip_id": "FICTION-036",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "ca28b4d79e21e6eff5be7b75f69a2748c82b19b17abd672cfe4256c7b6d6f43d",
+      "clip_id": "FICTION-037",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "0b33ca789c2555b46826be947dfaee0e144aae773b3de5b3c11321bd61c0d783",
+      "clip_id": "FICTION-038",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "9ed61458085affa422026a4aafea0422b635aecfa4cc9d89d81ff07561513731",
+      "clip_id": "FICTION-039",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "1e785441953e51ec2ba6216609688e3910770fdfeaa7c974a95dd2968b8b7ecd",
+      "clip_id": "FICTION-040",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "e107ea7981b17ed301c409ea99e28e2989c25b77764f5b5032946243908c9ee1",
+      "clip_id": "FICTION-041",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "00688ad904ec8b9580d187a1585e5d4a81041e865bcc461a60455f4dd531daac",
+      "clip_id": "FICTION-042",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "8ac8c0aca1c92daf4cc20a964e8a7b0acc81cd948fcd26b5b82157ed810b2726",
+      "clip_id": "FICTION-043",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "d225abb2f136ce43a4b3254a5f35ed928183d65afee1a99e4b0699d29a0b4e36",
+      "clip_id": "FICTION-044",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    },
+    {
+      "audio_sha256": "d225abb2f136ce43a4b3254a5f35ed928183d65afee1a99e4b0699d29a0b4e36",
+      "clip_id": "FICTION-045",
+      "duration_ms": 1500,
+      "field_kind": "identifier"
+    }
+  ],
+  "mode": "recorded",
+  "schema": "cue-lab-listener-manifest/1",
+  "session_code": "FAKE-CONCORDANCE"
+}

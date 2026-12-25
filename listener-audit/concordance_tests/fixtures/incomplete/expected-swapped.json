@@ -1,0 +1,90 @@
+{
+  "by_field_kind": {
+    "clock": {
+      "clip_rows": 3,
+      "comparable": 0,
+      "different_exact_report": 0,
+      "equal_exact_report": 0,
+      "status_pair_counts": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "identifier": {
+      "clip_rows": 0,
+      "comparable": 0,
+      "different_exact_report": 0,
+      "equal_exact_report": 0,
+      "status_pair_counts": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "clip_rows": 3,
+  "declared_repeated_digest_rows": 0,
+  "human_observations_verified": false,
+  "manifest_sha256": "f4a81a4424d9a1162d7621716c277da191aa0ac99935c74f4e71825dae8339fc",
+  "observations_sha256": {
+    "a": "79e4cfc5724e53de7ba53f87e7ab30f26ca9c30261e999804319f8fe028e53fd",
+    "b": "c6cb9b071e6fd95a140dee7f2e17e870014b0bc304776210f3c9a39433a88f1d"
+  },
+  "prior_exposure": {
+    "a": "none_known",
+    "b": "yes"
+  },
+  "schema": "cue-lab-listener-concordance/1",
+  "scope": "Counts of paired report structures and literal typed reports only. Audio digests are declared metadata; no hearing, distinct people, blindness, correctness, semantic equivalence or speech/model quality is verified.",
+  "status": "paired_record_structure_valid",
+  "status_order": [
+    "reported",
+    "partial",
+    "not_heard",
+    "skipped"
+  ],
+  "unique_declared_audio_digests": 3
+}

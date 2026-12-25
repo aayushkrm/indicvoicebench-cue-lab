@@ -1,0 +1,25 @@
+{
+  "clips": [
+    {
+      "audio_sha256": "c3d48881b5777d19bedcff0c79ecd2bc51c9a7711f0015e5f36ffaaf23bf93a5",
+      "clip_id": "FICTION-001",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "7f0413c19e9f846e70b015d3c722ceac10efde16b0ce5c785086ce040c2fe72f",
+      "clip_id": "FICTION-002",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    },
+    {
+      "audio_sha256": "2ed84cecc3065301b7cd2e5e13a41048edb80ac2bc40c20978b77d6f887e0fab",
+      "clip_id": "FICTION-003",
+      "duration_ms": 1500,
+      "field_kind": "clock"
+    }
+  ],
+  "mode": "recorded",
+  "schema": "cue-lab-listener-manifest/1",
+  "session_code": "FAKE-CONCORDANCE"
+}

@@ -1,0 +1,172 @@
+{
+  "schema": "cue-lab-concordance-development-refusals/1",
+  "status": "invented pre-code expectations; no human data",
+  "rules": "Start from mixed valid exact bytes. For record JSON edits reserialize that record only; for a manifest edit marked rebind reserialize manifest, recompute supplied digest and update both record digest bindings. No actual source or fixture changes are inferred.",
+  "cases": [
+    {
+      "id": "R01",
+      "mutation": "manifest_sha256 set to None",
+      "message": "Provide the previously sealed lowercase manifest SHA-256."
+    },
+    {
+      "id": "R02",
+      "mutation": "manifest_sha256 uppercase of valid digest",
+      "message": "Provide the previously sealed lowercase manifest SHA-256."
+    },
+    {
+      "id": "R03",
+      "mutation": "manifest bytes as bytearray but same valid manifest digest",
+      "message": "Each concordance input must be exact bounded JSON bytes."
+    },
+    {
+      "id": "R04",
+      "mutation": "A bytes as str; valid manifest",
+      "message": "Each concordance input must be exact bounded JSON bytes."
+    },
+    {
+      "id": "R05",
+      "mutation": "B bytes empty; valid A",
+      "message": "Each concordance input must be exact bounded JSON bytes."
+    },
+    {
+      "id": "R06",
+      "mutation": "append trailing ASCII space to manifest without updating pin",
+      "message": "Blinded manifest bytes do not match the declared digest."
+    },
+    {
+      "id": "R07",
+      "mutation": "manifest strict UTF-8 malformed byte with matching digest",
+      "message": "Invalid JSON structure."
+    },
+    {
+      "id": "R08",
+      "mutation": "manifest JSON duplicate mode key, correct pin",
+      "message": "Duplicate JSON keys are not accepted."
+    },
+    {
+      "id": "R09",
+      "mutation": "use unchanged bundled template-mode manifest and its exact digest with nonempty malformed A/B bytes b\"{\": pass size gate but mode rejects before parsing records",
+      "message": "Concordance requires a recorded-mode manifest."
+    },
+    {
+      "id": "R10",
+      "mutation": "rebind after manifest row 1 same digest but duration 1501 vs row 0 at 1500",
+      "message": "Repeated declared audio digests have inconsistent durations."
+    },
+    {
+      "id": "R11",
+      "mutation": "B manifest_sha256 set to 64 zeros",
+      "message": "Observation record does not bind to the declared blinded manifest."
+    },
+    {
+      "id": "R12",
+      "mutation": "A session_code changed to OTHER-SESSION",
+      "message": "Observation record does not bind to the declared blinded manifest."
+    },
+    {
+      "id": "R13",
+      "mutation": "B mode template with recorded manifest",
+      "message": "Observation record does not bind to the declared blinded manifest."
+    },
+    {
+      "id": "R14",
+      "mutation": "A swap observations[0] and [1]",
+      "message": "Observation rows do not match the blinded manifest order."
+    },
+    {
+      "id": "R15",
+      "mutation": "B remove final row",
+      "message": "Supply exactly one row per blinded clip, in the manifest order."
+    },
+    {
+      "id": "R16",
+      "mutation": "A replace observations[1].clip_id with observations[0].clip_id",
+      "message": "Observation rows do not match the blinded manifest order."
+    },
+    {
+      "id": "R17",
+      "mutation": "B listener_code identical to A, otherwise valid",
+      "message": "Concordance requires distinct opaque listener codes."
+    },
+    {
+      "id": "R18",
+      "mutation": "B listener_code identical to A and B observations[0].perceived_field.minute=60",
+      "message": "Invalid reported clock minute."
+    },
+    {
+      "id": "R19",
+      "mutation": "A observations[0].perceived_field.hour=true",
+      "message": "Invalid reported clock hour."
+    },
+    {
+      "id": "R20",
+      "mutation": "A observations[0].perceived_field.minute=1.0",
+      "message": "Invalid reported clock minute."
+    },
+    {
+      "id": "R21",
+      "mutation": "B observations[0].perceived_field.minute=NaN JSON token",
+      "message": "Invalid JSON structure."
+    },
+    {
+      "id": "R22",
+      "mutation": "A observations[0].perceived_field.minute=1e9999 JSON token",
+      "message": "Invalid reported clock minute."
+    },
+    {
+      "id": "R23",
+      "mutation": "A observations[4] partial perceived_words standalone U+200D, no other detail",
+      "message": "Perceived words need short, single-line text with content beyond whitespace or joiners and no unsupported controls."
+    },
+    {
+      "id": "R24",
+      "mutation": "B unknown top-level key RAW-INVENTED-SECRET",
+      "message": "Unexpected observation record fields."
+    },
+    {
+      "id": "R25",
+      "mutation": "A duplicate JSON listener_code key",
+      "message": "Duplicate JSON keys are not accepted."
+    },
+    {
+      "id": "R26",
+      "mutation": "A observations[0].status='reported' but relation=null",
+      "message": "Reported row needs a perceived relation and no uncertainty flag."
+    },
+    {
+      "id": "R27",
+      "mutation": "B observations[0].perceived_field.daypart=null for 12h",
+      "message": "A reported clock needs hour, minute, reported basis and a reported daypart for 12-hour notation; otherwise keep it partial."
+    },
+    {
+      "id": "R28",
+      "mutation": "A observations[24].perceived_field.digits integer 42",
+      "message": "The perceived identifier must retain literal ASCII digits."
+    },
+    {
+      "id": "R29",
+      "mutation": "A valid bytes subclass",
+      "message": "Each concordance input must be exact bounded JSON bytes."
+    },
+    {
+      "id": "R30",
+      "mutation": "B 262145 bytes",
+      "message": "Each concordance input must be exact bounded JSON bytes."
+    },
+    {
+      "id": "R31",
+      "mutation": "A invalid prior_exposure, B malformed bytes",
+      "message": "Recorded session needs an opaque listener code and explicit exposure status."
+    },
+    {
+      "id": "R32",
+      "mutation": "invalid manifest digest syntax with manifest empty, A invalid, B invalid",
+      "message": "Provide the previously sealed lowercase manifest SHA-256."
+    },
+    {
+      "id": "R33",
+      "mutation": "valid manifest with wrong supplied hash, A malformed type bytearray and B valid; pure API",
+      "message": "Each concordance input must be exact bounded JSON bytes."
+    }
+  ]
+}

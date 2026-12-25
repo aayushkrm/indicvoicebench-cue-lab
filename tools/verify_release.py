@@ -74,9 +74,30 @@ b0147b956f191bb6d25bb7ca2d0b91b25c6838fb8e10a10a9aee2a6123152657  hindi-clock/de
 62cc4e42baeab444deb6bfb5c7a0b25c599641cdc675029d7cdd8b1a0ce0cb28  hindi-clock/reviewer-controls.json
 a911b0451b48e1aea6103189551fdd9159c9bbb9c65f1dc818f7db478481b33a  hindi-clock/test_hindi_clock.py
 651eeffecdf86e9e9bf363cd7961903941c6b5385e88faaadfb793b6491f899c  index.html
-b233585d386019731f02c5fdc309356b1f7407d41716d21fe80f96e04ee1e1ee  listener-audit/MANIFEST.sha256
+052e8754a33e7c9deec7dc943599cf9516e6a94438995af3f109d9db6ed10751  listener-audit/CONCORDANCE.md
+6770795f1ffb2aac0d3363c6fb3b5ce049ab1796920630a3bbf612de1b2b4375  listener-audit/MANIFEST.sha256
 9d858623019571a83cfb0c00780f51fa942097dc8b08996dfb268983c27c70d4  listener-audit/QA.json
 c8138a799d125c41f15c08ddb8a376a10b3b439dbad0ebc98fbdcfa1251cd15e  listener-audit/README.md
+fdc68a46c9d563899dea4d6780dbbde8280b8dee781dfd543f7ae495eea29dfc  listener-audit/concordance.py
+a77975a070314d02b83d35c062c501b2fe7a56ab653064482487c2df87588dc6  listener-audit/concordance_tests/REFUSALS.json
+1efafbf9eda040d953872a1575d022ac9de13cfd8f71c1d9098adaf3f888dd31  listener-audit/concordance_tests/fixtures/all-skipped/a.json
+966db0a07d0b508803988295f6b7c42a74c4c5fd2be3352efeb7bf6533229108  listener-audit/concordance_tests/fixtures/all-skipped/b.json
+2516d1c3df7901d8e2c256a26c5331d0de6fdf08670e134f4bf96e14b310da9c  listener-audit/concordance_tests/fixtures/all-skipped/expected-swapped.json
+cac6f6a67ae7a2d350b4171a09c6e07f2dbb0895be5af7d3deb7d439f39f1dbe  listener-audit/concordance_tests/fixtures/all-skipped/expected.json
+546f8c6312750ab958a4d2d1bd6dbea9f91864d1725feb7a0b4f23d8795bf0c4  listener-audit/concordance_tests/fixtures/all-skipped/manifest.json
+c6cb9b071e6fd95a140dee7f2e17e870014b0bc304776210f3c9a39433a88f1d  listener-audit/concordance_tests/fixtures/incomplete/a.json
+79e4cfc5724e53de7ba53f87e7ab30f26ca9c30261e999804319f8fe028e53fd  listener-audit/concordance_tests/fixtures/incomplete/b.json
+096152da0080b346cee42e00e1004e3254e6922c360fbed8056ff26b84a2aef5  listener-audit/concordance_tests/fixtures/incomplete/expected-swapped.json
+32dfbfde50d52baac939c064012b4f3f782dfd06a1f039fdba817f1221595491  listener-audit/concordance_tests/fixtures/incomplete/expected.json
+f4a81a4424d9a1162d7621716c277da191aa0ac99935c74f4e71825dae8339fc  listener-audit/concordance_tests/fixtures/incomplete/manifest.json
+8ba46657155307f63bac680245a5d23730cc2f9a1a6d9e76e041007777224f23  listener-audit/concordance_tests/fixtures/mixed/a-reformatted.json
+b7f506f40baddecb0af14c6a903304ae278df7ee3c25c210bac8cffe5d635a76  listener-audit/concordance_tests/fixtures/mixed/a.json
+3877e575a82addab071e831b1c69da279a86e5d48f8df71f2d82df922d2bbcb6  listener-audit/concordance_tests/fixtures/mixed/b.json
+f02dca56e2ed65133ca6c132228ad4443068dcd9208a70a18f8b37dab838d30e  listener-audit/concordance_tests/fixtures/mixed/expected-reformatted.json
+d4ea0429af6a1a5b91f338645a6a4e175570375e2b4087f8561f6ef245cb8ddf  listener-audit/concordance_tests/fixtures/mixed/expected-swapped.json
+ebc1ffbdcc70f07a022565160ee3e7f75dd392d979d45ac92c20c875d8bbf94f  listener-audit/concordance_tests/fixtures/mixed/expected.json
+c5afabb3b20357f2d64780d97174dfcb9a3e1edf2d2b7a95bfc774830bb1f344  listener-audit/concordance_tests/fixtures/mixed/manifest.json
+6d675620d86c9c23cbdd78522674ab775cf121820c8421b60fca5d11f8a672d4  listener-audit/concordance_tests/test_concordance.py
 6b860fbaa7680b304e042ad021bac8d5c1d42de9ef21d35fe1d448cff5836f26  listener-audit/examples/template-manifest.json
 c49bc7395173af6abb779e7ba36f42cd51a348de23fa77701593bfc9a30f1fa0  listener-audit/examples/template-observations.json
 b76c55afaa25b07393c1d22c09ecf5470b46e2c72b0f7e9323521a41d8baa89f  listener-audit/tests/test_validate.py
@@ -107,7 +128,7 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = '4a11e739df6d122d453d19f4b42ab2eefab2f530df7f67799a9876935acc720a'
+PINNED['tests/test_verify_release.py'] = '80f600456c0ee1153f97b005cce494341430d8fd5be08b5637901c9a58482033'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'field-batch', 'hindi-clock', 'listener-audit', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -155,6 +176,7 @@ SUITES = (
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 32, 'mock transcription and local-input methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 42, 'mock fixture helpers and local-output methods'),
     ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 20, 'unfilled template and artificial structure methods'),
+    ('listener-concordance-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'concordance_tests', '-q'), 'unittest', 18, 'invented paired-report literal count, binding, refusal and CLI methods'),
     ('release-verifier-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_verify_release.py', '-q'), 'unittest', 42, 'local integrity, runtime identity and subprocess-boundary methods'),
 )
 SUITE_MAP = {row[0]:row for row in SUITES}
