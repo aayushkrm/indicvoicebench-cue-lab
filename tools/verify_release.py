@@ -55,11 +55,17 @@ d1bc9b89b417b81c0982de4058f9a5c985ffd9754e14cbee4060541f6ce16989  currency-words
 03258460739c45763039a79f8a4af22259a16589aa35047f7be818d2d89714fe  data/examples.json
 032eb38e4b5771971c5824f813e5cb233108dfad252e7912c93f8e7bca9ad612  docs/METHODOLOGY.md
 82170cc649b967f73103fb8f28ab6aa3050a9823b017a4e31399fa56e60444e1  docs/evidence-flow.svg
-036f09e49d11a8753776f54c756cc4f54c400114be448aae5e9bd4f8c1f702dd  field-batch/MANIFEST.sha256
+1eff50072df6d4b4fcd214f3d876560c725ad8f05f1b57f0760463db306a6674  field-batch/MANIFEST.sha256
+895c26d7eb3905b03682056e996a9cb9a55b694bbcaceb43323c285baed25110  field-batch/POLICY-GATE.md
 187abb164dfd3a40083895c2fdbeec94664b65479ad391a2bb7abe67c192cdb0  field-batch/POLICY-V2.md
 a9be88b1df9e434c0828694ad877df85a5dc569ff8ed8760addcf75ab17c7128  field-batch/POLICY.md
+3de63401a6f6019d2bd0eac469de11cb6bdff953420f130114f8378f9541608c  field-batch/README-GATE.md
 8264cfca318deca2d9cb9b28b220278f21fe4e33c07d23849a45eff5e1d1be0e  field-batch/README-V2.md
 a0f03d767960d77d09047d59fc02548b6797fc2f8574fbce97b7df66aa3cede2  field-batch/README.md
+da4a79e22f83d1502fbed843e576be0b0706d019b81c5402887fd1cbbbd1cae0  field-batch/script-change-boundaries.json
+dcfd929a7d26b139b84b8d4da1ef5f9554f21e3ed1d2313858ed66cc0551e81f  field-batch/script-change-development.json
+eca93033b64b994e5dbc13b270a30360e6e3e2bb55ed9bbed2f33f77dc15fe77  field-batch/script_change_gate.py
+8a5d618c0c4c6b1b391ece443c202a76df345cc6896ec15c594a39e2126607d8  field-batch/test_script_change_gate.py
 5585ad3c1e8ed40e16eac5056ae49e63059037cda48ce5a7396bd9c1817a1c2b  field-batch/test_typed_batch.py
 41ee3c0349b0698bd8ce3dfb4b16e733b7062e0ac6e251a39480ee82a3c853bc  field-batch/test_typed_batch_v2.py
 4ef9b882ee75055491ce966fcae9f6e79ceadaf40b87dcb930e6021fe339b168  field-batch/typed_batch.py
@@ -130,7 +136,7 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = '88044bbd86c5c15d3f9c267eb0b9e9bf4ae4e242438b3e7b475301fd643f1896'
+PINNED['tests/test_verify_release.py'] = '94bb49de8909f7e24a4ec65b0ccbcc5f2bb7d9b64a56249563792a0624c2530b'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'field-batch', 'hindi-clock', 'listener-audit', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -175,6 +181,7 @@ SUITES = (
     ('civil-date-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'civil-date', '-p', 'test_*.py', '-q'), 'unittest', 17, 'constructed civil-date full trace, Gregorian arithmetic and fixed replay methods'),
     ('field-batch-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch.py', '-q'), 'unittest', 15, 'explicit in-memory route, direct-trace and fixed-source boundary methods'),
     ('field-batch-v2-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch_v2.py', '-q'), 'unittest', 16, 'explicit v2 route, v1 compatibility, direct-trace and fixed-source boundary methods'),
+    ('script-change-gate-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_script_change_gate.py', '-q'), 'unittest', 14, 'constructed paired script-change transitions, exact v2 traces and boundary methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 35, 'mock transcription, local-input and optional captured-WAV digest methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 42, 'mock fixture helpers and local-output methods'),
     ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 20, 'unfilled template and artificial structure methods'),

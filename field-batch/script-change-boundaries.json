@@ -1,0 +1,1413 @@
+{
+  "schema": "cue-lab-script-change-gate-boundaries/1",
+  "status": "invented transport and integration regression controls only",
+  "json_refusals": [
+    {
+      "id": "top-null",
+      "input": null,
+      "expected_error": "invalid_gate"
+    },
+    {
+      "id": "top-list",
+      "input": [],
+      "expected_error": "invalid_gate"
+    },
+    {
+      "id": "top-extra",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ],
+        "extra": 0
+      },
+      "expected_error": "invalid_gate"
+    },
+    {
+      "id": "missing-schema",
+      "input": {
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_gate"
+    },
+    {
+      "id": "schema-cue-lab-typed-batch-input/1",
+      "input": {
+        "schema": "cue-lab-typed-batch-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_schema"
+    },
+    {
+      "id": "schema-cue-lab-typed-batch-input/2",
+      "input": {
+        "schema": "cue-lab-typed-batch-input/2",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_schema"
+    },
+    {
+      "id": "schema-cue-lab-script-change-gate-input/2",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/2",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_schema"
+    },
+    {
+      "id": "schema-None",
+      "input": {
+        "schema": null,
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_schema"
+    },
+    {
+      "id": "schema-1",
+      "input": {
+        "schema": 1,
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_schema"
+    },
+    {
+      "id": "schema-precedes-invalid-rows",
+      "input": {
+        "schema": "wrong",
+        "rows": null
+      },
+      "expected_error": "invalid_schema"
+    },
+    {
+      "id": "rows-null",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": null
+      },
+      "expected_error": "invalid_gate"
+    },
+    {
+      "id": "rows-empty",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": []
+      },
+      "expected_error": "invalid_gate"
+    },
+    {
+      "id": "rows-dict",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": {
+          "one": {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        }
+      },
+      "expected_error": "invalid_gate"
+    },
+    {
+      "id": "row-null",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          null
+        ]
+      },
+      "expected_error": "invalid_row_fields"
+    },
+    {
+      "id": "row-missing-proposed",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_row_fields"
+    },
+    {
+      "id": "row-extra",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04.",
+            "expected": "ACCEPT"
+          }
+        ]
+      },
+      "expected_error": "invalid_row_fields"
+    },
+    {
+      "id": "row-two-stips",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04.",
+            "stipulated_minute": 1,
+            "stipulated_date": [
+              2027,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_row_fields"
+    },
+    {
+      "id": "union-first",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "unknown",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04.",
+            "unknown": true
+          }
+        ]
+      },
+      "expected_error": "invalid_row_fields"
+    },
+    {
+      "id": "route-before-specific-fields",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "unknown",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04.",
+            "stipulated_minute": 1
+          }
+        ]
+      },
+      "expected_error": "invalid_route"
+    },
+    {
+      "id": "route-null",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": null,
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_route"
+    },
+    {
+      "id": "route-bool",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": true,
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_route"
+    },
+    {
+      "id": "browser-clock-not-route",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "clock",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_route"
+    },
+    {
+      "id": "browser-code-not-route",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "identifier",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_route"
+    },
+    {
+      "id": "nonstip-route-minute",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04.",
+            "stipulated_minute": 9
+          }
+        ]
+      },
+      "expected_error": "invalid_row_fields"
+    },
+    {
+      "id": "nonstip-route-date",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04.",
+            "stipulated_date": [
+              2031,
+              5,
+              19
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_row_fields"
+    },
+    {
+      "id": "clock-missing-stip",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "clock",
+            "route": "hindi_tagged_clock",
+            "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0969\u096d\u0964",
+            "baseline": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "proposed": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964"
+          }
+        ]
+      },
+      "expected_error": "invalid_row_fields"
+    },
+    {
+      "id": "clock-wrong-stip-key",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "clock",
+            "route": "hindi_tagged_clock",
+            "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0969\u096d\u0964",
+            "baseline": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "proposed": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "stipulated_date": [
+              2031,
+              5,
+              19
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_row_fields"
+    },
+    {
+      "id": "date-missing-stip",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19."
+          }
+        ]
+      },
+      "expected_error": "invalid_row_fields"
+    },
+    {
+      "id": "date-wrong-stip-key",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_minute": 1
+          }
+        ]
+      },
+      "expected_error": "invalid_row_fields"
+    },
+    {
+      "id": "id-0",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_id"
+    },
+    {
+      "id": "id-1",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "-bad",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_id"
+    },
+    {
+      "id": "id-2",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "a b",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_id"
+    },
+    {
+      "id": "id-3",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "\u00e9",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_id"
+    },
+    {
+      "id": "id-4",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_id"
+    },
+    {
+      "id": "id-5",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": true,
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_id"
+    },
+    {
+      "id": "id-6",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": 0,
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_id"
+    },
+    {
+      "id": "id-7",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": null,
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_id"
+    },
+    {
+      "id": "duplicate-before-invalid-text",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          },
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": null
+          }
+        ]
+      },
+      "expected_error": "duplicate_id"
+    },
+    {
+      "id": "duplicate-before-invalid-stipulation",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          },
+          {
+            "id": "valid",
+            "route": "hindi_tagged_clock",
+            "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0969\u096d\u0964",
+            "baseline": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "proposed": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "stipulated_minute": true
+          }
+        ]
+      },
+      "expected_error": "duplicate_id"
+    },
+    {
+      "id": "row-fields-before-id",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_row_fields"
+    },
+    {
+      "id": "clock-stip-0",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "clock",
+            "route": "hindi_tagged_clock",
+            "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0969\u096d\u0964",
+            "baseline": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "proposed": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "stipulated_minute": null
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "clock-stip-1",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "clock",
+            "route": "hindi_tagged_clock",
+            "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0969\u096d\u0964",
+            "baseline": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "proposed": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "stipulated_minute": true
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "clock-stip-2",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "clock",
+            "route": "hindi_tagged_clock",
+            "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0969\u096d\u0964",
+            "baseline": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "proposed": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "stipulated_minute": false
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "clock-stip-3",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "clock",
+            "route": "hindi_tagged_clock",
+            "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0969\u096d\u0964",
+            "baseline": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "proposed": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "stipulated_minute": 1.0
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "clock-stip-4",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "clock",
+            "route": "hindi_tagged_clock",
+            "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0969\u096d\u0964",
+            "baseline": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "proposed": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "stipulated_minute": "1117"
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "clock-stip-5",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "clock",
+            "route": "hindi_tagged_clock",
+            "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0969\u096d\u0964",
+            "baseline": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "proposed": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "stipulated_minute": -1
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "clock-stip-6",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "clock",
+            "route": "hindi_tagged_clock",
+            "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0969\u096d\u0964",
+            "baseline": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "proposed": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "stipulated_minute": 1440
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-0",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": null
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-1",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": []
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-2",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": [
+              2031,
+              5
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-3",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": [
+              2031,
+              5,
+              19,
+              0
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-4",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": [
+              true,
+              5,
+              19
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-5",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": [
+              2031,
+              5,
+              19.0
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-6",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": [
+              2031,
+              "5",
+              19
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-7",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": [
+              0,
+              5,
+              19
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-8",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": [
+              10000,
+              5,
+              19
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-9",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": [
+              2031,
+              0,
+              19
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-10",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": [
+              2031,
+              13,
+              19
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-11",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": [
+              2031,
+              5,
+              0
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-12",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": [
+              2031,
+              4,
+              31
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-13",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": [
+              1900,
+              2,
+              29
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "date-stip-14",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": [
+              {
+                "y": 2031
+              },
+              5,
+              19
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "stip-before-text",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 19/05/2031.",
+            "baseline": null,
+            "proposed": "Workshop enrollment date [YMD]: 2031-05-19.",
+            "stipulated_date": [
+              2031,
+              2,
+              29
+            ]
+          }
+        ]
+      },
+      "expected_error": "invalid_stipulation"
+    },
+    {
+      "id": "text-reference-0",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": null,
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "text-reference-1",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": 1,
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "text-reference-2",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": true,
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "text-reference-3",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": [],
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "text-reference-4",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": {},
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "text-baseline-0",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": null,
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "text-baseline-1",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": 1,
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "text-baseline-2",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": true,
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "text-baseline-3",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": [],
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "text-baseline-4",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": {},
+            "proposed": "The booking fee is \u20b973.04."
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "text-proposed-0",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": null
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "text-proposed-1",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": 1
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "text-proposed-2",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": true
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "text-proposed-3",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": []
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "text-proposed-4",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "valid",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": {}
+          }
+        ]
+      },
+      "expected_error": "invalid_text"
+    },
+    {
+      "id": "first-invalid-row-wins",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "",
+            "route": "inr_numeric",
+            "reference": "The booking fee is INR 73.04.",
+            "baseline": "The booking fee is \u20b973.04.",
+            "proposed": "The booking fee is \u20b973.04."
+          },
+          {
+            "id": "clock",
+            "route": "hindi_tagged_clock",
+            "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0969\u096d\u0964",
+            "baseline": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "proposed": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:37 pm\u0964",
+            "stipulated_minute": true
+          }
+        ]
+      },
+      "expected_error": "invalid_id"
+    }
+  ],
+  "boundary_recipes": [
+    {
+      "id": "max-row-count",
+      "description": "64 unique inr_numeric IDs r01..r64 with all three strings empty; valid, one v2 call of 128 rows, all ABSTAIN\u2192ABSTAIN, REVIEW, no flag",
+      "expected": "REVIEW_PROPOSED_ABSTAIN"
+    },
+    {
+      "id": "above-row-count",
+      "description": "65 such rows; no source read",
+      "expected": "invalid_gate"
+    },
+    {
+      "id": "exact-doubled-budget",
+      "description": "8 unique numeric rows with reference,baseline,proposed each ASCII x repeated 2048; actual v2 total 65536; valid, all ABSTAIN\u2192ABSTAIN, REVIEW",
+      "expected": "REVIEW_PROPOSED_ABSTAIN"
+    },
+    {
+      "id": "above-doubled-budget",
+      "description": "Same 8 rows and ninth unique row with reference empty, baseline x, proposed empty; total 65537, per-side lengths valid; no source read",
+      "expected": "text_budget"
+    },
+    {
+      "id": "would-pass-three-surface-budget",
+      "description": "9 unique numeric rows each three strings x repeated 2048; three-surface sum 55296 under cap, actual doubled sum 73728 over; no source read",
+      "expected": "text_budget"
+    },
+    {
+      "id": "per-side-codepoint-cap",
+      "description": "For each of reference/baseline/proposed individually, replace with 2048 U+1F642 characters; other two selected valid text; valid transport, respective comparison ABSTAIN; no truncation; 2049 codepoints independently invalid_text with no source read",
+      "expected": "mixed checks"
+    },
+    {
+      "id": "date-fresh-snapshot",
+      "description": "When fake one-call v2 loader hook runs after validation, mutate caller date list and baseline/proposed fields; exact captured original values and independent fresh date lists in generated rows, correct expected trace/status, caller mutation not from gate",
+      "expected": "capture unaffected"
+    },
+    {
+      "id": "input-subclasses",
+      "description": "Exact dict/list/str/int subclasses and bool date/clock each refused in corresponding precedence before methods/loader; use trap subclass never invoke coercion; include nonstr keys, tuple rows/date and separately date list subclass",
+      "expected": "matching fixed refusal"
+    },
+    {
+      "id": "skip-ambient-v2",
+      "description": "Install sentinel ambient module under typed_batch_v2, invoke normal trusted exact loader; sentinel not invoked, v2 and v1 bytes unchanged",
+      "expected": "exact trace"
+    },
+    {
+      "id": "fixed-source-tamper",
+      "description": "Isolated copied gate+fixed v2 path, replace with changed bytes, direct symlink, hardlink, FIFO or oversize, missing path; no compilation/comparison or fallback, module_integrity; valid exact copied control",
+      "expected": "module_integrity"
+    },
+    {
+      "id": "v2-bad-result",
+      "description": "Inject local fake one-call adapter: wrong schema, wrong row order/count/ID/route, unexpected row key, missing/non-dict trace or unknown decision, route_counts missing/extra route/decision, negative/bool/count disagreement; separate fixed unexpected_batch_result, no output",
+      "expected": "unexpected_batch_result"
+    },
+    {
+      "id": "v2-fixed-errors",
+      "description": "Inject fake v2 BatchError(module_integrity), BatchError(comparison_failed), BatchError(unexpected_comparison), BatchError(invalid_text), other arbitrary Exception with private-shaped sentinel; map two known codes, unexpected_batch_result, comparison_failed, never echo sentinel",
+      "expected": "fixed code mapping"
+    },
+    {
+      "id": "empty-across-routes",
+      "description": "Five routes with valid metadata and all three text surfaces empty; exact v2 traces all ABSTAIN; no raw text echo, REVIEW, all routes one U\u2192U",
+      "expected": "REVIEW_PROPOSED_ABSTAIN"
+    },
+    {
+      "id": "row-alias-and-output-freshness",
+      "description": "Rows may share list object used as input date stip for separate unique IDs; snapshots and generated lists distinct, do not mutate caller; two gate calls return independent report nested counts/flags/row traces",
+      "expected": "fresh unchanged exact traces"
+    }
+  ]
+}
