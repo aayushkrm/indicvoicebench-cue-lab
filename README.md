@@ -66,6 +66,8 @@ From the repository root on a trusted POSIX system with Python 3.10+ (syntax bas
 python -I -S -B tools/verify_release.py
 ~~~
 
+Run the verifier on a clean release before generating local reports; keep outputs, including the linked INR evaluator reports and optional browser QA, outside the verified checkout.
+
 The [release verifier](docs/RELEASE_VERIFICATION.md) checks the curated inventory, root and nested checksums, reviewed payload pins and deterministic HTML build. It runs fixed offline scopes in a private temporary copy, records runtime-reported Python/Node/Unicode versions, and reports constructed and mock method counts separately. Browser runtime, live APIs and human observations are not tested by this command. Numeric INR diagnostic traces can depend on the Python Unicode database; see the compatibility note. Verification is not a signature, security certification, model evaluation or publication approval.
 
 ### Rebuild and test the browser source
@@ -78,7 +80,16 @@ node tests/test_properties.cjs
 python -m unittest discover -s tests -p test_build.py -v
 ~~~
 
-These offline checks require Python standard library and Node, not an account or network service. The property suite's 66,920 generated time/code state checks cover constructed arithmetic, notation and boundary cases only ([counts](tests/property-qa.json)); they are not a speech or language-coverage benchmark. For the separate optional browser check, install Playwright and axe-core in your own development environment and use `node tools/browser_qa.cjs` (set `CHROMIUM_PATH` if needed). The included [browser report](browser-qa.json) records earlier responsive, keyboard, motion, input/CSP and synthetic-case checks for its exact HTML, not a fresh browser run or accessibility certification.
+These offline checks require Python standard library and Node, not an account or network service. The property suite's 66,920 generated time/code state checks cover constructed arithmetic, notation and boundary cases only ([counts](tests/property-qa.json)); they are not a speech or language-coverage benchmark.
+
+For the separate optional browser check, use a trusted development checkout with locally installed Playwright, axe-core and Chromium. From that checkout's root, create a fresh external output directory (set `CHROMIUM_PATH` if needed):
+
+~~~sh
+qa_dir=$(mktemp -d /tmp/cuelab-qa.XXXXXX) && \
+  QA_OUTPUT_DIR="$qa_dir" node tools/browser_qa.cjs
+~~~
+
+Keep the output directory outside the verified source tree; without this setting the harness writes into the checkout, including its historical report. A report file can be written before the final accessibility assertion, so require a successful exit and inspect the actual report assertions and screenshots. The included [browser report](browser-qa.json) records earlier responsive, keyboard, motion, input/CSP and synthetic-case checks for its exact HTML, not a fresh browser run or accessibility certification.
 
 ## Optional public API workflow
 
