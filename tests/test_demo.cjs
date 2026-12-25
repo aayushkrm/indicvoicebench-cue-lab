@@ -14,7 +14,10 @@ for(const t of [
  ["identifier","The gate PIN is 0038.","The gate PIN is 0038?","0038","abstain"],
  ["clock","A lantern starts at 19:26.","A lantern starts at 19:\u200e26.","19:26","abstain"]
 ])assert.equal(compare(...t.slice(0,4)).state,t[4]);
-console.log(n+" constructed illustration labels verified; 10 separate parser guard controls.");
+// An identical negated relation must not become a supported affirmative time.
+assert.deepEqual(compare("clock","The lantern does not light at 19:26.","The lantern does not light at 7:26 PM.","19:26"),
+ {state:"abstain",reason:"uncertain-relation",observed:null,detail:"An uncertain, qualified, negated, or competing relation needs review."});
+console.log(n+" constructed illustration labels verified; 11 separate parser guard controls.");
 // Independent technical regressions for full input / one-line boundary.
 const sample=data.examples[0], valid=sample.candidates.accept;
 const long=valid+" ".repeat(480-valid.length)+" but confirmation is still pending.";

@@ -90,6 +90,25 @@ class SourceReview(unittest.TestCase):
             _,rows=self.checked(envelope(obj),10,"BLOCK_DOCUMENT_FIELD_REJECT")
             self.assertEqual(rows[field]["decision"],"REJECT");self.assertFalse(rows[field]["literal_match"])
             self.assertIsNotNone(rows[field]["comparison"])
+        # A decisive literal mismatch must remain blocked even when a
+        # different required field lacks eligible source evidence.
+        _,happy=self.checked(envelope(mock()),0,"ALL_WRITTEN_SOURCE_CHECKS_ACCEPTED")
+        obj=mock();obj["result"]["pickup_code"]="17";obj["annotations"]["collection_date"]["sources"]=[]
+        _,rows=self.checked(envelope(obj),10,"BLOCK_DOCUMENT_FIELD_REJECT")
+        self.assertEqual([(x["decision"],x["reason"]) for x in rows.values()],[
+            ("REJECT","typed_written_check"),("ABSTAIN","single_source_unverified"),
+            ("ACCEPT","typed_written_check"),("ACCEPT","typed_written_check"),
+            ("ACCEPT","expected_null_value")])
+        self.assertEqual(rows["pickup_code"],{
+            "field":"pickup_code","decision":"REJECT","reason":"typed_written_check","literal_match":False,
+            "source_check":"declared_bbox_within_region_and_covers_center",
+            "comparison":{"state":"reject","reason":"different-value","observed":"17",
+                          "detail":"A code is a literal sequence, not a numeric quantity."}})
+        self.assertEqual(rows["collection_date"],{
+            "field":"collection_date","decision":"ABSTAIN","reason":"single_source_unverified",
+            "literal_match":True,"source_check":"unverified","comparison":None})
+        for field in ("collection_time","service_fee","backup_code"):
+            self.assertEqual(rows[field],happy[field])
         obj=mock();obj["result"]["backup_code"]="0017";obj["annotations"]["backup_code"]=obj["annotations"]["pickup_code"]
         _,rows=self.checked(envelope(obj),10,"BLOCK_DOCUMENT_FIELD_REJECT")
         self.assertEqual((rows["backup_code"]["decision"],rows["backup_code"]["reason"]),("REJECT","unexpected_backup_code"))
@@ -102,6 +121,7 @@ class SourceReview(unittest.TestCase):
             ("boolean-box",lambda o:o["annotations"]["pickup_code"]["sources"][0].update(bbox_norm=[False,.3,.51,.32]),"source_bbox_unverified"),
             ("degenerate",lambda o:o["annotations"]["pickup_code"]["sources"][0].update(bbox_norm=[.5,.3,.5,.32]),"source_bbox_unverified"),
             ("other-page",lambda o:o["annotations"]["pickup_code"]["sources"][0].update(page_num=2),"source_identity_unverified"),
+            ("boolean-source-page",lambda o:o["annotations"]["pickup_code"]["sources"][0].update(page_num=True),"source_identity_unverified"),
             ("wrong-id",lambda o:o["annotations"]["pickup_code"]["sources"][0].update(document_id="other"),"source_identity_unverified"),
             ("wrong-filename",lambda o:o["annotations"]["pickup_code"]["sources"][0].update(filename="/private/other.pdf"),"source_identity_unverified"),
             ("multiple",lambda o:o["annotations"]["pickup_code"]["sources"].append(o["annotations"]["pickup_code"]["sources"][0]),"single_source_unverified"),
@@ -154,6 +174,15 @@ class SourceReview(unittest.TestCase):
                 report,code=tool.evaluate(envelope(obj));self.assertEqual(code,11)
             self.assertTrue(all(x["decision"]=="ABSTAIN" and x["reason"]==reason and x["comparison"] is None for x in report["rows"]))
             self.checked(envelope(obj),11,"HOLD_UNRESOLVED_SOURCE_REVIEW")
+        # An extra annotation key is also globally ineligible. Check the
+        # actual CLI hold before separately asserting no comparator access.
+        obj=mock();obj["annotations"]["extra_field"]={"confidence":0,"sources":[]}
+        _,rows=self.checked(envelope(obj),11,"HOLD_UNRESOLVED_SOURCE_REVIEW")
+        self.assertTrue(all(x["decision"]=="ABSTAIN" and x["reason"]=="missing_annotations"
+                            and x["comparison"] is None for x in rows.values()))
+        with patch.object(tool,"_module",side_effect=AssertionError("comparison before global metadata passed")):
+            report,code=tool.evaluate(envelope(obj));self.assertEqual(code,11)
+        self.assertEqual(report["rows"],list(rows.values()))
         # Prose also describes a bare document-id key; only exact bare id is
         # accepted as a separate narrow variant, no prefix/guess.
         obj=mock();obj["source_map"]={"constructed-doc":obj["source_map"]["constructed-doc:1"]}

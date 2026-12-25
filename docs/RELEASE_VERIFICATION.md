@@ -33,7 +33,7 @@ The JSON output preserves different units rather than pooling them into a score:
 | Suite | Expected count | Meaning |
 |---|---:|---|
 | standalone-build | 1 | Exact deterministic HTML byte comparison |
-| typed-field-controls | 40 | 18 authored labels, 10 parser guards, 12 input-boundary checks |
+| typed-field-controls | 41 | 18 authored labels, 11 parser guards, 12 input-boundary checks |
 | typed-field-properties | 66,920 | Generated time/code state cases in the narrow grammar |
 | time-code-change-review-tests | 18 | Separate descriptor/dependency/fault recipes; 78 exact constructed pairs and 61 malformed inputs in each of CommonJS and isolated Node VM |
 | build-tests | 3 | Local build/CSP test methods |

@@ -15,6 +15,8 @@ Open the [live demo](https://aayushkrm.github.io/indicvoicebench-cue-lab/) or `i
 - **Reject:** In *Parcel locker*, choose **Different value**. The literal code `0048` is not `48`. Replay the explanation to inspect the reason trace.
 - Open **Workflow** to inspect the separate optional speech and advisory tools. Selecting a stage never sends a request.
 
+In *Ticket kiosk*, each of the three variants changes just one of six raw whitespace tokens (punctuation retained), yet yields a different decision. This is a constructed edit-count contrast, not measured speech WER.
+
 ## Run a local change review
 
 From the trusted repository root with Python, run the [fixed voice-workflow recipe](field-batch/README-VOICE-PIPELINE.md). It executes the actual local gate on three invented, complete written tasks (fee, schedule time, enrollment date). No service account, audio, network or model output is needed.

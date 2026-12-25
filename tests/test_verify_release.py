@@ -51,7 +51,7 @@ class ReleaseVerifierTests(unittest.TestCase):
         if kind == 'build':
             return b'Standalone build verified.\n'
         if kind == 'demo':
-            return b'18 constructed illustration labels verified; 10 separate parser guard controls.\n12 additional input-boundary regressions verified.\n'
+            return b'18 constructed illustration labels verified; 11 separate parser guard controls.\n12 additional input-boundary regressions verified.\n'
         if kind == 'change-review':
             return b'78 complete constructed pairs and 61 malformed inputs verified in each of CommonJS and isolated VM.\n18 separate dependency, descriptor and fault boundary recipes verified.\n'
         if kind == 'properties':

@@ -57,7 +57,7 @@ d1bc9b89b417b81c0982de4058f9a5c985ffd9754e14cbee4060541f6ce16989  currency-words
 117ad348416f674000e92b4e0c2d1632b48abdc896b6de16b8dc1018ecbd3cd3  docs/CHANGE_REVIEW_POLICY.md
 e41869796597a68fdeadfe04b612e5b36f2ce35b3e8d9c19287efad00defd99c  docs/METHODOLOGY.md
 5a23e5be1deeebdd7369b33b5eb15dad6fd63104c641659f135c613bbd68c2c1  docs/evidence-flow.svg
-45fc10e8f7bfcd210f3e6f8d1b4435d7d084dc767ecf84952543460af8b6810e  document-source-review/MANIFEST.sha256
+e5d01c86379e0d5c073bf18601221b694cdf475be18738d78deaba9139e1a536  document-source-review/MANIFEST.sha256
 662a11b43c67bb2ba3a11e1a7b6a2304e9c84dad2e356f0754176018d6f3a932  document-source-review/README.md
 7c8fdcca968304455a6c5a237652022d30ff814aa5275495b7efb7196c7fc4cf  document-source-review/fixture/constructed-mock-extract.json
 b80f4f33e30438fdf3d6a922b48798222b41f71048e432c5c2c9661071b7bc0c  document-source-review/fixture/expected-regions.json
@@ -66,7 +66,7 @@ b80f4f33e30438fdf3d6a922b48798222b41f71048e432c5c2c9661071b7bc0c  document-sourc
 0ec409ee4226a4c663118ec9b362a3fc6dab9f7ab7aa794c2d8dbe0cfdc8260d  document-source-review/review_extract.py
 33bb1dfcb2b8883a045693c71fd25db52d24b3f0abea3ecbf4ce8265acbf62cb  document-source-review/source-walkthrough-controls.json
 7633330a2594d60ce6f36bafe37a51ed710d95f133b9770a21b4e13420bccd2d  document-source-review/source_walkthrough.py
-e2e3bcf97836840d1a213d3a0a09edbda3e2cd40056ea33280f6ed67931214a2  document-source-review/test_review_extract.py
+f4a5e5e5388e932c6a1a037a26b901e860c67e1b377bf85b708aff58ba29c83c  document-source-review/test_review_extract.py
 8469f94d9c68e1619dd1c45f92a7fc226c335e9f699952269b5b3d7f02ce057e  document-source-review/test_source_walkthrough.py
 1b5b09117a188acaf1303b446a5fcd266e136b01dfa385a1a3aff1b1504183e5  field-batch/MANIFEST.sha256
 376f0bcf9a5a8574c8f781776d2663c7eb7e699d38edf892f0c6a77453a17c68  field-batch/POLICY-BOUND-REVIEW.md
@@ -190,12 +190,12 @@ d697351745463347ee7a3b1525f517c25170529461c6e3f0a0def24787899601  tests/change-r
 3949de9bbfd0a83aafe8f74c6953f53d8874e5167ed8999b5582e887278d6ddc  tests/property-qa.json
 fa6df071b8ded35541b89f9bf4bdb48d2f9c1fb111deaf34ca98f48bdbba6953  tests/test_build.py
 b377e25c437294e0337e6ddec79acd620b31df25b054d589c09db6974c00f1b6  tests/test_change_review.cjs
-e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_demo.cjs
+e1130022c2442ffa7f4fb91fe483c7d796fbad922b39f076d786fd498db94436  tests/test_demo.cjs
 4399e8bb3369650e02264e984cbc2a5eb9252f5489a8c8cf9f4150e5f0842d2d  tests/test_properties.cjs
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = 'a553f2ff87dacec183535e194c93517f2a1467aa8f036c3bf4f71b1e714697dc'
+PINNED['tests/test_verify_release.py'] = 'fcd6a95ed1309f99d0b7fe6c1d255d92d1d5f9e41d100f47968d572dd3aa7667'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'document-source-review', 'field-batch', 'hindi-clock', 'listener-audit', 'literal-digits', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -231,7 +231,7 @@ _PY_ID_RE = re.compile(rb'(' + _DOTTED3 + rb') (alpha|beta|candidate|final) (' +
 _NODE_ID_RE = re.compile(rb'(' + _DOTTED3 + rb') (' + _VERSION + rb'\.' + _VERSION + rb'(?:\.' + _VERSION + rb')?)\n')
 SUITES = (
     ('standalone-build', 'python', '.', ('tools/build.py', '--check'), 'build', 1, 'deterministic HTML byte equality'),
-    ('typed-field-controls', 'node', '.', ('tests/test_demo.cjs',), 'demo', 40, 'authored state and parser-boundary checks'),
+    ('typed-field-controls', 'node', '.', ('tests/test_demo.cjs',), 'demo', 41, 'authored state and parser-boundary checks'),
     ('typed-field-properties', 'node', '.', ('tests/test_properties.cjs',), 'properties', 66920, 'generated time/code state cases'),
     ('time-code-change-review-tests', 'node', '.', ('tests/test_change_review.cjs',), 'change-review', 18, 'constructed paired Core traces and 18 descriptor/dependency/fault boundary recipes'),
     ('build-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_build.py', '-q'), 'unittest', 3, 'local build and CSP regression methods'),
@@ -609,7 +609,7 @@ def _interpret(suite_id: str, raw: bytes) -> dict:
     if kind == 'build':
         valid = out == 'Standalone build verified.'
     elif kind == 'demo':
-        valid = out.splitlines() == ['18 constructed illustration labels verified; 10 separate parser guard controls.', '12 additional input-boundary regressions verified.']
+        valid = out.splitlines() == ['18 constructed illustration labels verified; 11 separate parser guard controls.', '12 additional input-boundary regressions verified.']
     elif kind == 'change-review':
         valid = out.splitlines() == ['78 complete constructed pairs and 61 malformed inputs verified in each of CommonJS and isolated VM.', '18 separate dependency, descriptor and fault boundary recipes verified.']
     elif kind == 'properties':
