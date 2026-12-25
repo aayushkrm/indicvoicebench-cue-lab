@@ -104,7 +104,10 @@ def validate_manifest(manifest):
     return m
 def _words(value):
     if value is None:return True
-    return (isinstance(value,str) and 0<len(value)<=240 and bool(value.strip()) and
+    # Joiners are permitted within perceived text, but whitespace and
+    # joiners alone do not constitute a reported detail. Preserve the text.
+    return (isinstance(value,str) and 0<len(value)<=240 and
+            any(not c.isspace() and c not in "\u200c\u200d" for c in value) and
             all(ud.category(c) not in {"Cc","Cs","Zl","Zp"} and
                 (ud.category(c)!="Cf" or c in "\u200c\u200d") for c in value))
 def _field(value,field_kind,status):
@@ -159,7 +162,7 @@ def validate_observations(records,manifest,manifest_sha):
             require(status in STATUSES,"Recorded observation must use a final response or explicit skip.")
             require(relation is None or relation in RELATIONS,"Invalid perceived relation.")
             require(uncertain is None or uncertain in UNCERTAINTY,"Invalid uncertainty category.")
-            require(_words(words),"Perceived words must be short, single-line text without unsupported controls.")
+            require(_words(words),"Perceived words need short, single-line text with content beyond whitespace or joiners and no unsupported controls.")
             if interval is not None:
                 require(isinstance(interval,list) and len(interval)==2 and
                         integer(interval[0],0,clip["duration_ms"]) and integer(interval[1],0,clip["duration_ms"]) and

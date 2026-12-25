@@ -74,13 +74,13 @@ b0147b956f191bb6d25bb7ca2d0b91b25c6838fb8e10a10a9aee2a6123152657  hindi-clock/de
 62cc4e42baeab444deb6bfb5c7a0b25c599641cdc675029d7cdd8b1a0ce0cb28  hindi-clock/reviewer-controls.json
 a911b0451b48e1aea6103189551fdd9159c9bbb9c65f1dc818f7db478481b33a  hindi-clock/test_hindi_clock.py
 651eeffecdf86e9e9bf363cd7961903941c6b5385e88faaadfb793b6491f899c  index.html
-deac7fcd72ee120a82cbfc4fbff7bfab100fbeac9a6bef181816b30ba88229c0  listener-audit/MANIFEST.sha256
-720ca884cd4ef2692e21b1bd0337565870ecbcbebb0c544910bc4984ecff8140  listener-audit/QA.json
-8de3e84f747f68c431c4e0bcb1c1b96bd6603c94200c37075b8b6fac06247577  listener-audit/README.md
+b233585d386019731f02c5fdc309356b1f7407d41716d21fe80f96e04ee1e1ee  listener-audit/MANIFEST.sha256
+9d858623019571a83cfb0c00780f51fa942097dc8b08996dfb268983c27c70d4  listener-audit/QA.json
+c8138a799d125c41f15c08ddb8a376a10b3b439dbad0ebc98fbdcfa1251cd15e  listener-audit/README.md
 6b860fbaa7680b304e042ad021bac8d5c1d42de9ef21d35fe1d448cff5836f26  listener-audit/examples/template-manifest.json
 c49bc7395173af6abb779e7ba36f42cd51a348de23fa77701593bfc9a30f1fa0  listener-audit/examples/template-observations.json
-9bcd61b6dfe52b8e7f79df30cf90b23098e33dd2307187208ecb872ee893cec8  listener-audit/tests/test_validate.py
-1660af364c681e3f17ba122824f11e86d852d92aff3aa5e57d8b32943359c062  listener-audit/validate.py
+b76c55afaa25b07393c1d22c09ecf5470b46e2c72b0f7e9323521a41d8baa89f  listener-audit/tests/test_validate.py
+8619e72a69cda9eab08e9bb594ebfa1f6881921c125f5eddbb3d862f7a1897f4  listener-audit/validate.py
 516ec0a259189a1a87cfeac6185d3230f1c8ff43ae5a42dc3ee7fb5f30386dd1  public-fixture-tools/MANIFEST.sha256
 bbafd57cd747998bb0864a034b10d3848b5ae150b0489360f3562141eff6b08e  public-fixture-tools/QA.json
 4ff30c6ea6dbfc3a1700bc624855112336f81251484db9d9cac44260b5d888f6  public-fixture-tools/README.md
@@ -154,7 +154,7 @@ SUITES = (
     ('field-batch-v2-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch_v2.py', '-q'), 'unittest', 16, 'explicit v2 route, v1 compatibility, direct-trace and fixed-source boundary methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 32, 'mock transcription and local-input methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 42, 'mock fixture helpers and local-output methods'),
-    ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 19, 'unfilled template and artificial structure methods'),
+    ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 20, 'unfilled template and artificial structure methods'),
     ('release-verifier-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_verify_release.py', '-q'), 'unittest', 42, 'local integrity, runtime identity and subprocess-boundary methods'),
 )
 SUITE_MAP = {row[0]:row for row in SUITES}

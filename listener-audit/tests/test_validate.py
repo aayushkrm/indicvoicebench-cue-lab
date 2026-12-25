@@ -146,6 +146,28 @@ class ValidateTests(unittest.TestCase):
         for x in ("", " "*5,"a\nline","a\u2028line","a\u202econtrol","a\x00","\ud800","a"*241):
             m,r,h=technical_record_shape();r["observations"][0]["perceived_words"]=x
             self.check_rejected(m,r,h)
+    def test_partial_words_require_content_beyond_joiners(self):
+        # Joiners may be necessary inside written Indic text. On their own
+        # they cannot satisfy the partial row's requirement for some detail.
+        for words in ("\u200d","\u200c"," \u200c\u200d ","\u00a0\u2003\u200d"):
+            with self.subTest(words=repr(words)):
+                m,r,h=technical_record_shape()
+                r["observations"][2].update(perceived_field=None,relation=None,perceived_words=words)
+                self.check_rejected(m,r,h)
+                with tempfile.TemporaryDirectory()as d:
+                    mp=Path(d)/"m.json";rp=Path(d)/"r.json"
+                    mp.write_bytes(encode(m));rp.write_bytes(encode(r))
+                    out=io.StringIO();err=io.StringIO()
+                    rc=v.main(["--manifest",str(mp),"--manifest-sha",h,"--observations",str(rp)],out=out,err=err)
+                    self.assertEqual(rc,2);self.assertEqual(out.getvalue(),"")
+                    self.assertEqual(err.getvalue(),"Perceived words need short, single-line text with content beyond whitespace or joiners and no unsupported controls.\n")
+        for words in ("नमूना क्\u200dष","क्\u200cष","test"):
+            m,r,h=technical_record_shape()
+            r["observations"][2].update(perceived_field=None,relation=None,perceived_words=words)
+            s=v.validate_observations(r,m,h)
+            self.assertEqual(s["response_status_counts"]["partial"],1)
+            self.assertEqual(r["observations"][2]["perceived_words"],words)
+
     def test_bound_read_regular_json_only_and_raw_path(self):
         with tempfile.TemporaryDirectory()as d:
             root=Path(d);p=root/"x.json";p.write_bytes(b"{}")

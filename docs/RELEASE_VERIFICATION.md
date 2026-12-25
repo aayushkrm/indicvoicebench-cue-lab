@@ -44,7 +44,7 @@ The JSON output preserves different units rather than pooling them into a score:
 | field-batch-v2-tests | 16 | Opt-in v2 routing, v1 compatibility, direct traces and fixed-source boundary methods |
 | transcription-tests | 32 | Mock transport/input-boundary test methods including TLS debug-environment refusal |
 | fixture-tool-tests | 42 | Mock transport/output-boundary test methods including TLS debug-environment refusal |
-| listener-template-tests | 19 | Unfilled listener-template/artificial record structure methods |
+| listener-template-tests | 20 | Unfilled listener-template/artificial record structure methods |
 | release-verifier-tests | 42 | Invented local source/manifest, runtime identity and mocked subprocess boundary test methods |
 
 A PASS means all listed local steps returned the expected summaries and checksums matched. It does not mean every possible failure was tested. The verifier does not run the optional browser QA, live API clients or human observations: those remain `NOT_TESTED`. The existing browser report refers to its recorded HTML bytes, not a new browser session. The output includes a root manifest digest for comparison and whether an independent supplied digest was checked. It prints no raw child output or arbitrary paths; on failure, it returns nonzero with the fixed stage and reason. A source failure launches no suite. For a failing test, inspect the respective documented offline test from a trusted source manually; this gate intentionally does not echo unreviewed subprocess logs.
