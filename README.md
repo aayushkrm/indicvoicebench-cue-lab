@@ -1,10 +1,27 @@
 # IndicVoiceBench · Cue Lab
 
-A small standalone research illustration about meaning-critical written fields. A clock time can have equivalent written forms; a literal access code cannot safely lose leading zeroes. The interactive lab exposes three outcomes—Accept, Reject, Abstain—and a compact reason trace.
+A standalone research illustration for evaluating meaning-critical written fields. A clock can have equivalent written forms; a literal access code cannot safely lose leading zeroes. Cue Lab makes **Accept**, **Reject** and **Abstain** inspectable rather than hiding each comparison behind a single similarity score.
 
-## Open it
+**[Open the live Cue Lab](https://aayushkrm.github.io/indicvoicebench-cue-lab/)** · [Research methodology](docs/METHODOLOGY.md) · [Offline verification](#verify-the-release-in-one-offline-command)
 
-Open **index.html** in an ordinary browser. Choose one of six invented examples, compare a candidate surface and inspect the typed field decision. The browser lab runs locally and makes no external requests. The examples are authored to illustrate the rule, not collected from any real service, and contain no recorded audio, model response or measured model quality.
+## A 60-second walkthrough
+
+1. **Same time, different surface.** In *Gallery shutters*, select **Equivalent surface**. The stipulated time `21:46` and `9:46 PM` resolve to the same field: Accept.
+2. **Missing information.** Select **Ambiguous case**. The bare time `9:46` does not determine which half of the day: Abstain.
+3. **A changed literal.** Open *Parcel locker* and select **Different value**. The literal code `0048` is not `48`: Reject. Replay the explanation to inspect the reason trace.
+4. **Follow the evidence workflow.** Open **Workflow** to inspect the separate optional synthesis, transcription and advisory tools. Nothing is sent from the browser; the advisory cannot override the typed decision.
+
+You can also open **index.html** directly from a trusted local copy. All six browser scenarios are invented written examples. The lab contains no recorded speech, model responses or measured model quality. Its comparisons run in the browser without external API requests; optional command-line clients have separate explicit send controls and mock-only integration tests.
+
+## Verify the release in one offline command
+
+From a trusted copy of this exact source on a POSIX system with Python 3.10+ and Node available, run:
+
+~~~sh
+python -I -S -B tools/verify_release.py
+~~~
+
+The [release verifier](docs/RELEASE_VERIFICATION.md) checks the explicitly curated file inventory, root and four nested checksums, reviewed payload pins and deterministic build. It runs the fixed offline suites in a private temporary copy, reports separate constructed/test-method scopes, and does not run browser checks or live API calls. Its consistency checks are not a signature, security audit, model evaluation or proof of publication approval.
 
 ## Method and limitations
 
@@ -41,13 +58,3 @@ The browser’s Workflow navigation presents a local, interactive walkthrough wi
 ## Optional typed INR written-field lab
 
 The separate [currency lab](currency-lab/README.md) extends the written-field idea with a narrow, exact Indian-rupee comparator in three fixed invented contexts. It compares integer paise from supported explicit currency notation, grouping and digit scripts, or abstains when the written form or context falls outside the policy. It includes local constructed arithmetic and fictional policy-control regression tests; no financial advice, exchange-rate calculations, speech/model results, credentials or external requests. The browser demo is unchanged.
-
-## Verify the release in one offline command
-
-From a trusted copy of this exact source on a POSIX system with Python 3.10+ and Node available, run:
-
-~~~sh
-python -I -S -B tools/verify_release.py
-~~~
-
-The [release verifier](docs/RELEASE_VERIFICATION.md) checks the explicitly curated file inventory, root and four nested checksums, reviewed payload pins and deterministic build. It runs the fixed offline suites in a private temporary copy, reports separate constructed/test-method scopes, and does not run browser checks or live API calls. Its consistency checks are not a signature, security audit, model evaluation or proof of publication approval.
