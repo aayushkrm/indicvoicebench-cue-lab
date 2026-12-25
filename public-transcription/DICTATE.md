@@ -66,6 +66,8 @@ The dry preview validates and prints only a local confirmation, with no credenti
 
 The bounded JSON response parser uses existing narrow HTTP framing rules. Only the two texts, model, language field and degradation field are projected into a local receipt; usage, corrections, request ID and other service metadata are not copied or interpreted. This is not a full service-response schema validator. The receipt digest is computed locally from captured upload bytes, not a provider acknowledgement, independent hearing result, or authentication of the JSON. Identical WAV bytes processed at another time or by another configuration can yield different responses; a caller can misstate any metadata. A digest match does not establish consent, authenticity, chronology, completion of every field, or permission to act.
 
+The exact supplied ASCII credential is checked against the decoded projected response and again against the final serialized receipt before stdout. JSON escaping can recreate a locally permitted literal ASCII marker even when it is absent from decoded text. This is a conservative representation-boundary check, not a claim about actual provider credential syntax, a real credential incident, or detection of all transformed sensitive data. If a collision occurs, withhold the receipt with the fixed refusal; do not retry an already attempted request automatically. Dry previews still do not read a credential.
+
 Offline regression command (from the module directory):
 
 ~~~sh

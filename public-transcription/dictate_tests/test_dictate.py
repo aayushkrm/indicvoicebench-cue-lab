@@ -553,5 +553,58 @@ class Dictate(unittest.TestCase):
             self.assertIn(b"supported dated public Dictate snapshot",p.stderr)
 
 
+    def test_serialized_receipt_ascii_escape_marker_is_withheld(self):
+        # Invented local printable-ASCII markers, not real provider key syntax.
+        # Neither the original UTF-8 bytes nor decoded fields contain these
+        # exact markers; JSON ensure_ascii would recreate them on stdout.
+        for marker, text in ((r"local_\u2603", "local_☃"),
+                             (r"local_\ud83d\ude00", "local_😀")):
+            with self.subTest(marker_kind=len(marker)), tempfile.TemporaryDirectory() as d:
+                p = Path(d) / "invented.wav"
+                p.write_bytes(wav())
+                body = json.dumps(response_obj(transcript=text), ensure_ascii=False).encode("utf-8")
+                self.assertNotIn(marker.encode("ascii"), body)
+                self.assertNotIn(marker, text)
+                intended = json.dumps({"schema": api.RECEIPT_SCHEMA,
+                    "wav_sha256": hashlib.sha256(wav()).hexdigest(),
+                    **{k: json.loads(body)[k] for k in ("model", "language_code", "transcript", "text", "degraded")}},
+                    ensure_ascii=True)
+                self.assertIn(marker, intended)
+                t = FakeTransport(body)
+                def key(name):
+                    self.assertEqual(name, api.KEY_ENV)
+                    t.key_reads += 1
+                    return marker
+                t.key = key
+                code, out, err = self.call_client(p, t)
+                self.assertEqual((code, out, err), (2, "", "The service returned unexpected sensitive text; output withheld.\n"))
+                self.assertEqual((t.key_reads, len(t.connections), len(t.requests), t.closes), (1, 1, 1, 1))
+                self.assertNotIn(marker, out + err)
+
+    def test_serialized_guard_preserves_normal_projection_and_decoded_refusal(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "invented.wav"
+            p.write_bytes(wav())
+            for response in (response_obj(transcript="local ☃"),
+                             response_obj(transcript="local 😀", ignored=MARKER)):
+                t = FakeTransport(json.dumps(response, ensure_ascii=False).encode("utf-8"))
+                code, out, err = self.call_client(p, t)
+                expected = json.dumps({"schema": api.RECEIPT_SCHEMA,
+                    "wav_sha256": hashlib.sha256(wav()).hexdigest(),
+                    **{k: response[k] for k in ("model", "language_code", "transcript", "text", "degraded")}},
+                    ensure_ascii=True) + "\n"
+                self.assertEqual((code, out, err), (0, expected, ""))
+                self.assertEqual((t.key_reads, len(t.connections), len(t.requests), t.closes), (1, 1, 1, 1))
+                self.assertNotIn(MARKER, out + err)
+            response = line(response_obj(text=MARKER)).replace(MARKER.encode("ascii"), rb"local-test-\u006darker-only")
+            self.assertNotIn(MARKER.encode("ascii"), response)
+            self.assertEqual(json.loads(response)["text"], MARKER)
+            t = FakeTransport(response)
+            code, out, err = self.call_client(p, t)
+            self.assertEqual((code, out, err), (2, "", "The service returned unexpected sensitive text; output withheld.\n"))
+            self.assertEqual((t.key_reads, len(t.connections), len(t.requests), t.closes), (1, 1, 1, 1))
+            self.assertNotIn(MARKER, out + err)
+
+
 if __name__ == "__main__":
     unittest.main()

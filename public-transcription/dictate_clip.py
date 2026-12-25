@@ -191,10 +191,15 @@ def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=N
             return 0
         require_no_tls_keylog()
         reader = key_reader or os.environ.get
-        result = dictate_once(raw, args.model, reader(KEY_ENV),
+        key = reader(KEY_ENV)
+        result = dictate_once(raw, args.model, key,
                               connection_factory=connection_factory)
         receipt = {"schema": RECEIPT_SCHEMA, "wav_sha256": captured, **result}
-        emit(json.dumps(receipt, ensure_ascii=True))
+        report = json.dumps(receipt, ensure_ascii=True)
+        # Serialization can recreate a literal ASCII key via JSON escapes.
+        require(key not in report,
+                "The service returned unexpected sensitive text; output withheld.")
+        emit(report)
         return 0
     except AdapterError as exc:
         print(str(exc), file=err)

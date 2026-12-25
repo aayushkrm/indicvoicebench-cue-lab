@@ -163,15 +163,15 @@ e323f901aa27f26bd51905360525c343b21c07d64fd5d26ba894c92e1a5edbf2  public-fixture
 32c7b4f183640b7267a9ee5408b2ae5706a1f011243d2c43fe3745353ff1509d  public-fixture-tools/translation_preview_tests/test_translation_preview.py
 1f0fb7506c973c2f9ec68e5d43d844639f2266ef54838f4ba9a06ae67d855d7e  public-fixture-tools/transport.py
 f68a1f84330796cb53ab493fb82aad20ddaff100b8da3c9aa30391c84d584e17  public-transcription/BOUND-RECEIPT.md
-1f2df21f66996d19b73c169f996855e0b082c9a4a19555dcdcc2909cf87b53b7  public-transcription/DICTATE.md
-d76aa5c85e6cb5dc90c56316b71b66be7a417414d5f5e7155a536254da62a09f  public-transcription/MANIFEST.sha256
+63f541b8506bfd33bdcaedb38975350632ef5b8aaf3e3629e4a5d6fdab7b3ac2  public-transcription/DICTATE.md
+6f51eb4775ea6690823cf6b3c4e0f7828568ba1264142d54d2747fa81d0598c8  public-transcription/MANIFEST.sha256
 505c4d702552fe8ae856cb7ecc371632e9205de8b2d3855ef756a6ebd3f39b8d  public-transcription/QA.json
 19c108e66f8d52ff0bbf8a2b34f55065362a3c8c86755131468d3bf4aaac5807  public-transcription/README.md
 be3408eb4da7637bf459220dc1849de8004630fcbe2ae2a3f38c801b49c57112  public-transcription/REVIEW-TRANSCRIPT.md
 660e65002354f7bbb3685f4ad8de1f17bbdd99490bd3d7fad80fe3ac52309881  public-transcription/bound-receipt-controls.json
 0c0be9a3bb03b6a9555b336841fbecc91b0d1f6a5589b5fbe889d37628354797  public-transcription/bound_receipt_tests/test_bound_receipt.py
-5ac85fc8f7b7e16febedcb8af0293ef612f174445c09b015789431bf801fd9d8  public-transcription/dictate_clip.py
-724cf2cf6c0978999abc9d827bc3f9861fcba22682af710d1598634acb78b3c8  public-transcription/dictate_tests/test_dictate.py
+a28c4cef84c6e59a4473e34fa650dcc9da55443d990d1daf13a09b841c8530c8  public-transcription/dictate_clip.py
+d95a6518545c290ecfeedfc9a11a616ad1464e2e092b02f275198e0e1a3d1584  public-transcription/dictate_tests/test_dictate.py
 eaaa44f192e93c4eb7db8ad7bfe755e3205eecf39ad6ae9e614ed4a3d9166b87  public-transcription/http_body.py
 49520649c11b530c9f283f178a5453498d00da7befd86407b9727b5558fcd456  public-transcription/review-transcript-controls.json
 f02874cb7b27e5ec46b47814cfa73d59db6bcdaeb71b870f39de48a7068dbd9b  public-transcription/review_dictate.py
@@ -250,7 +250,7 @@ SUITES = (
     ('document-source-walkthrough-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'document-source-review', '-p', 'test_source_walkthrough.py', '-q'), 'unittest', 5, 'fixed invented document source-gate walkthrough and exact local failure controls'),
     ('gate-stdin-tests', 'python', 'field-batch', ('-m', 'unittest', 'test_gate_stdin', 'test_gate_stdin_recipe', '-q'), 'unittest', 20, 'constructed raw JSON/FD, exact gate report, fixed-source transport and fixed invented voice-workflow recipe methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 35, 'mock transcription, local-input and optional captured-WAV digest methods'),
-    ('dictate-review-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'dictate_tests', '-q'), 'unittest', 20, 'invented raw/finished transitions, review-only provenance, degradation, one-shot mock transport and local receipt binding methods'),
+    ('dictate-review-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'dictate_tests', '-q'), 'unittest', 22, 'invented raw/finished transitions, review-only provenance, degradation, one-shot mock transport and local receipt binding methods'),
     ('transcript-review-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'review_transcript_tests', '-q'), 'unittest', 16, 'constructed declared intent and receipt Core traces, mock stdout handoff and bounded source, worker, FD and explicit paired-file capture methods'),
     ('bound-receipt-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'bound_receipt_tests', '-q'), 'unittest', 8, 'constructed local captured-WAV receipt mock handoff, old parity, v2 Core and digest refusal methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 44, 'mock fixture helpers and local-output methods'),
