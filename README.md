@@ -2,7 +2,7 @@
 
 **Keep a critical written value intact, or abstain when it cannot be resolved.** A time can change notation without changing meaning; a literal code cannot safely lose leading zeroes. Cue Lab makes that distinction inspectable with a decision and reason trace.
 
-**[Try live](https://aayushkrm.github.io/indicvoicebench-cue-lab/)** · **[Run the developer recipe](#run-a-local-change-review)** · **[Verify locally](#verify-the-release-in-one-offline-command)** · [Python routes](#use-in-python)
+**[Try live](https://aayushkrm.github.io/indicvoicebench-cue-lab/)** · **[Five-case source walkthrough](document-source-review/README.md#five-case-offline-walkthrough)** · **[Three-case written gate](#run-a-local-change-review)** · **[Offline verification](#verify-the-release-in-one-offline-command)** · [Python routes](#use-in-python)
 
 > **Evidence boundary:** The public browser runs six invented time/code examples locally. INR, tagged Hindi clock and civil-date comparators are separate offline Python modules, not browser features. Optional public API clients are mock-tested; this source contains no recorded speech, model responses, measured model quality or human listening observations.
 
@@ -135,6 +135,8 @@ The local browser Workflow illustrates, but does not invoke, three separate opt-
 Outside that unchanged browser workflow, the [fixed Mayura translation preview](public-fixture-tools/TRANSLATION.md) lets a caller inspect one existing invented English identifier fixture with explicitly requested Hindi native or international numerals, optionally request a translation using exact public `mayura:v1`, and independently review one stipulated complete token using the local comparator. This is a separate opt-in CLI, not an observed provider result or working-language coverage.
 
 Also outside the unchanged browser workflow, the [optional Document AI Extract transport](public-fixture-tools/DOCUMENT-EXTRACT.md) supports independently authorized one-shot capture for one fixed invented document, with separately explicit status and result requests. Local hash and transport checks only; every captured result remains pending independent review. Mock-tested, not demonstrated live.
+
+Also separate from the unchanged browser Workflow, **[Dictate](public-transcription/DICTATE.md)**: separately authorized clip upload with an independent WAV digest and a dated public snapshot, then a local raw-versus-finished written comparison against one stipulated clock/code. The degraded raw fallback is a hold, not a successful finishing trace. A matching finished field with a rejected or unresolved raw field is also a review hold; the reviewer exits 0 only when both written checks accept and finishing is declared non-degraded. The public client is mock-tested only. A distinct caller-stipulated review-only pair schema covers the 11-11 snapshot named in the public product blog without changing the exact 04/05 clip-client send allowlist or claiming a captured receipt.
 
 The three browser-illustrated API CLIs require a caller-supplied public model identifier. Each sending CLI requires explicit `--send` consent for a single request. These integrations have mock-only request/response tests and local checks, not demonstrated live-service success. No model defaults or fetched/synthesized result are embedded, and the browser uses none of these APIs live or requests credentials. An actual transcription remains recognition output, not proof of what was spoken or heard.
 

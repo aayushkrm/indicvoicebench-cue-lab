@@ -163,14 +163,18 @@ e323f901aa27f26bd51905360525c343b21c07d64fd5d26ba894c92e1a5edbf2  public-fixture
 32c7b4f183640b7267a9ee5408b2ae5706a1f011243d2c43fe3745353ff1509d  public-fixture-tools/translation_preview_tests/test_translation_preview.py
 1f0fb7506c973c2f9ec68e5d43d844639f2266ef54838f4ba9a06ae67d855d7e  public-fixture-tools/transport.py
 f68a1f84330796cb53ab493fb82aad20ddaff100b8da3c9aa30391c84d584e17  public-transcription/BOUND-RECEIPT.md
-c1c891661e8b8f62d3f108fed0e37259b804bac8bf56a0dc33e3d0f92ca1e4fb  public-transcription/MANIFEST.sha256
+1f2df21f66996d19b73c169f996855e0b082c9a4a19555dcdcc2909cf87b53b7  public-transcription/DICTATE.md
+d76aa5c85e6cb5dc90c56316b71b66be7a417414d5f5e7155a536254da62a09f  public-transcription/MANIFEST.sha256
 505c4d702552fe8ae856cb7ecc371632e9205de8b2d3855ef756a6ebd3f39b8d  public-transcription/QA.json
-f1861a062680dd04881e390bad778a717f92317c4a9ba45aaa1b448d182477f0  public-transcription/README.md
+19c108e66f8d52ff0bbf8a2b34f55065362a3c8c86755131468d3bf4aaac5807  public-transcription/README.md
 be3408eb4da7637bf459220dc1849de8004630fcbe2ae2a3f38c801b49c57112  public-transcription/REVIEW-TRANSCRIPT.md
 660e65002354f7bbb3685f4ad8de1f17bbdd99490bd3d7fad80fe3ac52309881  public-transcription/bound-receipt-controls.json
 0c0be9a3bb03b6a9555b336841fbecc91b0d1f6a5589b5fbe889d37628354797  public-transcription/bound_receipt_tests/test_bound_receipt.py
+5ac85fc8f7b7e16febedcb8af0293ef612f174445c09b015789431bf801fd9d8  public-transcription/dictate_clip.py
+724cf2cf6c0978999abc9d827bc3f9861fcba22682af710d1598634acb78b3c8  public-transcription/dictate_tests/test_dictate.py
 eaaa44f192e93c4eb7db8ad7bfe755e3205eecf39ad6ae9e614ed4a3d9166b87  public-transcription/http_body.py
 49520649c11b530c9f283f178a5453498d00da7befd86407b9727b5558fcd456  public-transcription/review-transcript-controls.json
+f02874cb7b27e5ec46b47814cfa73d59db6bcdaeb71b870f39de48a7068dbd9b  public-transcription/review_dictate.py
 8d46242ba8314afb20488fa1416747cf43c3b7c5dd76027d85aa4e7539bb75c5  public-transcription/review_transcript.py
 55d376290bec66f305599871d16a07ccc3e9a108d96fb5b7be4aa2f8bc40985c  public-transcription/review_transcript_tests/test_review_transcript.py
 0149c047b214ccef980600e2754f14086e4475dd529ff1e91e2972432d385e14  public-transcription/tests/expected-wav-sha-controls.json
@@ -191,7 +195,7 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = 'adb2b0146efaca9199f5035e82e23aa1bfa581977df900822c6d9eebb7a58455'
+PINNED['tests/test_verify_release.py'] = 'd25e48b462e09775682d6a73acafb7e68468a1e3b7395010785ca39da9fb66e9'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'document-source-review', 'field-batch', 'hindi-clock', 'listener-audit', 'literal-digits', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -246,6 +250,7 @@ SUITES = (
     ('document-source-walkthrough-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'document-source-review', '-p', 'test_source_walkthrough.py', '-q'), 'unittest', 5, 'fixed invented document source-gate walkthrough and exact local failure controls'),
     ('gate-stdin-tests', 'python', 'field-batch', ('-m', 'unittest', 'test_gate_stdin', 'test_gate_stdin_recipe', '-q'), 'unittest', 20, 'constructed raw JSON/FD, exact gate report, fixed-source transport and fixed invented voice-workflow recipe methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 35, 'mock transcription, local-input and optional captured-WAV digest methods'),
+    ('dictate-review-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'dictate_tests', '-q'), 'unittest', 20, 'invented raw/finished transitions, review-only provenance, degradation, one-shot mock transport and local receipt binding methods'),
     ('transcript-review-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'review_transcript_tests', '-q'), 'unittest', 16, 'constructed declared intent and receipt Core traces, mock stdout handoff and bounded source, worker, FD and explicit paired-file capture methods'),
     ('bound-receipt-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'bound_receipt_tests', '-q'), 'unittest', 8, 'constructed local captured-WAV receipt mock handoff, old parity, v2 Core and digest refusal methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 44, 'mock fixture helpers and local-output methods'),
