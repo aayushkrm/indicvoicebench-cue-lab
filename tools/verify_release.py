@@ -45,6 +45,11 @@ d1bc9b89b417b81c0982de4058f9a5c985ffd9754e14cbee4060541f6ce16989  currency-words
 64a1882d81da3eaa9c8250541d5f2f5e782fa76f8eb4b7efd4c49dfbac98fe45  currency-words/test_words.py
 03258460739c45763039a79f8a4af22259a16589aa35047f7be818d2d89714fe  data/examples.json
 67173765d3212e0884b7348c11dee1d835ad07d73bca6730f5e305048d652e5b  docs/METHODOLOGY.md
+f48599e79f46b068eb39101aaddb88aaad0b372596d3509ec399e9514468e0f4  field-batch/MANIFEST.sha256
+a9be88b1df9e434c0828694ad877df85a5dc569ff8ed8760addcf75ab17c7128  field-batch/POLICY.md
+be3d2d71f48763df10669a8605d20a2cef3658ecb4aeba3d6b5faa7c56bd7374  field-batch/README.md
+5585ad3c1e8ed40e16eac5056ae49e63059037cda48ce5a7396bd9c1817a1c2b  field-batch/test_typed_batch.py
+4ef9b882ee75055491ce966fcae9f6e79ceadaf40b87dcb930e6021fe339b168  field-batch/typed_batch.py
 bd3db2aba54bf86d85f939dd79bebc29c85d93625c2b66233cd1360626d9fec5  hindi-clock/MANIFEST.sha256
 e63ee229f6a7ddc7ee5d5fcb3432acac353e2cb0a28b1fb3eda32d407fcf2e3e  hindi-clock/POLICY.md
 2e3b08978661983bf4d38903a23c87034ac1b8946b5fc7f5b8fdc1228269b594  hindi-clock/QA.json
@@ -88,9 +93,9 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = '49a0280354c74c8b7e38843741c21929cd8fb9d0e83b6c4bbc61f85b3504a9c2'
+PINNED['tests/test_verify_release.py'] = '5e53ab10c4623b00046134d29715fbbe550e2147ed4216d4aa329e4d52f5ec23'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
-NESTED = ('currency-lab', 'currency-words', 'hindi-clock', 'listener-audit', 'public-fixture-tools', 'public-transcription')
+NESTED = ('currency-lab', 'currency-words', 'field-batch', 'hindi-clock', 'listener-audit', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
 MANIFESTS = frozenset({ROOT_MANIFEST, *(p + '/' + ROOT_MANIFEST for p in NESTED)})
 SHA_RE = re.compile(r'[0-9a-f]{64}', re.ASCII)
@@ -130,6 +135,7 @@ SUITES = (
     ('inr-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-lab', '-p', 'test_*.py', '-q'), 'unittest', 54, 'constructed INR policy and local-I/O methods'),
     ('inr-word-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-words', '-p', 'test_*.py', '-q'), 'unittest', 12, 'constructed INR word grammar and visible regression methods'),
     ('hindi-clock-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'hindi-clock', '-p', 'test_*.py', '-q'), 'unittest', 12, 'constructed Hindi tagged clock grammar and visible regression methods'),
+    ('field-batch-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_*.py', '-q'), 'unittest', 15, 'explicit in-memory route, direct-trace and fixed-source boundary methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 28, 'mock transcription and local-input methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 38, 'mock fixture helpers and local-output methods'),
     ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 19, 'unfilled template and artificial structure methods'),

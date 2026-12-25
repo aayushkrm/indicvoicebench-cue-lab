@@ -61,9 +61,9 @@ class ReleaseVerifierTests(unittest.TestCase):
         restored, sha = v.verify_tree(self.root, self.sha)
         self.assertEqual(restored, self.files)
         self.assertEqual(sha, self.sha)
-        self.assertEqual(len(restored), 74)
-        self.assertEqual(len(v.MANIFESTS), 7)
-        self.assertEqual(len(v.PINNED), 70)
+        self.assertEqual(len(restored), 79)
+        self.assertEqual(len(v.MANIFESTS), 8)
+        self.assertEqual(len(v.PINNED), 75)
         self.assertEqual(restored['public-transcription/http_body.py'],restored['public-fixture-tools/http_body.py'])
         self.assertEqual(restored['currency-words/reference/inr_comparator.py'],restored['currency-lab/inr_comparator.py'])
 
@@ -197,7 +197,7 @@ class ReleaseVerifierTests(unittest.TestCase):
 
     def test_fixed_commands_and_workdirs(self):
         runtimes={'python':'/example/local/python','node':'/example/local/node'}
-        self.assertEqual(len(v.SUITES),11)
+        self.assertEqual(len(v.SUITES),12)
         self.assertEqual(v.RUNTIME_PROBES,(
             ('python-identity','python','.',('-I','-c',v.PY_IDENTITY)),
             ('node-identity','node','.',('-p',v.NODE_IDENTITY))))
@@ -230,7 +230,7 @@ class ReleaseVerifierTests(unittest.TestCase):
             report=v.verify_release(self.root,self.sha)
         self.assertEqual(report['status'],'PASS')
         self.assertEqual([s[0] for s in seen],[p[0] for p in v.RUNTIME_PROBES]+[s[0] for s in v.SUITES])
-        self.assertEqual(len(report['checks']),11)
+        self.assertEqual(len(report['checks']),12)
         self.assertEqual(report['schema'],'cue-lab-offline-release-check/2')
         self.assertEqual(report['runtime_identity'],{
             'python':{'version':'3.12.16','releaselevel':'final','serial':0,'unicode':'15.0.0'},
