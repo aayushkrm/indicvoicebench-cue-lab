@@ -124,6 +124,12 @@ c5afabb3b20357f2d64780d97174dfcb9a3e1edf2d2b7a95bfc774830bb1f344  listener-audit
 c49bc7395173af6abb779e7ba36f42cd51a348de23fa77701593bfc9a30f1fa0  listener-audit/examples/template-observations.json
 b76c55afaa25b07393c1d22c09ecf5470b46e2c72b0f7e9323521a41d8baa89f  listener-audit/tests/test_validate.py
 8619e72a69cda9eab08e9bb594ebfa1f6881921c125f5eddbb3d862f7a1897f4  listener-audit/validate.py
+ee9e571f91a2055097a280f030c48c2f31ad3e17d2936360b5bb143fbf35f8a3  literal-digits/MANIFEST.sha256
+46b74320978739eb5bab7c64e70bc9ffa39787d92384c1a6d0fd68f2b755e9a4  literal-digits/README-PROFILE-V2.md
+ad8ff9c44443eb2ee40fef88df5119da6b768743af551ac6f4dc043ecd79c4b5  literal-digits/README.md
+3140e0948f144f10e669dc9c7324f3461a5e43c66b4cc5cc537f2b3899de5798  literal-digits/compare_tokens.py
+3d2952461b206c6ec2329db97ef221bee717265fe15a44c5e29e22897c5059f6  literal-digits/test_compare_profiles.py
+6793a6bc6bb2328ed4c971ce6928936c7487c1f8e06833db6745287be3be8db8  literal-digits/test_compare_tokens.py
 00c6d2dfcb8c6bf2d97915b920150897627eddb4380a26bc979239390d39159b  public-fixture-tools/MANIFEST.sha256
 bbafd57cd747998bb0864a034b10d3848b5ae150b0489360f3562141eff6b08e  public-fixture-tools/QA.json
 da903c2b6431b54883e1766da811987dd20bc57b5a04cea527432138f254bf22  public-fixture-tools/README.md
@@ -162,9 +168,9 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = 'b555ef51669b5697412ed05852dc99dcb3f622ad58ac2e25371204f2d2a4fcba'
+PINNED['tests/test_verify_release.py'] = 'adbc06858f551e10d31c07a0e4d43e8d6aa8d1a7204630cdcd304da0dd4f57b6'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
-NESTED = ('civil-date', 'currency-lab', 'currency-words', 'field-batch', 'hindi-clock', 'listener-audit', 'public-fixture-tools', 'public-transcription')
+NESTED = ('civil-date', 'currency-lab', 'currency-words', 'field-batch', 'hindi-clock', 'listener-audit', 'literal-digits', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
 MANIFESTS = frozenset({ROOT_MANIFEST, *(p + '/' + ROOT_MANIFEST for p in NESTED)})
 SHA_RE = re.compile(r'[0-9a-f]{64}', re.ASCII)
@@ -202,6 +208,8 @@ SUITES = (
     ('typed-field-properties', 'node', '.', ('tests/test_properties.cjs',), 'properties', 66920, 'generated time/code state cases'),
     ('time-code-change-review-tests', 'node', '.', ('tests/test_change_review.cjs',), 'change-review', 18, 'constructed paired Core traces and 18 descriptor/dependency/fault boundary recipes'),
     ('build-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_build.py', '-q'), 'unittest', 3, 'local build and CSP regression methods'),
+    ('literal-digit-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_compare_tokens.py', '-q'), 'unittest', 6, 'constructed cross-script literal-sequence, actual CLI and local I/O methods'),
+    ('indic-decimal-profile-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_compare_profiles.py', '-q'), 'unittest', 8, 'explicit ten-alphabet profile, exact legacy and actual CLI constructed boundaries'),
     ('inr-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-lab', '-p', 'test_*.py', '-q'), 'unittest', 54, 'constructed INR policy and local-I/O methods'),
     ('inr-word-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-words', '-p', 'test_*.py', '-q'), 'unittest', 12, 'constructed INR word grammar and visible regression methods'),
     ('hindi-clock-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'hindi-clock', '-p', 'test_*.py', '-q'), 'unittest', 12, 'constructed Hindi tagged clock grammar and visible regression methods'),
