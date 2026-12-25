@@ -1,0 +1,514 @@
+"""One-command, offline verification of this exact Cue Lab release (POSIX)."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import select
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+
+# The preceding reviewed release's unchanged member bytes. This lock guards
+# the code we execute even if somebody accidentally regenerates a manifest.
+# It does not authenticate this verifier or its own release manifest.
+_BASELINE = """60c9bdd905fcf45ac485c680d32e9773962cf061b6f041dcddd033911558a672  .gitignore
+fe78768a5b13c2cf2f8b95e579b5b2894d321c8169aad12b502cc2ad17ea3b32  browser-qa.json
+9b551111577624cbafeb82b74b18a526d4b4e16944530849bb74567063a9ca5a  currency-lab/MANIFEST.sha256
+6884c1a0ebbd0e4ed9eb4b6b6123c2fee657d603853e19e5a115604ddfb97a4b  currency-lab/POLICY.md
+5ab21f66814584fa6b27eafa26182f858c387fd954f44f0db942838357b13b84  currency-lab/QA.json
+b3df8630610adf1cc3d9b57572c486a59340bc83756d162cb1a717dc31ef322f  currency-lab/README.md
+79a47471b4b7087c502cd6e466da32ec45daf13655116c3645ff64b911d47133  currency-lab/development-controls.json
+f7b10d311f9f26e4f56e5d36ab6f99384d6b20abfa76b8f2f7c32bde83174926  currency-lab/evaluate_controls.py
+270385a1a870a0bc56d2018a4baee4fe14e8633bf8a38c852ba4c42a9884b733  currency-lab/inr_comparator.py
+a9c59a7af5da294e111a51b7a97c20442df717bb9f559d859f3cf64caeb9e596  currency-lab/local_io.py
+0f26179f7f8d6781ff073da525d45e8db047f6325e843de845eb069895da765a  currency-lab/reviewer-controls.json
+ac13879cf9bc59796457eb3c7443f7b41b754734e68296ca49496cb89bb50929  currency-lab/reviewer-side-values.json
+c2febb3ccd6958b1643c32e2df1f3aed6dc3278fdb89f864d6489d17c539a97a  currency-lab/test_inr_comparator.py
+5b729a136e3515630b680abacad659e9f9a29260c7235bf0dfca38fe731df816  currency-lab/test_local_io.py
+64c9557d1b3046a7ca43caccc01ee3f905bd09487e689c017488c0a167c0e4fd  currency-lab/test_reviewer_regression.py
+03258460739c45763039a79f8a4af22259a16589aa35047f7be818d2d89714fe  data/examples.json
+67173765d3212e0884b7348c11dee1d835ad07d73bca6730f5e305048d652e5b  docs/METHODOLOGY.md
+651eeffecdf86e9e9bf363cd7961903941c6b5385e88faaadfb793b6491f899c  index.html
+deac7fcd72ee120a82cbfc4fbff7bfab100fbeac9a6bef181816b30ba88229c0  listener-audit/MANIFEST.sha256
+720ca884cd4ef2692e21b1bd0337565870ecbcbebb0c544910bc4984ecff8140  listener-audit/QA.json
+8de3e84f747f68c431c4e0bcb1c1b96bd6603c94200c37075b8b6fac06247577  listener-audit/README.md
+6b860fbaa7680b304e042ad021bac8d5c1d42de9ef21d35fe1d448cff5836f26  listener-audit/examples/template-manifest.json
+c49bc7395173af6abb779e7ba36f42cd51a348de23fa77701593bfc9a30f1fa0  listener-audit/examples/template-observations.json
+9bcd61b6dfe52b8e7f79df30cf90b23098e33dd2307187208ecb872ee893cec8  listener-audit/tests/test_validate.py
+1660af364c681e3f17ba122824f11e86d852d92aff3aa5e57d8b32943359c062  listener-audit/validate.py
+812b1ca5ba679fffdbc74313b8d2ebd56f94eb9038d685d76c7d16c8fc3dd876  public-fixture-tools/MANIFEST.sha256
+347081ad30582b28fa4f21271e8f327f90926bca28eeb01bf26b779c392df154  public-fixture-tools/QA.json
+135da467eea644ff5bdd945bed636333bc72b0bd6dd67f37d6f20f7c46938a24  public-fixture-tools/README.md
+c5bd705d865f1053cf3989cfa31508052bcfe54b0d6e7d07358d79e5535811ac  public-fixture-tools/advisory.py
+c252eb5c4e651e4e0d63facb5420811414d5620663232383ee5e3cb1351dac10  public-fixture-tools/fixtures.py
+7562e0522334452f90a1004fe48c8211e51d8ab0e35c8af335e6ccc6a339dc3c  public-fixture-tools/synthesize.py
+a2bf49099c4ab7e3c4884490c9475dcd8b6860b5ac6522fad742740d38337eb2  public-fixture-tools/tests/test_public_fixture_tools.py
+f31c74bd317ebd2029472550f440413f4c975a06bd3696162b50c89a241a3b2c  public-fixture-tools/transport.py
+33a2ef2f79527a5748d5f9d770b20fc3ae94bf8b9fae2d506f3318c3d39f97d1  public-transcription/MANIFEST.sha256
+8e7daf4a0412ed50fc1254bb75e00d8fec126ba1f85e7bcbfe24ff9dfc7e7508  public-transcription/QA.json
+0e7ec6ffae0265b4cb112a1cb7d0821e4e18b4db0da614397cb81c4de07a9bb9  public-transcription/README.md
+b8d78348a3c2ef9cb71cc46ed6784d8c52cc002beb04d65a46c33bd15ddf0816  public-transcription/tests/test_transcribe.py
+8f8efcc0b02bd276c56d47b00691565dd66e71528f3f42271d672ad76130d13d  public-transcription/transcribe.py
+afc81bd4b3fcac4e9249b748c956b446eeea3877dba9349f7326300a87f82b3d  src/cue-check.js
+b70a53a058fa3ea8a7dfac5a6c0acb2dc053d8973e947a89017ad3c45b4b39fc  src/index.template.html
+655469cd736d3a863e916352080c482ade2b10f912590b8184cdee9aa99e3ac7  src/style.css
+759b6d9296eec9871d0651770582a47c9e88dd784e1bca7e1f5dc6bc22fa85be  src/ui.js
+3949de9bbfd0a83aafe8f74c6953f53d8874e5167ed8999b5582e887278d6ddc  tests/property-qa.json
+fa6df071b8ded35541b89f9bf4bdb48d2f9c1fb111deaf34ca98f48bdbba6953  tests/test_build.py
+e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_demo.cjs
+4399e8bb3369650e02264e984cbc2a5eb9252f5489a8c8cf9f4150e5f0842d2d  tests/test_properties.cjs
+2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
+755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
+PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _BASELINE.splitlines()))
+PINNED['tests/test_verify_release.py'] = '36a865f56ed9df044e2a744b466b765fcb417f9cfc7d8119943f58c1ee7beef1'
+RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
+NESTED = ('currency-lab', 'listener-audit', 'public-fixture-tools', 'public-transcription')
+ROOT_MANIFEST = 'MANIFEST.sha256'
+MANIFESTS = frozenset({ROOT_MANIFEST, *(p + '/' + ROOT_MANIFEST for p in NESTED)})
+SHA_RE = re.compile(r'[0-9a-f]{64}', re.ASCII)
+MANIFEST_LINE = re.compile(r'([0-9a-f]{64})  ([A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*)', re.ASCII)
+MAX_FILE = 1024 * 1024
+MAX_MANIFEST = 64 * 1024
+MAX_TOTAL = 8 * 1024 * 1024
+OUTPUT_LIMIT = 64 * 1024
+TIMEOUT_SECONDS = 90
+
+# No arguments, paths, executable names, model identifiers, or shell strings
+# supplied by a caller are admitted into this fixed execution plan.
+PY_FLAGS = ('-S', '-B', '-E', '-X', 'utf8')
+SUITES = (
+    ('standalone-build', 'python', '.', ('tools/build.py', '--check'), 'build', 1, 'deterministic HTML byte equality'),
+    ('typed-field-controls', 'node', '.', ('tests/test_demo.cjs',), 'demo', 40, 'authored state and parser-boundary checks'),
+    ('typed-field-properties', 'node', '.', ('tests/test_properties.cjs',), 'properties', 66920, 'generated time/code state cases'),
+    ('build-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_build.py', '-q'), 'unittest', 3, 'local build and CSP regression methods'),
+    ('inr-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-lab', '-p', 'test_*.py', '-q'), 'unittest', 54, 'constructed INR policy and local-I/O methods'),
+    ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 22, 'mock transcription and local-input methods'),
+    ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 32, 'mock fixture helpers and local-output methods'),
+    ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 19, 'unfilled template and artificial structure methods'),
+    ('release-verifier-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_verify_release.py', '-q'), 'unittest', 37, 'local integrity and subprocess-boundary methods'),
+)
+SUITE_MAP = {row[0]:row for row in SUITES}
+
+
+class Refusal(Exception):
+    """An intentionally path-free, fixed error code."""
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _require_posix():
+    # The exact guarantees rely on descriptor-relative POSIX operations.
+    if (os.name != 'posix' or not all(hasattr(os, x) for x in ('O_NOFOLLOW', 'O_NONBLOCK', 'O_DIRECTORY', 'O_CLOEXEC', 'killpg'))
+            or not {os.open, os.stat}.issubset(os.supports_dir_fd)
+            or os.stat not in os.supports_follow_symlinks or os.scandir not in os.supports_fd):
+        raise Refusal('unsupported-local-platform')
+
+
+def _file_signature(info):
+    return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+def _dir_signature(info):
+    return (info.st_dev, info.st_ino, info.st_mode, info.st_mtime_ns, info.st_ctime_ns)
+
+
+def _ignore(name, prefix):
+    # Never stat, traverse, or copy these names into the executed snapshot.
+    return (prefix == '' and name == '.git') or name in {'__pycache__', '.DS_Store'} or name.endswith('.pyc')
+
+
+def _safe_path(path):
+    return (isinstance(path, str) and bool(MANIFEST_LINE.fullmatch('0'*64 + '  ' + path))
+            and not any(part in {'.', '..'} for part in path.split('/')))
+
+
+def _read_file(fd, name, relative):
+    cap = MAX_MANIFEST if relative in MANIFESTS else MAX_FILE
+    before = os.stat(name, dir_fd=fd, follow_symlinks=False)
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+        raise Refusal('not-single-link-regular-file')
+    if before.st_size < 0 or before.st_size > cap:
+        raise Refusal('file-too-large')
+    f = os.open(name, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=fd)
+    try:
+        opened = os.fstat(f)
+        if not stat.S_ISREG(opened.st_mode) or _file_signature(before) != _file_signature(opened):
+            raise Refusal('file-identity-changed')
+        chunks = bytearray()
+        while len(chunks) <= cap:
+            block = os.read(f, min(64 * 1024, cap + 1 - len(chunks)))
+            if not block:
+                break
+            chunks.extend(block)
+            if len(chunks) > cap:
+                raise Refusal('file-too-large')
+        after = os.fstat(f)
+        current = os.stat(name, dir_fd=fd, follow_symlinks=False)
+        if (_file_signature(before) != _file_signature(after) or _file_signature(before) != _file_signature(current)
+                or len(chunks) != before.st_size):
+            raise Refusal('file-identity-changed')
+        return bytes(chunks)
+    finally:
+        os.close(f)
+
+
+def _collect(root: Path) -> dict[str, bytes]:
+    _require_posix()
+    directories = {str(parent) for name in RELEASE_FILES for parent in PurePosixPath(name).parents if str(parent) != '.'}
+    result = {}
+    total = 0
+    dir_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
+
+    def scan(fd, prefix, original):
+        nonlocal total
+        if not stat.S_ISDIR(original.st_mode):
+            raise Refusal('not-release-directory')
+        # First inventory only one directory level. Refuse unlisted names
+        # before opening any file in that directory. No unlisted path is stat'ed.
+        seen = set()
+        found = []
+        with os.scandir(fd) as entries:
+            for entry in entries:
+                name = entry.name
+                if _ignore(name, prefix):
+                    continue
+                rel = prefix + name
+                if rel in seen or (rel not in directories and rel not in RELEASE_FILES):
+                    raise Refusal('unlisted-release-member')
+                seen.add(rel)
+                found.append((rel, name))
+        for rel, name in sorted(found):
+            if rel in directories:
+                before = os.stat(name, dir_fd=fd, follow_symlinks=False)
+                if not stat.S_ISDIR(before.st_mode):
+                    raise Refusal('not-release-directory')
+                child = os.open(name, dir_flags, dir_fd=fd)
+                try:
+                    opened = os.fstat(child)
+                    if _dir_signature(opened) != _dir_signature(before):
+                        raise Refusal('directory-identity-changed')
+                    scan(child, rel + '/', opened)
+                    if _dir_signature(os.stat(name, dir_fd=fd, follow_symlinks=False)) != _dir_signature(before):
+                        raise Refusal('directory-identity-changed')
+                finally:
+                    os.close(child)
+            else:
+                value = _read_file(fd, name, rel)
+                total += len(value)
+                if total > MAX_TOTAL:
+                    raise Refusal('release-too-large')
+                result[rel] = value
+        if _dir_signature(os.fstat(fd)) != _dir_signature(original):
+            raise Refusal('directory-identity-changed')
+
+    try:
+        before = os.lstat(root)
+        if not stat.S_ISDIR(before.st_mode):
+            raise Refusal('not-release-directory')
+        fd = os.open(root, dir_flags)
+        try:
+            opened = os.fstat(fd)
+            if _dir_signature(before) != _dir_signature(opened):
+                raise Refusal('directory-identity-changed')
+            scan(fd, '', opened)
+            if _dir_signature(os.lstat(root)) != _dir_signature(before):
+                raise Refusal('directory-identity-changed')
+        finally:
+            os.close(fd)
+    except OSError:
+        raise Refusal('release-read-refused') from None
+    if set(result) != RELEASE_FILES:
+        raise Refusal('missing-release-member')
+    return result
+
+
+def parse_manifest(data: bytes, expected: frozenset[str]) -> dict[str, str]:
+    if len(data) > MAX_MANIFEST or not data.endswith(b'\n'):
+        raise Refusal('malformed-manifest')
+    try:
+        lines = data.decode('ascii').split('\n')[:-1]
+    except UnicodeDecodeError:
+        raise Refusal('malformed-manifest') from None
+    parsed = {}
+    for line in lines:
+        m = MANIFEST_LINE.fullmatch(line)
+        if not m or not _safe_path(m[2]):
+            raise Refusal('malformed-manifest')
+        if m[2] in parsed:
+            raise Refusal('duplicate-manifest-member')
+        if m[2] not in expected:
+            raise Refusal('unlisted-manifest-member')
+        parsed[m[2]] = m[1]
+    if set(parsed) != expected:
+        raise Refusal('missing-manifest-member')
+    return parsed
+
+
+def verify_tree(root: Path, expected_manifest: str | None = None) -> tuple[dict[str, bytes], str]:
+    if expected_manifest is not None and not SHA_RE.fullmatch(expected_manifest):
+        raise Refusal('invalid-manifest-digest')
+    files = _collect(root)
+    root_hash = digest(files[ROOT_MANIFEST])
+    if expected_manifest is not None and expected_manifest != root_hash:
+        raise Refusal('manifest-digest-mismatch')
+    actual = {k:digest(v) for k,v in files.items()}
+    main = parse_manifest(files[ROOT_MANIFEST], RELEASE_FILES - {ROOT_MANIFEST})
+    if any(actual[k] != v for k,v in main.items()):
+        raise Refusal('root-checksum-mismatch')
+    for prefix in NESTED:
+        start = prefix + '/'
+        manifest = start + ROOT_MANIFEST
+        names = frozenset(k[len(start):] for k in RELEASE_FILES if k.startswith(start) and k != manifest)
+        nested = parse_manifest(files[manifest], names)
+        if any(actual[start + k] != v for k,v in nested.items()):
+            raise Refusal('nested-checksum-mismatch')
+    if any(actual[k] != v for k,v in PINNED.items()):
+        raise Refusal('reviewed-payload-mismatch')
+    return files, root_hash
+
+
+def _make_snapshot(target: Path, files: dict[str, bytes]):
+    if set(files) != RELEASE_FILES:
+        raise Refusal('snapshot-member-mismatch')
+    target.mkdir(mode=0o700)
+    for name in sorted(files):
+        dest = target.joinpath(*PurePosixPath(name).parts)
+        dest.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        fd = os.open(dest, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_CLOEXEC | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(files[name])
+
+
+def _runtime_paths() -> dict[str, str]:
+    # Trust the caller's installed interpreters, not arbitrary command flags.
+    # Only absolute PATH directories participate; no current-directory lookup.
+    path = os.environ.get('PATH', os.defpath)
+    absolute_dirs = [p for p in path.split(os.pathsep) if os.path.isabs(p)]
+    node = shutil.which('node', path=os.pathsep.join(absolute_dirs)) if absolute_dirs else None
+    try:
+        if not node or not sys.executable or not os.path.isabs(sys.executable):
+            raise Refusal('required-runtime-not-found')
+        runtimes = {'python':str(Path(sys.executable).resolve(strict=True)), 'node':str(Path(node).resolve(strict=True))}
+        for executable in runtimes.values():
+            if (not os.path.isabs(executable) or os.pathsep in executable or not stat.S_ISREG(os.stat(executable).st_mode)
+                    or not os.access(executable, os.X_OK)):
+                raise Refusal('required-runtime-not-found')
+        return runtimes
+    except OSError:
+        raise Refusal('required-runtime-not-found') from None
+
+
+def _temporary_parent(root: Path) -> Path:
+    # Avoid tempfile's implicit fallback to cwd (and its write probes).
+    # A user-selected standard TMPDIR must already exist outside the release.
+    selected = os.environ.get('TMPDIR', '/tmp')
+    if not os.path.isabs(selected):
+        raise Refusal('temporary-parent-refused')
+    try:
+        parent = Path(selected).resolve(strict=True)
+        source = root.resolve(strict=True)
+        if (parent == source or source in parent.parents or not stat.S_ISDIR(os.stat(parent).st_mode)
+                or not os.access(parent, os.W_OK | os.X_OK)):
+            raise Refusal('temporary-parent-refused')
+        return parent
+    except OSError:
+        raise Refusal('temporary-parent-refused') from None
+
+
+def _child_env(work: Path, runtimes: dict[str, str]) -> dict[str, str]:
+    # Construct rather than filter os.environ; do not copy keys, proxies,
+    # Python/Node loading options, config tokens or the caller's home.
+    home = work / 'home'; temp = work / 'tmp'; cache = work / 'cache'
+    for directory in (home, temp, cache):
+        directory.mkdir(mode=0o700)
+    return {'PATH':os.pathsep.join(dict.fromkeys(str(Path(p).parent) for p in runtimes.values())),
+            'HOME':str(home), 'TMPDIR':str(temp), 'TMP':str(temp), 'TEMP':str(temp), 'XDG_CACHE_HOME':str(cache),
+            'LANG':'C', 'LC_ALL':'C', 'PYTHONUTF8':'1', 'PYTHONNOUSERSITE':'1', 'PYTHONDONTWRITEBYTECODE':'1'}
+
+
+def _kill_group(proc):
+    # A reaped leader must not be used as a fresh PID/group target.
+    if proc.returncode is not None:
+        return
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        raise Refusal('process-cleanup-failed') from None
+
+
+def _fixed_command(suite_id: str, snapshot: Path, runtimes: dict[str, str]):
+    if suite_id not in SUITE_MAP:
+        raise Refusal('unapproved-suite')
+    _, runtime, cwd, args, _, _, _ = SUITE_MAP[suite_id]
+    command = [runtimes[runtime], *(PY_FLAGS if runtime=='python' else ()), *args]
+    return command, snapshot / cwd
+
+
+def _capture(suite_id: str, snapshot: Path, runtimes: dict[str, str], env: dict[str, str]) -> bytes:
+    command, cwd = _fixed_command(suite_id, snapshot, runtimes)
+    try:
+        proc = subprocess.Popen(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                start_new_session=True, close_fds=True, shell=False)
+    except OSError:
+        raise Refusal('process-launch-failed') from None
+    deadline = time.monotonic() + TIMEOUT_SECONDS
+    output = bytearray()
+    try:
+        if proc.stdout is None:
+            raise Refusal('process-capture-failed')
+        fd = proc.stdout.fileno()
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise Refusal('process-timeout')
+            readable, _, _ = select.select([fd], [], [], remaining)
+            if not readable:
+                raise Refusal('process-timeout')
+            block = os.read(fd, min(8192, OUTPUT_LIMIT + 1 - len(output)))
+            if not block:
+                break
+            output.extend(block)
+            if len(output) > OUTPUT_LIMIT:
+                raise Refusal('process-output-limit')
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise Refusal('process-timeout')
+        try:
+            code = proc.wait(timeout=remaining)
+        except subprocess.TimeoutExpired:
+            raise Refusal('process-timeout') from None
+        if code:
+            raise Refusal('process-exit-nonzero')
+        return bytes(output)
+    except (OSError, ValueError):
+        _kill_group(proc)
+        raise Refusal('process-capture-failed') from None
+    except BaseException:
+        _kill_group(proc)
+        raise
+    finally:
+        if proc.stdout is not None:
+            proc.stdout.close()
+
+
+def _interpret(suite_id: str, raw: bytes) -> dict:
+    if suite_id not in SUITE_MAP:
+        raise Refusal('unapproved-suite')
+    _, _, _, _, kind, count, scope = SUITE_MAP[suite_id]
+    try:
+        out = raw.decode('utf-8', errors='strict').strip()
+    except UnicodeDecodeError:
+        raise Refusal('unexpected-suite-summary') from None
+    if kind == 'build':
+        valid = out == 'Standalone build verified.'
+    elif kind == 'demo':
+        valid = out.splitlines() == ['18 constructed illustration labels verified; 10 separate parser guard controls.', '12 additional input-boundary regressions verified.']
+    elif kind == 'properties':
+        def unique(pairs):
+            result = {}
+            for key, value in pairs:
+                if key in result:
+                    raise ValueError('duplicate output key')
+                result[key] = value
+            return result
+        def nonfinite(_):
+            raise ValueError('nonfinite output')
+        try:
+            value=json.loads(out, object_pairs_hook=unique, parse_constant=nonfinite)
+        except (ValueError, RecursionError):
+            raise Refusal('unexpected-suite-summary') from None
+        expected = {'status':'PASS','scope':'synthetic parser arithmetic and format closure only, not measured speech or model quality',
+                    'counts':{'clock':{'accept':8460,'reject':14400,'abstain':3060},'identifier':{'accept':10000,'reject':21000,'abstain':10000}},'total':66920}
+        valid = json.dumps(value,sort_keys=True,separators=(',',':')) == json.dumps(expected,sort_keys=True,separators=(',',':'))
+    elif kind == 'unittest':
+        matches = re.findall(r'(?m)^Ran ([0-9]+) tests? in [0-9]+(?:\.[0-9]+)?s$', out)
+        valid = matches == [str(count)] and out.splitlines()[-1:] == ['OK']
+    else:
+        valid = False
+    if not valid:
+        raise Refusal('unexpected-suite-summary')
+    return {'suite':suite_id,'status':'PASS','count':count,'scope':scope}
+
+
+def verify_release(root: Path, expected_manifest: str | None = None) -> dict:
+    stage = 'source-integrity'
+    checks = []
+    report = {'schema':'cue-lab-offline-release-check/1','status':'FAIL','source_members':None,'manifests':None,
+              'manifest_sha256':None,'external_manifest_digest_checked':False,'checks':checks,
+              'browser_runtime':'NOT_TESTED','live_api':'NOT_TESTED','human_observations':'NOT_TESTED',
+              'scope':'offline source consistency and separate constructed checks; no publisher authentication, model/speech quality, security certification or disclosure approval'}
+    try:
+        files, root_hash = verify_tree(root, expected_manifest)
+        report.update(source_members=len(files),manifests=len(MANIFESTS),manifest_sha256=root_hash,
+                      external_manifest_digest_checked=expected_manifest is not None)
+        stage = 'runtime-selection'
+        runtimes = _runtime_paths()
+        stage = 'private-temporary-snapshot'
+        with tempfile.TemporaryDirectory(prefix='cue-lab-verify-', dir=_temporary_parent(root)) as tmp:
+            work = Path(tmp)
+            info = os.lstat(work)
+            if not stat.S_ISDIR(info.st_mode) or (info.st_mode & 0o077) or info.st_uid != os.getuid():
+                raise Refusal('temporary-directory-not-private')
+            snapshot = work / 'source'
+            _make_snapshot(snapshot, files)
+            copied, _ = verify_tree(snapshot, root_hash)
+            if copied != files:
+                raise Refusal('snapshot-byte-mismatch')
+            env = _child_env(work, runtimes)
+            for suite in SUITES:
+                stage = suite[0]
+                checks.append(_interpret(stage, _capture(stage, snapshot, runtimes, env)))
+            stage = 'snapshot-recheck'
+            after, _ = verify_tree(snapshot, root_hash)
+            if after != files:
+                raise Refusal('snapshot-byte-mismatch')
+            stage = 'original-recheck'
+            current, _ = verify_tree(root, root_hash)
+            if current != files:
+                raise Refusal('release-changed-during-check')
+        report['status']='PASS'
+    except Refusal as err:
+        report.update(failed_stage=stage,reason=str(err))
+    except Exception:
+        report.update(failed_stage=stage,reason='local-verification-failed')
+    return report
+
+
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else argv
+    expected = None
+    if args == ['--help']:
+        print('Usage: python -I -S -B tools/verify_release.py [--expected-manifest-sha256 DIGEST]')
+        return 0
+    if args:
+        if len(args)!=2 or args[0]!='--expected-manifest-sha256' or not SHA_RE.fullmatch(args[1]):
+            print(json.dumps({'status':'FAIL','failed_stage':'arguments','reason':'invalid-arguments'}))
+            return 2
+        expected=args[1]
+    # Do not accept caller-selected source paths or discover parent projects.
+    root = Path(__file__).absolute().parent.parent
+    try:
+        report = verify_release(root, expected)
+    except KeyboardInterrupt:
+        print(json.dumps({'status':'FAIL','failed_stage':'interrupted','reason':'cancelled'}))
+        return 2
+    print(json.dumps(report,indent=2,ensure_ascii=True))
+    return 0 if report['status']=='PASS' else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
