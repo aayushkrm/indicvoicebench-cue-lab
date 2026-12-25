@@ -61,9 +61,9 @@ class ReleaseVerifierTests(unittest.TestCase):
         restored, sha = v.verify_tree(self.root, self.sha)
         self.assertEqual(restored, self.files)
         self.assertEqual(sha, self.sha)
-        self.assertEqual(len(restored), 79)
+        self.assertEqual(len(restored), 80)
         self.assertEqual(len(v.MANIFESTS), 8)
-        self.assertEqual(len(v.PINNED), 75)
+        self.assertEqual(len(v.PINNED), 76)
         self.assertEqual(restored['public-transcription/http_body.py'],restored['public-fixture-tools/http_body.py'])
         self.assertEqual(restored['currency-words/reference/inr_comparator.py'],restored['currency-lab/inr_comparator.py'])
 

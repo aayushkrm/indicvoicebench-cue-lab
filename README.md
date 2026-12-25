@@ -1,39 +1,71 @@
 # IndicVoiceBench · Cue Lab
 
-A standalone research illustration for evaluating meaning-critical written fields. A clock can have equivalent written forms; a literal access code cannot safely lose leading zeroes. Cue Lab makes **Accept**, **Reject** and **Abstain** inspectable rather than hiding each comparison behind a single similarity score.
+**Keep a critical written value intact, or abstain when it cannot be resolved.** A time can change notation without changing meaning; a literal code cannot safely lose leading zeroes. Cue Lab makes that distinction inspectable with a decision and reason trace.
 
-**[Open the live Cue Lab](https://aayushkrm.github.io/indicvoicebench-cue-lab/)** · [Research methodology](docs/METHODOLOGY.md) · [Offline verification](#verify-the-release-in-one-offline-command)
+**[Try live](https://aayushkrm.github.io/indicvoicebench-cue-lab/)** · **[Use in Python](#use-in-python)** · **[Verify locally](#verify-the-release-in-one-offline-command)**
+
+> **Evidence boundary:** The public browser runs six invented time/code examples locally. INR and tagged Hindi clock comparators are separate offline Python modules, not browser features. Optional public API clients are mock-tested; this source contains no recorded speech, model responses, measured model quality or human listening observations.
 
 ## A 60-second walkthrough
 
-1. **Same time, different surface.** In *Gallery shutters*, select **Equivalent surface**. The stipulated time `21:46` and `9:46 PM` resolve to the same field: Accept.
-2. **Missing information.** Select **Ambiguous case**. The bare time `9:46` does not determine which half of the day: Abstain.
-3. **A changed literal.** Open *Parcel locker* and select **Different value**. The literal code `0048` is not `48`: Reject. Replay the explanation to inspect the reason trace.
-4. **Follow the evidence workflow.** Open **Workflow** to inspect the separate optional synthesis, transcription and advisory tools. Nothing is sent from the browser; the advisory cannot override the typed decision.
+Open the [live demo](https://aayushkrm.github.io/indicvoicebench-cue-lab/) or `index.html` from a trusted local copy.
 
-You can also open **index.html** directly from a trusted local copy. All six browser scenarios are invented written examples. The lab contains no recorded speech, model responses or measured model quality. Its comparisons run in the browser without external API requests; optional command-line clients have separate explicit send controls and mock-only integration tests.
+- **Accept:** In *Gallery shutters*, choose **Equivalent surface**. `21:46` and `9:46 PM` resolve to the same clock minute.
+- **Abstain:** Choose **Ambiguous case**. Bare `9:46` does not determine which half of the day.
+- **Reject:** In *Parcel locker*, choose **Different value**. The literal code `0048` is not `48`. Replay the explanation to inspect the reason trace.
+- Open **Workflow** to inspect the separate optional speech and advisory tools. Selecting a stage never sends a request.
+
+![Two separate local comparison paths: the browser checks invented clock times and literal codes; offline Python checks explicit INR and machine-tagged clock routes, retaining traces and separate route counts. Optional public CLI helpers are mock-tested and transfer text manually; advisory output is separate.](docs/evidence-flow.svg)
+
+## Use in Python
+
+The [in-memory batch adapter](field-batch/README.md) dispatches explicitly typed rows to the original comparators. From a trusted POSIX checkout, use Python 3.10+ (syntax baseline), standard library only:
+
+~~~sh
+cd field-batch
+python -B - <<'PY'
+from typed_batch import compare_batch
+
+result = compare_batch({
+    "schema": "cue-lab-typed-batch-input/1",
+    "rows": [
+        {"id": "fee-01", "route": "inr_numeric_to_words",
+         "reference": "The booking fee is INR 42.01.",
+         "candidate": "The booking fee is forty-two Indian rupees and one paisa."},
+        {"id": "clock-01", "route": "hindi_tagged_clock",
+         "reference": "कार्यशाला का आरंभ समय [h23]: १०:१५।",
+         "candidate": "कार्यशाला का आरंभ समय [h12]: 10:15।",
+         "stipulated_minute": 615},
+    ],
+})
+for row in result["rows"]:
+    trace = row["comparison"]
+    print(row["id"], trace["decision"], trace["candidate"]["reason"])
+PY
+~~~
+
+The first row resolves to 4,201 paise (**ACCEPT**). The second lacks the required explicit meridiem (**ABSTAIN**). The complete returned traces and separate counts per route remain available in `result`.
+
+| Offline entry point | Exact supported field |
+|---|---|
+| [Numeric INR](currency-lab/README.md) | Integer paise in three fixed invented contexts; explicit currency, supported grouping and uniform digit scripts. |
+| [INR number words](currency-words/README.md) | Fully spelled supported Indian-rupee amounts (lakh/crore and paise), with explicit word/word or numeric-reference/word mode using the unchanged numeric parser. |
+| [Hindi tagged clock](hindi-clock/README.md) | Stipulated integer minute, fixed Hindi schedule label, explicit machine h23/h12 tag and uniform ASCII/Devanagari digits. Tags are technical metadata, not official Hindi or expected speech. |
+| [Mixed batches](field-batch/README.md) | Closed explicit routes, whole-batch validation before loading needed pinned modules, unchanged traces, separate route counts; no partial output on malformed input. |
+
+These are narrow written contracts, not general-language, financial or speech validators. Unsupported notation/changed context abstains; no guessed mode, partial amount, conversion or automatic fallback. The batch interface is in memory, without arbitrary file paths, expected labels, credentials or network requests. See each module's policy and bounded-input rules.
 
 ## Verify the release in one offline command
 
-From a trusted copy of this exact source on a POSIX system with Python 3.10+ (syntax baseline) and a trusted installed stable Node, run:
+From the repository root on a trusted POSIX system with Python 3.10+ (syntax baseline), a trusted installed stable Node and a writable local temporary directory:
 
 ~~~sh
 python -I -S -B tools/verify_release.py
 ~~~
 
-The [release verifier](docs/RELEASE_VERIFICATION.md) checks the explicitly curated file inventory, root and seven nested checksums, reviewed payload pins and deterministic build. It runs the fixed offline suites in a private temporary copy, records runtime-reported Python/Node and Unicode database versions, reports separate constructed/test-method scopes, and does not run browser checks or live API calls. Numeric INR unsupported-side diagnostic traces can depend on the Python Unicode database; see the compatibility note in the verifier documentation. Its consistency checks are not a signature, security audit, model evaluation or proof of publication approval.
+The [release verifier](docs/RELEASE_VERIFICATION.md) checks the curated inventory, root and nested checksums, reviewed payload pins and deterministic HTML build. It runs fixed offline scopes in a private temporary copy, records runtime-reported Python/Node/Unicode versions, and reports constructed and mock method counts separately. Browser runtime, live APIs and human observations are not tested by this command. Numeric INR diagnostic traces can depend on the Python Unicode database; see the compatibility note. Verification is not a signature, security certification, model evaluation or publication approval.
 
-## Method and limitations
-
-The illustration uses only its fixed affirmative, authored reference contexts. The narrow rule distinguishes a clock from a literal digit string. It requires a single supported exact clock-time relation or typed code field, valid range, explicit disambiguation when needed, and unchanged surrounding event context. Different values reject; unsupported notation and ambiguous context abstain. Candidate text is never silently shortened: beyond the 480-character comparison limit, or with unsupported control/line-separator characters, it remains unresolved. The app uses hash-based inline content restrictions, and displays the unevaluated decision if JavaScript is unavailable. It does not adjudicate arbitrary reference contexts, modality, contradiction, general sentence meaning or acoustic fidelity, and its invented test cases do not establish error rates on real data. Human listening and full sentence entailment would be different research questions.
-
-## Methodology and future evidence
-
-The short [methodology note](docs/METHODOLOGY.md) explains why written-field retention, recognizer behavior, and independently collected listening observations must remain separate. It cites public speech-evaluation research and proposes a future evidence ladder, not measured results. The [offline blinded listener template](listener-audit/README.md) is a metadata/response validator for future sessions; its bundled example is unfilled and synthetic, with no actual recordings or human labels.
-
-## Rebuild and test
-
-Requires Python standard library and Node for the offline test, no account or network service.
+### Rebuild and test the browser source
 
 ~~~sh
 python tools/build.py
@@ -43,32 +75,21 @@ node tests/test_properties.cjs
 python -m unittest discover -s tests -p test_build.py -v
 ~~~
 
-The separate property suite generates 66,920 constructed state checks across each minute of a day in supported clock spellings, deliberate value changes and ambiguity controls, plus all four-digit literal identifiers and digit/leading-zero/format perturbations. It checks arithmetic and notation within the narrow grammar only; it is not a speech benchmark, semantic generalization, or population accuracy result. See tests/property-qa.json for exact generated-case counts.
+These offline checks require Python standard library and Node, not an account or network service. The property suite's 66,920 generated time/code state checks cover constructed arithmetic, notation and boundary cases only ([counts](tests/property-qa.json)); they are not a speech or language-coverage benchmark. For the separate optional browser check, install Playwright and axe-core in your own development environment and use `node tools/browser_qa.cjs` (set `CHROMIUM_PATH` if needed). The included [browser report](browser-qa.json) records earlier responsive, keyboard, motion, input/CSP and synthetic-case checks for its exact HTML, not a fresh browser run or accessibility certification.
 
-For an optional local browser check, install Playwright and axe-core in your own development environment and use `node tools/browser_qa.cjs` (set `CHROMIUM_PATH` if needed). The included browser report records checks of invented cases, responsive layout, keyboard and motion, and the input/CSP boundaries; it is not an accessibility certification. The source and HTML are independent and text-only. This is a teaching demo, not a measured benchmark or production service. A repository-wide license has not been selected.
+## Optional public API workflow
 
-## Optional public transcription
+The local browser Workflow illustrates, but does not invoke, these separate CLI tools:
 
-The separate [public transcription client](public-transcription/README.md) is an opt-in example using the documented public speech-to-text API. A caller can manually compare returned text with the fixed, authored Cue Lab examples. The integration has mock-only request/response tests and a local preflight check—not evidence of live-service success. Cue Lab remains a synthetic, text-only illustration with no measured results.
+- [Fixed-fixture tools](public-fixture-tools/README.md): list the six invented examples, explicitly opt in to synthesize one authored reference into a new local WAV, or ask the documented Decisions API for a **separate review-only advisory** on a fixed pair.
+- [Public transcription client](public-transcription/README.md): with separate explicit upload authorization, transcribe one authorized WAV meeting the narrow local input checks; manually compare returned written text with a fixed example.
 
-## Optional public fixed-fixture workflow
+The advisory cannot override a deterministic decision. These integrations have mock-only request/response tests and local checks, not demonstrated live-service success. No fetched/synthesized model result is embedded; the browser itself requests no credentials or API access. An actual transcription remains recognition output, not proof of what was spoken or heard.
 
-The browser’s Workflow navigation presents a local, interactive walkthrough with the public guides and a distinct review-only path; selecting a stage never makes a request. The separate [fixture tools](public-fixture-tools/README.md) use the same six invented examples: list the catalog, ask the documented Decisions API for a **separate advisory** on an authored pair, or request synthesis of one authored reference to a new local WAV. If the returned file meets the narrow local format check, the optional [transcription client](public-transcription/README.md) can transcribe it after a second explicit upload authorization; compare the returned written text manually in Cue Lab. These are opt-in local command-line examples with mock-only API tests. No fetched or synthesized model result is embedded, no live-service success is claimed, and the advisory never replaces the lab's deterministic field decision.
+## Method and future evidence
 
-## Optional typed INR written-field lab
+The browser uses fixed affirmative authored contexts, exact supported clock ranges and explicit disambiguation, or literal code matching with leading zeroes intact. A different supported value rejects; unsupported notation or ambiguous context abstains. Inputs are not silently truncated: beyond the 480-character browser limit or with unsupported control/line-separator characters, the field stays unresolved. Hash-based inline content restrictions are used; without JavaScript the comparison remains unevaluated. The narrow checker does not adjudicate arbitrary contexts, modality, contradictions, full sentence meaning or acoustic fidelity.
 
-The separate [currency lab](currency-lab/README.md) extends the written-field idea with a narrow, exact Indian-rupee comparator in three fixed invented contexts. It compares integer paise from supported explicit currency notation, grouping and digit scripts, or abstains when the written form or context falls outside the policy. It includes local constructed arithmetic and fictional policy-control regression tests; no financial advice, exchange-rate calculations, speech/model results, credentials or external requests. The browser demo is unchanged.
+[Research methodology](docs/METHODOLOGY.md) distinguishes written-field retention, recognition behavior and independent listening. The [offline blinded listener template](listener-audit/README.md) is an unfilled synthetic metadata/response validator for a possible future session, not actual recordings or human labels. All visible controls are constructed policy checks, not independent speech/model results or real-world error rates.
 
-
-## Optional INR number-word lab
-
-The separate [number-word lab](currency-words/README.md) compares supported fully spelled Indian-rupee amounts, including lakh/crore and exact paise, under the same fixed invented contexts. Select a word/word comparison or an explicit numeric-reference/word bridge to the unchanged numeric parser. Unsupported notation stays unresolved; never guess a partial amount or switch modes. Its constructed development and separately authored visible reviewer regression sets are written-field policy checks, not speech, model or language-coverage results. No provider call or browser change.
-
-
-## Optional Hindi tagged schedule-field lab
-
-The separate [Hindi typed clock lab](hindi-clock/README.md) checks exact integer minutes under an explicitly declared machine h23/h12 mode, a stipulated reference value, fixed invented Hindi schedule labels, and uniform ASCII or Devanagari digits within each clock token. These tags are deliberately technical metadata, not official Hindi notation or expected speech/ASR wording. The lab abstains outside its narrow format; constructed development and visible reviewer checks do not establish Hindi natural-language or speech-quality coverage. The browser and optional API fixtures remain unchanged.
-
-## Optional mixed typed-field batches
-
-The separate [batch adapter](field-batch/README.md) accepts a closed in-memory collection of explicit numeric INR, INR word/word, INR numeric-reference/word or Hindi machine-tagged clock routes. It validates the complete batch before loading the needed exact pinned source modules, returns unchanged comparator traces in input order and separate decision counts per route, and refuses malformed input without partial results. This is a small offline engineering interface, not a new benchmark, type inference, cross-field comparison or new browser feature. No actual speech, expected labels, file-input/output path or network is required.
+This is a research illustration, not a production or transaction service. A repository-wide license has not been selected.

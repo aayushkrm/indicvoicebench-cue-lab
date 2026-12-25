@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="388" viewBox="0 0 720 388" role="img" aria-labelledby="title desc">
+  <title id="title">Where Cue Lab checks written fields</title>
+  <desc id="desc">Two separate local paths: six invented clock and literal code examples in the browser, and explicitly routed INR numeric, INR words, or machine-tagged clock comparisons in offline Python. Both preserve the written-field decision and reason trace; batch counts stay separate by route. Optional mock-tested public command line tools require explicit opt-in and transfer recognized text manually. The advisory is review only.</desc>
+  <rect x="0" y="0" width="720" height="388" rx="12" fill="#f7f7f2" stroke="#d9e1d9"/>
+  <g font-family="sans-serif">
+    <text x="24" y="29" fill="#184a40" font-weight="bold" font-size="13" letter-spacing="1.8">CUE LAB  /  EVIDENCE FLOW</text>
+    <text x="24" y="61" fill="#20322c" font-size="25" font-weight="bold">Where the checks run</text>
+    <text x="695" y="60" fill="#435a50" text-anchor="end" font-size="14">Written fields only</text>
+    <line x1="24" y1="76" x2="696" y2="76" stroke="#c7d4cb"/>
+    <!-- Independent local paths, not a shared runtime. -->
+    <rect x="24" y="89" width="672" height="92" rx="7" fill="#e6eee4"/>
+    <rect x="24" y="89" width="5" height="92" rx="2" fill="#184a40"/>
+    <text x="42" y="113" fill="#184a40" font-size="14" font-weight="bold" letter-spacing="1">01  BROWSER / LOCAL</text>
+    <text x="42" y="140" fill="#20322c" font-size="19" font-weight="bold">Invented clock &amp; code</text>
+    <text x="42" y="163" fill="#435a50" font-size="15">Typed field rule · no API or key</text>
+    <path d="M325 142H359m-9-8 9 8-9 8" fill="none" stroke="#6a8275" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="379" y="140" fill="#184a40" font-weight="bold" font-size="19">Accept · Reject · Abstain</text>
+    <text x="379" y="163" fill="#435a50" font-size="15">Decision and reason trace</text>
+
+    <rect x="24" y="191" width="672" height="92" rx="7" fill="#eceee5"/>
+    <rect x="24" y="191" width="5" height="92" rx="2" fill="#6c7a43"/>
+    <text x="42" y="215" fill="#415629" font-size="14" font-weight="bold" letter-spacing="1">02  PYTHON / OFFLINE</text>
+    <text x="42" y="242" fill="#20322c" font-size="19" font-weight="bold">INR / tagged Hindi clock</text>
+    <text x="42" y="265" fill="#435a50" font-size="15">Explicit routes · exact comparators</text>
+    <path d="M325 244H359m-9-8 9 8-9 8" fill="none" stroke="#6a8275" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="379" y="242" fill="#415629" font-weight="bold" font-size="19">Decision and full trace</text>
+    <text x="379" y="265" fill="#435a50" font-size="15">Batch counts by route</text>
+
+    <rect x="24" y="297" width="672" height="75" rx="7" fill="#184a40"/>
+    <text x="42" y="319" fill="#d5f09b" font-size="13" font-weight="bold" letter-spacing="1">OPTIONAL PUBLIC CLI  /  MOCK-TESTED</text>
+    <text x="42" y="341" fill="#ffffff" font-size="17" font-weight="bold">Opt-in synthesis → separately authorized transcription</text>
+    <text x="42" y="361" fill="#e2eadf" font-size="15">Manual text comparison · advisory review only, no override.</text>
+  </g>
+</svg>
