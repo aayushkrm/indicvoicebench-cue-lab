@@ -201,6 +201,96 @@ class Tests(unittest.TestCase):
         for resp in rows:
             r=self.invoke(a.main,self.advisory_args("--send"),response=resp)
             self.assertEqual(r[0],2);self.assertEqual(r[1],"");self.assert_one(r,t.DECISION_ENDPOINT)
+    def test_decision_wire_literal_domain_before_float_rounding(self):
+        # Fixed authored pair, exact independently frozen old valid report hashes.
+        rows=(
+            ("ordinary","0.92","0.05","0.03","0.88","bc8dff199abf7a026785dee801b7757bf0d5aaeb6a4256276f557cad73814af6"),
+            ("exact-threshold","0.9","0.09","0.01","0.85","87797ea3f8563cdb85ecbd29b91344273194d8b89519fad7714153ceb99b4910"),
+            ("exact-endpoints-int","1","0","0","1","d43296a6c856ef41d128530d06168ec1006b4e586b8195f179a972b8448d6450"),
+            ("exact-endpoints-negative-zero","1.0","-0.0","0.0","1.0","a61c1d9fc014d1f6e2b929517b48771fc168970910b419d68aecd6a9f0abf664"),
+            ("exact-near-one","0.99999999999999999999999","1e-23","0","0.99999999999999999999999","274ee0450e4aa43f156ab7b49b5f20aae2f370273e84f1389391034504777405"),
+            ("tiny-valid-positive","0.92","1e-400","0.08","0.88","c4f66a01d520facc6e25a6a2cf10623b865663180825ee7d8a53e2a35ab6de9e"),
+            ("negative-underflow","0.92","-1e-400","0.08","0.88",None),
+            ("above-one-rounded","1.00000000000000001","0","0","1",None),
+            ("negative-confidence","0.3333333333333333","0.3333333333333333","0.3333333333333333","-1e-400",None),
+            ("above-one-confidence","1","0","0","1.00000000000000001",None),
+            ("extreme-exponent","0.92","1e9999999999999999999999999999999999","0.08","0.88",None),
+            ("duplicate-escaped","0.92","0.05","0.03","0.88",None),
+            ("ignored-marker","0.92","0.05","0.03","0.88","bc8dff199abf7a026785dee801b7757bf0d5aaeb6a4256276f557cad73814af6"),
+        )
+        marker='MOCK_ONLY_NONKEY_\\"_RESPONSE_MARKER'
+        for tag,p0,p1,p2,confidence,expected in rows:
+            with self.subTest(case=tag):
+                probabilities='{"equivalent":'+p0+',"different":'+p1+',"unresolved":'+p2
+                if tag=="duplicate-escaped":probabilities+=',"\\u0065quivalent":'+p0
+                probabilities+='}'
+                raw='{"model":'+json.dumps(MODEL)+',"answers":{"field_review":{"type":"choice","choice":"equivalent","confidence":'+confidence+',"probabilities":'+probabilities+'}},"usage":{"input_tokens":100,"output_tokens":0'
+                if tag=="ignored-marker":raw+=',"unused":'+json.dumps(marker)
+                raw+='}'
+                if tag=="ignored-marker":raw+=',"request_id":'+json.dumps(marker)
+                body=(raw+'}').encode("ascii");resp=Response(body,length=str(len(body)))
+                key=marker if tag=="ignored-marker" else KEY
+                r=self.invoke(a.main,self.advisory_args("--send"),response=resp,key=key)
+                self.assertTrue(resp.closed)
+                if tag!="ignored-marker":self.assert_one(r,t.DECISION_ENDPOINT)
+                else:
+                    self.assertEqual(len(r[5]),1);self.assertEqual(r[3],[t.KEY_ENV])
+                    self.assertEqual(len(r[4].requests),1);self.assertTrue(r[4].closed)
+                    method,path,request,headers=r[4].requests[0]
+                    self.assertEqual((method,path),("POST",t.DECISION_ENDPOINT));self.assertEqual(headers["api-subscription-key"],marker)
+                    self.assertNotIn(marker.encode(),request)
+                    self.assertNotIn(marker,r[1]+r[2]);self.assertNotIn(json.dumps(marker)[1:-1],r[1]+r[2])
+                if expected is not None:
+                    self.assertEqual((r[0],r[2]),(0,""));self.assertEqual(hashlib.sha256(r[1].encode()).hexdigest(),expected)
+                    report=json.loads(r[1]);self.assertTrue(report["review"]["never_overrides_local_result"])
+                    self.assertEqual(report["review"]["disposition"],"aligned_advisory_only")
+                else:
+                    message=({"extreme-exponent":"Invalid JSON content.","duplicate-escaped":"Duplicate JSON fields are not accepted."}
+                             .get(tag,"The service returned an invalid probability or confidence."))
+                    self.assertEqual((r[0],r[1],r[2]),(2,"",message+"\n"))
+
+    def test_decision_wire_decimal_scope_and_direct_compatibility(self):
+        from decimal import Decimal, InvalidOperation, localcontext
+        import math
+        raw=b'{"p":-1e-400,"q":1.00000000000000001,"r":1}'
+        default=t.strict_json(raw,1024);wire=t.strict_json(raw,1024,exact_decimals=True)
+        self.assertIs(type(default["p"]),float);self.assertIs(type(default["q"]),float)
+        self.assertEqual(default["q"],1.0);self.assertEqual(math.copysign(1,default["p"]),-1)
+        self.assertEqual(wire,{"p":Decimal("-1e-400"),"q":Decimal("1.00000000000000001"),"r":1})
+        self.assertIs(type(wire["r"]),int)
+        for v in (0,1,0.9,-0.0):
+            self.assertEqual(a._probability(v),float(v));self.assertEqual(math.copysign(1,a._probability(v)),math.copysign(1,float(v)))
+        for v in (Decimal("0.9"),True,float("nan"),float("inf")):
+            with self.assertRaises(t.FixtureError):a._probability(v)
+        for v in (wire["p"],wire["q"],Decimal("NaN"),Decimal("Infinity")):
+            with self.assertRaises(t.FixtureError):a._probability(v,_wire_decimals=True)
+        self.assertEqual(a._probability(Decimal("0.9"),_wire_decimals=True),0.9)
+        self.assertEqual(math.copysign(1,a._probability(Decimal("-0.0"),_wire_decimals=True)),-1)
+        self.assertEqual(math.copysign(1,a._probability(Decimal("1e-400"),_wire_decimals=True)),1)
+        # The default selected-file/synthesis/catalog JSON decoder is not changed.
+        self.assertIs(type(t.strict_json(b'{"n":0.9}',1024)["n"]),float)
+        # Unrepresentable finite literals cannot turn into ignored nonfinite
+        # Decimals just because a trusted embedding process disabled a trap.
+        huge=b'0e999999999999999999999999'
+        ordinary=response_json(decision_obj()).body
+        selected=ordinary.replace(b'"different": 0.05',b'"different": '+huge,1)
+        ignored=ordinary[:-1]+b',"unused": '+huge+b'}'
+        finite_ignored=ordinary[:-1]+b',"unused": 1e500}'
+        self.assertNotEqual(selected,ordinary)
+        with localcontext() as ctx:
+            ctx.traps[InvalidOperation]=False
+            self.assertEqual(t.strict_json(b'{"n":'+huge+b'}',1024)["n"],0.0)
+            with self.assertRaisesRegex(t.FixtureError,"^Invalid JSON content\\.$"):
+                t.strict_json(b'{"n":'+huge+b'}',1024,exact_decimals=True)
+            for body in (selected,ignored):
+                resp=Response(body,length=str(len(body)))
+                r=self.invoke(a.main,self.advisory_args("--send"),response=resp)
+                self.assertEqual((r[0],r[1],r[2]),(2,"","Invalid JSON content.\n"));self.assert_one(r,t.DECISION_ENDPOINT)
+            resp=Response(finite_ignored,length=str(len(finite_ignored)))
+            r=self.invoke(a.main,self.advisory_args("--send"),response=resp)
+            self.assertEqual((r[0],r[2]),(0,""));self.assert_one(r,t.DECISION_ENDPOINT)
+            self.assertEqual(hashlib.sha256(r[1].encode()).hexdigest(),"d2b42a5db67325601dc269c181de56382a046381e98e81538f4f772ed4ea2e78")
+
     def test_sanitized_status_error_no_body_or_retry(self):
         for endpoint,main,args in ((t.DECISION_ENDPOINT,a.main,self.advisory_args("--send")),(t.SYNTHESIS_ENDPOINT,s.main,self.synthesis_args("--send"))):
             for status in (301,302,307,308,400,402,403,404,422,429,500,503):

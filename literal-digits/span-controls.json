@@ -1,0 +1,2614 @@
+{
+  "schema": "cue-lab-literal-span-controls/1",
+  "original_comparator_sha256": "3140e0948f144f10e669dc9c7324f3461a5e43c66b4cc5cc537f2b3899de5798",
+  "cases": [
+    {
+      "label": "ascii-same",
+      "reference": "0017",
+      "candidate": "The entry code is 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "53e2f24b60d35f998afbf2a9ae8aa95a8269ebf743ec599ac95c61c2872600cd",
+        "selected_span": {
+          "codepoint_start": 18,
+          "codepoint_end": 22,
+          "utf8_start": 18,
+          "utf8_end": 22,
+          "token": "0017",
+          "token_sha256": "1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "ascii-width",
+      "reference": "0017",
+      "candidate": "The entry code is 17.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "96de5e021ff31654686696a690ca64073802ba46fb2e08b08da4fce7d03564e6",
+        "selected_span": {
+          "codepoint_start": 18,
+          "codepoint_end": 20,
+          "utf8_start": 18,
+          "utf8_end": 20,
+          "token": "17",
+          "token_sha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-length",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "ascii-different",
+      "reference": "0017",
+      "candidate": "The entry code is 0018.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "74082aabb489379896e72a97f06ba6841981a03e16c8f812b1ba5c9a61e2e0df",
+        "selected_span": {
+          "codepoint_start": 18,
+          "codepoint_end": 22,
+          "utf8_start": 18,
+          "utf8_end": 22,
+          "token": "0018",
+          "token_sha256": "7550e2da7b7a165c69fb72da92347f15b535eeebe8ea58913b09542376e83917"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-digits",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "devanagari-same",
+      "reference": "0017",
+      "candidate": "\u0915\u094b\u0921 \u0966\u0966\u0967\u096d \u0939\u0948\u0964",
+      "reference_digits": "ascii",
+      "candidate_digits": "devanagari",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "devanagari",
+        "candidate_text_sha256": "0ac4ae454cfc93cf85ff04cb07cedac304755f61159543e94d856913c5038174",
+        "selected_span": {
+          "codepoint_start": 4,
+          "codepoint_end": 8,
+          "utf8_start": 10,
+          "utf8_end": 22,
+          "token": "\u0966\u0966\u0967\u096d",
+          "token_sha256": "68b32983464fb8bd2d66d4800dcbcdcda922a001fffa4ac0aa2602ca256037aa"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "devanagari"
+        }
+      }
+    },
+    {
+      "label": "devanagari-width",
+      "reference": "0017",
+      "candidate": "\u0915\u094b\u0921 \u0967\u096d \u0939\u0948\u0964",
+      "reference_digits": "ascii",
+      "candidate_digits": "devanagari",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "devanagari",
+        "candidate_text_sha256": "9b504c29df1a43fab666eb7736919a3d2be254bd0a843bc28d87152ee7104915",
+        "selected_span": {
+          "codepoint_start": 4,
+          "codepoint_end": 6,
+          "utf8_start": 10,
+          "utf8_end": 16,
+          "token": "\u0967\u096d",
+          "token_sha256": "6318804d030c10eb79790845a592d37efa773414d3c4bb68e4f3b9edb4535845"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-length",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "devanagari"
+        }
+      }
+    },
+    {
+      "label": "devanagari-different",
+      "reference": "0017",
+      "candidate": "\u0915\u094b\u0921 \u0966\u0966\u0967\u096e \u0939\u0948\u0964",
+      "reference_digits": "ascii",
+      "candidate_digits": "devanagari",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "devanagari",
+        "candidate_text_sha256": "7c5474eb1f9dfb5beb728117bfc8b44b42e8e503e81ac6d4e53e4da3f147c0d0",
+        "selected_span": {
+          "codepoint_start": 4,
+          "codepoint_end": 8,
+          "utf8_start": 10,
+          "utf8_end": 22,
+          "token": "\u0966\u0966\u0967\u096e",
+          "token_sha256": "9da98c7265091397e03205f22f760d1008562591627d174c0e4d852673e6ce62"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-digits",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "devanagari"
+        }
+      }
+    },
+    {
+      "label": "bengali-same",
+      "reference": "0017",
+      "candidate": "\u0995\u09cb\u09a1 \u09e6\u09e6\u09e7\u09ed \u0986\u099b\u09c7\u0964",
+      "reference_digits": "ascii",
+      "candidate_digits": "bengali",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "bengali",
+        "candidate_text_sha256": "a38e5bfd6ad9966d1b5b410deb4716396f5eb90a1dea107c76de5ee17c726905",
+        "selected_span": {
+          "codepoint_start": 4,
+          "codepoint_end": 8,
+          "utf8_start": 10,
+          "utf8_end": 22,
+          "token": "\u09e6\u09e6\u09e7\u09ed",
+          "token_sha256": "e7d8ddac6006728f3daf11f0cb3c8b0dd0e7c837da96ae7e452c785f480a0cc6"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "bengali"
+        }
+      }
+    },
+    {
+      "label": "bengali-width",
+      "reference": "0017",
+      "candidate": "\u0995\u09cb\u09a1 \u09e7\u09ed \u0986\u099b\u09c7\u0964",
+      "reference_digits": "ascii",
+      "candidate_digits": "bengali",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "bengali",
+        "candidate_text_sha256": "6e097d0c5dfde7e7f471fb16ca21d70c41e73ed62edfcd0f96ec7adb60bc7bc7",
+        "selected_span": {
+          "codepoint_start": 4,
+          "codepoint_end": 6,
+          "utf8_start": 10,
+          "utf8_end": 16,
+          "token": "\u09e7\u09ed",
+          "token_sha256": "ec018376a0b32b5b1df1121435f22ab3fc281aba25d26af9419c98fc9b046c5b"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-length",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "bengali"
+        }
+      }
+    },
+    {
+      "label": "bengali-different",
+      "reference": "0017",
+      "candidate": "\u0995\u09cb\u09a1 \u09e6\u09e6\u09e7\u09ee \u0986\u099b\u09c7\u0964",
+      "reference_digits": "ascii",
+      "candidate_digits": "bengali",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "bengali",
+        "candidate_text_sha256": "ce8c0334773f6728d29cf1d537a767c313df1ad6c7887964d8a03b61859c574c",
+        "selected_span": {
+          "codepoint_start": 4,
+          "codepoint_end": 8,
+          "utf8_start": 10,
+          "utf8_end": 22,
+          "token": "\u09e6\u09e6\u09e7\u09ee",
+          "token_sha256": "40dcb52dd9cbb442ead8d14e4ff39b431f39be9fcedf19c41aee4bcc938c9071"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-digits",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "bengali"
+        }
+      }
+    },
+    {
+      "label": "gurmukhi-same",
+      "reference": "0017",
+      "candidate": "\u0a15\u0a4b\u0a21 \u0a66\u0a66\u0a67\u0a6d \u0a39\u0a48\u0964",
+      "reference_digits": "ascii",
+      "candidate_digits": "gurmukhi",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "gurmukhi",
+        "candidate_text_sha256": "198e0fdfba2c318426e06521d28c6c3e12c2101cf08cd3937bdce471ae97d231",
+        "selected_span": {
+          "codepoint_start": 4,
+          "codepoint_end": 8,
+          "utf8_start": 10,
+          "utf8_end": 22,
+          "token": "\u0a66\u0a66\u0a67\u0a6d",
+          "token_sha256": "b69af9444592c9703b800eaa748ff45d6db1886a39e6b9e46591c89c6476f99c"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "gurmukhi"
+        }
+      }
+    },
+    {
+      "label": "gurmukhi-width",
+      "reference": "0017",
+      "candidate": "\u0a15\u0a4b\u0a21 \u0a67\u0a6d \u0a39\u0a48\u0964",
+      "reference_digits": "ascii",
+      "candidate_digits": "gurmukhi",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "gurmukhi",
+        "candidate_text_sha256": "5f34dace064cb984b69ac8addba8cd4c210ce6489369e5a60425cb160647f469",
+        "selected_span": {
+          "codepoint_start": 4,
+          "codepoint_end": 6,
+          "utf8_start": 10,
+          "utf8_end": 16,
+          "token": "\u0a67\u0a6d",
+          "token_sha256": "09af1c3e5c81421727db9147725d34f5060626f1961d1d5cfec58cc6eecf3252"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-length",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "gurmukhi"
+        }
+      }
+    },
+    {
+      "label": "gurmukhi-different",
+      "reference": "0017",
+      "candidate": "\u0a15\u0a4b\u0a21 \u0a66\u0a66\u0a67\u0a6e \u0a39\u0a48\u0964",
+      "reference_digits": "ascii",
+      "candidate_digits": "gurmukhi",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "gurmukhi",
+        "candidate_text_sha256": "d10dbd6014d93e8bf5179936a7356cba6fc7231a4c200eb8421c3ac8eb990344",
+        "selected_span": {
+          "codepoint_start": 4,
+          "codepoint_end": 8,
+          "utf8_start": 10,
+          "utf8_end": 22,
+          "token": "\u0a66\u0a66\u0a67\u0a6e",
+          "token_sha256": "31d6b67e1def5cb88d9f8d66510e554dd59e1fe17b3cdfe1fda111a793cc4202"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-digits",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "gurmukhi"
+        }
+      }
+    },
+    {
+      "label": "gujarati-same",
+      "reference": "0017",
+      "candidate": "\u0a95\u0acb\u0aa1 \u0ae6\u0ae6\u0ae7\u0aed \u0a9b\u0ac7.",
+      "reference_digits": "ascii",
+      "candidate_digits": "gujarati",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "gujarati",
+        "candidate_text_sha256": "4dffad3f36df412ec57ee60206078d2adb56cab3487e2dc27df3eff1beb1a574",
+        "selected_span": {
+          "codepoint_start": 4,
+          "codepoint_end": 8,
+          "utf8_start": 10,
+          "utf8_end": 22,
+          "token": "\u0ae6\u0ae6\u0ae7\u0aed",
+          "token_sha256": "c04f4346994e0a35ac8eaa018841b66558ce40a2e1db6f209501b9ea5fcd7527"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "gujarati"
+        }
+      }
+    },
+    {
+      "label": "gujarati-width",
+      "reference": "0017",
+      "candidate": "\u0a95\u0acb\u0aa1 \u0ae7\u0aed \u0a9b\u0ac7.",
+      "reference_digits": "ascii",
+      "candidate_digits": "gujarati",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "gujarati",
+        "candidate_text_sha256": "4afd03e1a827ea5b843fa1f75ad83b3f99846019ffaa24279416db02e3a0b99c",
+        "selected_span": {
+          "codepoint_start": 4,
+          "codepoint_end": 6,
+          "utf8_start": 10,
+          "utf8_end": 16,
+          "token": "\u0ae7\u0aed",
+          "token_sha256": "5a8ccb73ab068a07ccc7aeb87bac5f1c9227b28ce0831be28a210d18673c1f8c"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-length",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "gujarati"
+        }
+      }
+    },
+    {
+      "label": "gujarati-different",
+      "reference": "0017",
+      "candidate": "\u0a95\u0acb\u0aa1 \u0ae6\u0ae6\u0ae7\u0aee \u0a9b\u0ac7.",
+      "reference_digits": "ascii",
+      "candidate_digits": "gujarati",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "gujarati",
+        "candidate_text_sha256": "c64b65c7b01f05fefde6799504761e87df9eebd1ee138a9132e8c08195916138",
+        "selected_span": {
+          "codepoint_start": 4,
+          "codepoint_end": 8,
+          "utf8_start": 10,
+          "utf8_end": 22,
+          "token": "\u0ae6\u0ae6\u0ae7\u0aee",
+          "token_sha256": "d5849a31de0163982ddf3a8dff311393aa2e65923c2ada494d78fe6850b9a17a"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-digits",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "gujarati"
+        }
+      }
+    },
+    {
+      "label": "odia-same",
+      "reference": "0017",
+      "candidate": "\u0b15\u0b4b\u0b21\u0b4d \u0b66\u0b66\u0b67\u0b6d \u0b05\u0b1b\u0b3f\u0964",
+      "reference_digits": "ascii",
+      "candidate_digits": "odia",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "odia",
+        "candidate_text_sha256": "b6245d9745cc00b7fda1b463d66ded8a80b7248ee9adf337cf1d1f79d2b00673",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 9,
+          "utf8_start": 13,
+          "utf8_end": 25,
+          "token": "\u0b66\u0b66\u0b67\u0b6d",
+          "token_sha256": "819c45b8fed8c8f5f1209b6f18cbb386f5ec598c272c1bccdf1c1b0ed0da53e9"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "odia"
+        }
+      }
+    },
+    {
+      "label": "odia-width",
+      "reference": "0017",
+      "candidate": "\u0b15\u0b4b\u0b21\u0b4d \u0b67\u0b6d \u0b05\u0b1b\u0b3f\u0964",
+      "reference_digits": "ascii",
+      "candidate_digits": "odia",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "odia",
+        "candidate_text_sha256": "f7954ee3125993ffc93b2f22d206a569a968582f9cdf77c3ccf1cd2828b4fd16",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 7,
+          "utf8_start": 13,
+          "utf8_end": 19,
+          "token": "\u0b67\u0b6d",
+          "token_sha256": "e0da83e1ea8acbce99ee906bb2b91cc8385135e60bcd545115200ed5680362de"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-length",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "odia"
+        }
+      }
+    },
+    {
+      "label": "odia-different",
+      "reference": "0017",
+      "candidate": "\u0b15\u0b4b\u0b21\u0b4d \u0b66\u0b66\u0b67\u0b6e \u0b05\u0b1b\u0b3f\u0964",
+      "reference_digits": "ascii",
+      "candidate_digits": "odia",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "odia",
+        "candidate_text_sha256": "87b245487aef9cb5fc2a9bc4817e28fb09b059d8655bdf4203fb03e4bb21c658",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 9,
+          "utf8_start": 13,
+          "utf8_end": 25,
+          "token": "\u0b66\u0b66\u0b67\u0b6e",
+          "token_sha256": "a37a448c145d37055666554966dbd53a7c44c506ae202320491a120914e02bcf"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-digits",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "odia"
+        }
+      }
+    },
+    {
+      "label": "tamil-same",
+      "reference": "0017",
+      "candidate": "\u0b95\u0bc1\u0bb1\u0bbf\u0baf\u0bc0\u0b9f\u0bc1 \u0be6\u0be6\u0be7\u0bed \u0b86\u0b95\u0bc1\u0bae\u0bcd.",
+      "reference_digits": "ascii",
+      "candidate_digits": "tamil",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "tamil",
+        "candidate_text_sha256": "c91e4f4e41a5ad298b8a67df2e7adfaa15e453c314d4d76df240a250cf2e224b",
+        "selected_span": {
+          "codepoint_start": 9,
+          "codepoint_end": 13,
+          "utf8_start": 25,
+          "utf8_end": 37,
+          "token": "\u0be6\u0be6\u0be7\u0bed",
+          "token_sha256": "858114f7b390672d15e1ed82c9a891970066e7b1481b5d34b7db32e6a9806aa2"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "tamil"
+        }
+      }
+    },
+    {
+      "label": "tamil-width",
+      "reference": "0017",
+      "candidate": "\u0b95\u0bc1\u0bb1\u0bbf\u0baf\u0bc0\u0b9f\u0bc1 \u0be7\u0bed \u0b86\u0b95\u0bc1\u0bae\u0bcd.",
+      "reference_digits": "ascii",
+      "candidate_digits": "tamil",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "tamil",
+        "candidate_text_sha256": "f8dc5343a9230374cd28c86d3442ab25000ec823102e6bc3f9b70cc0543b5f56",
+        "selected_span": {
+          "codepoint_start": 9,
+          "codepoint_end": 11,
+          "utf8_start": 25,
+          "utf8_end": 31,
+          "token": "\u0be7\u0bed",
+          "token_sha256": "0b446c0232bdc123a407e7f467103b3815dd4329d0df1177bbfad07f0984ebbe"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-length",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "tamil"
+        }
+      }
+    },
+    {
+      "label": "tamil-different",
+      "reference": "0017",
+      "candidate": "\u0b95\u0bc1\u0bb1\u0bbf\u0baf\u0bc0\u0b9f\u0bc1 \u0be6\u0be6\u0be7\u0bee \u0b86\u0b95\u0bc1\u0bae\u0bcd.",
+      "reference_digits": "ascii",
+      "candidate_digits": "tamil",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "tamil",
+        "candidate_text_sha256": "ffb5412a32f7a713b13ff7a69d70234bb7dda00cfab13363a9db601d42196bca",
+        "selected_span": {
+          "codepoint_start": 9,
+          "codepoint_end": 13,
+          "utf8_start": 25,
+          "utf8_end": 37,
+          "token": "\u0be6\u0be6\u0be7\u0bee",
+          "token_sha256": "893a34f8a2314f93ab3dc972e00e7294758444fd429cd0d365f93d89a5f420dd"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-digits",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "tamil"
+        }
+      }
+    },
+    {
+      "label": "telugu-same",
+      "reference": "0017",
+      "candidate": "\u0c15\u0c4b\u0c21\u0c4d \u0c66\u0c66\u0c67\u0c6d \u0c09\u0c02\u0c26\u0c3f.",
+      "reference_digits": "ascii",
+      "candidate_digits": "telugu",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "telugu",
+        "candidate_text_sha256": "78ada55d3ccd1f1581ef89170e9861c52daca690d0708a68a6cbc7aeb30cfd64",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 9,
+          "utf8_start": 13,
+          "utf8_end": 25,
+          "token": "\u0c66\u0c66\u0c67\u0c6d",
+          "token_sha256": "6624b91f142f4e9f0b8db3f07efce68ffe01ba378b82fb95b35de8bdf0664443"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "telugu"
+        }
+      }
+    },
+    {
+      "label": "telugu-width",
+      "reference": "0017",
+      "candidate": "\u0c15\u0c4b\u0c21\u0c4d \u0c67\u0c6d \u0c09\u0c02\u0c26\u0c3f.",
+      "reference_digits": "ascii",
+      "candidate_digits": "telugu",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "telugu",
+        "candidate_text_sha256": "0e02fa607282147024b755957dfb11869557caf8bee69957491b6a674e78c08b",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 7,
+          "utf8_start": 13,
+          "utf8_end": 19,
+          "token": "\u0c67\u0c6d",
+          "token_sha256": "d48fed00fd54946f50984eb8f471a547fbdd132ba86dfbab574ec93e4f0a4138"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-length",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "telugu"
+        }
+      }
+    },
+    {
+      "label": "telugu-different",
+      "reference": "0017",
+      "candidate": "\u0c15\u0c4b\u0c21\u0c4d \u0c66\u0c66\u0c67\u0c6e \u0c09\u0c02\u0c26\u0c3f.",
+      "reference_digits": "ascii",
+      "candidate_digits": "telugu",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "telugu",
+        "candidate_text_sha256": "d4938cb64554ddfcde86eca646ff8a557959fba2cbab74e6636e038b175008ce",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 9,
+          "utf8_start": 13,
+          "utf8_end": 25,
+          "token": "\u0c66\u0c66\u0c67\u0c6e",
+          "token_sha256": "93d30440e7a9203a90a2b1c2afa85737abe14194c811c6decc9ad65e683d9cc2"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-digits",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "telugu"
+        }
+      }
+    },
+    {
+      "label": "kannada-same",
+      "reference": "0017",
+      "candidate": "\u0c95\u0ccb\u0ca1\u0ccd \u0ce6\u0ce6\u0ce7\u0ced \u0c87\u0ca6\u0cc6.",
+      "reference_digits": "ascii",
+      "candidate_digits": "kannada",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "kannada",
+        "candidate_text_sha256": "2214c6333a90c04a154fe74582ea47f71db2210a5f525e2fde6af39f2d5b897f",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 9,
+          "utf8_start": 13,
+          "utf8_end": 25,
+          "token": "\u0ce6\u0ce6\u0ce7\u0ced",
+          "token_sha256": "0026087e2124de0260159915a45b5d71fb42f3c14198534da02715dd1f792143"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "kannada"
+        }
+      }
+    },
+    {
+      "label": "kannada-width",
+      "reference": "0017",
+      "candidate": "\u0c95\u0ccb\u0ca1\u0ccd \u0ce7\u0ced \u0c87\u0ca6\u0cc6.",
+      "reference_digits": "ascii",
+      "candidate_digits": "kannada",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "kannada",
+        "candidate_text_sha256": "5fb5f8c5e366a6be81153fc763bd11e774af89f37a2d63ab9becbc2b584fdb8a",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 7,
+          "utf8_start": 13,
+          "utf8_end": 19,
+          "token": "\u0ce7\u0ced",
+          "token_sha256": "4cd67ef83194d2f761713549c08ab53632d085c5b8f02945b89a102b6d1a6d96"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-length",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "kannada"
+        }
+      }
+    },
+    {
+      "label": "kannada-different",
+      "reference": "0017",
+      "candidate": "\u0c95\u0ccb\u0ca1\u0ccd \u0ce6\u0ce6\u0ce7\u0cee \u0c87\u0ca6\u0cc6.",
+      "reference_digits": "ascii",
+      "candidate_digits": "kannada",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "kannada",
+        "candidate_text_sha256": "266d1d13f233e40215b31e1609aab6475b99846df235a82db0e97c36aab45e31",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 9,
+          "utf8_start": 13,
+          "utf8_end": 25,
+          "token": "\u0ce6\u0ce6\u0ce7\u0cee",
+          "token_sha256": "9190e14c97e2c693c311753866bcba571d000a3eceb453fbe57589076fcd3901"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-digits",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "kannada"
+        }
+      }
+    },
+    {
+      "label": "malayalam-same",
+      "reference": "0017",
+      "candidate": "\u0d15\u0d4b\u0d21\u0d4d \u0d66\u0d66\u0d67\u0d6d \u0d06\u0d23\u0d4d.",
+      "reference_digits": "ascii",
+      "candidate_digits": "malayalam",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "malayalam",
+        "candidate_text_sha256": "09f77ebb2ab59e4c91fb292609ee0d99c80308fe9cac849f2bf68c2f49e9a564",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 9,
+          "utf8_start": 13,
+          "utf8_end": 25,
+          "token": "\u0d66\u0d66\u0d67\u0d6d",
+          "token_sha256": "8fbc65debafbf5f625829bc60b424929185c0d0a463fc52da9de7262c040e9bc"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "malayalam"
+        }
+      }
+    },
+    {
+      "label": "malayalam-width",
+      "reference": "0017",
+      "candidate": "\u0d15\u0d4b\u0d21\u0d4d \u0d67\u0d6d \u0d06\u0d23\u0d4d.",
+      "reference_digits": "ascii",
+      "candidate_digits": "malayalam",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "malayalam",
+        "candidate_text_sha256": "c3afef7e4a754d1170720303fb211e56db6aa2edecac475ed02ca26340ed6dd4",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 7,
+          "utf8_start": 13,
+          "utf8_end": 19,
+          "token": "\u0d67\u0d6d",
+          "token_sha256": "f857ed46bc7b06cb0db2ac1b856864404848f9b0f3b2a554d5fda24ea9596acd"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-length",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "malayalam"
+        }
+      }
+    },
+    {
+      "label": "malayalam-different",
+      "reference": "0017",
+      "candidate": "\u0d15\u0d4b\u0d21\u0d4d \u0d66\u0d66\u0d67\u0d6e \u0d06\u0d23\u0d4d.",
+      "reference_digits": "ascii",
+      "candidate_digits": "malayalam",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "malayalam",
+        "candidate_text_sha256": "753d05d06370acf4db32c58e0aabd5add0a599e9f94327f60a631388a5b99257",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 9,
+          "utf8_start": 13,
+          "utf8_end": 25,
+          "token": "\u0d66\u0d66\u0d67\u0d6e",
+          "token_sha256": "7a68b3e4c1af13bd5211c814916a8ee1bcb921da4e3f7b5ecc2abd54f334bed9"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "reject",
+          "reason": "different-digits",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "malayalam"
+        }
+      }
+    },
+    {
+      "label": "bare",
+      "reference": "0017",
+      "candidate": "0017",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c",
+        "selected_span": {
+          "codepoint_start": 0,
+          "codepoint_end": 4,
+          "utf8_start": 0,
+          "utf8_end": 4,
+          "token": "0017",
+          "token_sha256": "1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "first",
+      "reference": "0017",
+      "candidate": "0017 is the code.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "237460cab3a45e7af61917b4db6645c91e3a736d4a0dafcbdf5f2c68f2f911ea",
+        "selected_span": {
+          "codepoint_start": 0,
+          "codepoint_end": 4,
+          "utf8_start": 0,
+          "utf8_end": 4,
+          "token": "0017",
+          "token_sha256": "1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "multi-space",
+      "reference": "0017",
+      "candidate": "Code  0017 is valid.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "2353f009b7a460dd84d0429ee8ba4fdfe100e25ac7521684e239824b19f26a2f",
+        "selected_span": {
+          "codepoint_start": 6,
+          "codepoint_end": 10,
+          "utf8_start": 6,
+          "utf8_end": 10,
+          "token": "0017",
+          "token_sha256": "1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "negated-context-not-judged",
+      "reference": "0017",
+      "candidate": "The code is not 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "73bfb74c88798cde25b952e8384e363848f37b8f55225f7843331ca4f8e2d492",
+        "selected_span": {
+          "codepoint_start": 16,
+          "codepoint_end": 20,
+          "utf8_start": 16,
+          "utf8_end": 20,
+          "token": "0017",
+          "token_sha256": "1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "qualified-context-not-judged",
+      "reference": "0017",
+      "candidate": "Perhaps 0017 is the code.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "63288def75ed770f12d5e3b90896fadbdf637d5d934b02beb8fcd0118caa2dbd",
+        "selected_span": {
+          "codepoint_start": 8,
+          "codepoint_end": 12,
+          "utf8_start": 8,
+          "utf8_end": 12,
+          "token": "0017",
+          "token_sha256": "1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "words-not-judged",
+      "reference": "0017",
+      "candidate": "Code 0017 or seven.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "fcaa1be6b31bda805a45a3f19a935bd042c0a24ce6070aed53ded821ca33a56b",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 9,
+          "utf8_start": 5,
+          "utf8_end": 9,
+          "token": "0017",
+          "token_sha256": "1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "empty-reference",
+      "reference": "",
+      "candidate": "Code 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "781148cc2d104388fd183e236d704d22335f0f1d058b10c3791634727f8a6ac8",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 9,
+          "utf8_start": 5,
+          "utf8_end": 9,
+          "token": "0017",
+          "token_sha256": "1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "abstain",
+          "reason": "unresolved-token",
+          "reference_status": "empty-token",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "unknown-reference",
+      "reference": "0017",
+      "candidate": "Code 0017.",
+      "reference_digits": "other",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "781148cc2d104388fd183e236d704d22335f0f1d058b10c3791634727f8a6ac8",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 9,
+          "utf8_start": 5,
+          "utf8_end": 9,
+          "token": "0017",
+          "token_sha256": "1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "abstain",
+          "reason": "unresolved-token",
+          "reference_status": "unsupported-declaration",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": null,
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "bad-reference",
+      "reference": "00x7",
+      "candidate": "Code 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "781148cc2d104388fd183e236d704d22335f0f1d058b10c3791634727f8a6ac8",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 9,
+          "utf8_start": 5,
+          "utf8_end": 9,
+          "token": "0017",
+          "token_sha256": "1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "abstain",
+          "reason": "unresolved-token",
+          "reference_status": "outside-declared-alphabet",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "over-width-reference",
+      "reference": "111111111111111111111111111111111",
+      "candidate": "Code 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "781148cc2d104388fd183e236d704d22335f0f1d058b10c3791634727f8a6ac8",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 9,
+          "utf8_start": 5,
+          "utf8_end": 9,
+          "token": "0017",
+          "token_sha256": "1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "abstain",
+          "reason": "unresolved-token",
+          "reference_status": "over-width",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "cross-reference",
+      "reference": "\u0ae6\u0ae6\u0ae7\u0aed",
+      "candidate": "Code \u09e6\u09e6\u09e7\u09ed.",
+      "reference_digits": "gujarati",
+      "candidate_digits": "bengali",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "bengali",
+        "candidate_text_sha256": "a9f5c1bb3c6641641512e7f1a1455f391f04ca0a7fe017f82a0c19fcb694b540",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 9,
+          "utf8_start": 5,
+          "utf8_end": 17,
+          "token": "\u09e6\u09e6\u09e7\u09ed",
+          "token_sha256": "e7d8ddac6006728f3daf11f0cb3c8b0dd0e7c837da96ae7e452c785f480a0cc6"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "gujarati",
+          "declared_candidate_digits": "bengali"
+        }
+      }
+    },
+    {
+      "label": "width-32",
+      "reference": "00000000000000000000000000000007",
+      "candidate": "Code 00000000000000000000000000000007.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "9e28c9bf440c511767e8b99fe43032b7ca76472c6d9c0fbf7239287480673d6b",
+        "selected_span": {
+          "codepoint_start": 5,
+          "codepoint_end": 37,
+          "utf8_start": 5,
+          "utf8_end": 37,
+          "token": "00000000000000000000000000000007",
+          "token_sha256": "e5090df26d24944b1e29254e5540e676eda0788f76a6a85a387344c4e0f70c64"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "unicode17-new-letter",
+      "reference": "0017",
+      "candidate": "\u0c5c 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "selected",
+        "reason": "single-decimal-span",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "2ee01d87c65201c9e85a7e4e0d162c0b568bf3a4c3664e71e6038bc614d19b10",
+        "selected_span": {
+          "codepoint_start": 2,
+          "codepoint_end": 6,
+          "utf8_start": 4,
+          "utf8_end": 8,
+          "token": "0017",
+          "token_sha256": "1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c"
+        },
+        "token_comparison": {
+          "schema": "cue-lab-literal-digit-review/2",
+          "state": "accept",
+          "reason": "same-digit-sequence",
+          "reference_status": "resolved",
+          "candidate_status": "resolved",
+          "profile": "indic-decimal-v2",
+          "declared_reference_digits": "ascii",
+          "declared_candidate_digits": "ascii"
+        }
+      }
+    },
+    {
+      "label": "none",
+      "reference": "0017",
+      "candidate": "The code is zero zero one seven.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "no-decimal-run",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "1b1d73d025ec8013ea96a0fcc4d87c824ca5e90eae9b247fb457f3c22a21e284",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "empty",
+      "reference": "0017",
+      "candidate": "",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "no-decimal-run",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "two-same",
+      "reference": "0017",
+      "candidate": "Code 0017 and 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "multiple-decimal-runs",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "269b98070894b2caee48f97d612fcaa5e5caf522ad41a40bac72df19481f9869",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "two-different",
+      "reference": "0017",
+      "candidate": "Code 0018 or 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "multiple-decimal-runs",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "31d39a3ff8fc42a2b0504d60486259d4958ea04f65370416b59aabb17f72a4a8",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "extra-prefix",
+      "reference": "0017",
+      "candidate": "Locker 1 code 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "multiple-decimal-runs",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "581b304f24610af48190872b3ce69d4db9ced315b6e6e99d8f5d0aa2ae7a3b33",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "extra-new-numeric",
+      "reference": "0017",
+      "candidate": "Locker \ud807\udde1 code 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "multiple-decimal-runs",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "96bc9980f69ca615f44fdca14125455ba5e8b4bb80b33535829d4a7460956d89",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "decimal",
+      "reference": "0017",
+      "candidate": "Code 00.17.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "multiple-decimal-runs",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "4eee131d16b4aa965e2110ec8156a9aed835fe66c66a89f577f425c6e98ca2a2",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "group",
+      "reference": "0017",
+      "candidate": "Code 00 17.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "multiple-decimal-runs",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "c4d4fa7966cea777e5b0b31ea14049c5de3447f5f7c87e9df1cfb6e1051445bc",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "comma",
+      "reference": "0017",
+      "candidate": "Code 00,17.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "multiple-decimal-runs",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "e2a8d576149c2c4ca2c32340cf925f13b842d94b43bba083a91f461f004dbd44",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "time",
+      "reference": "0017",
+      "candidate": "Time 00:17.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "multiple-decimal-runs",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "7c807c902cb74b986f04449863756760d7d5441f53eacea3becd751d942b5f28",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "slash",
+      "reference": "0017",
+      "candidate": "Code 00/17.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "multiple-decimal-runs",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "5abcb3685e7e67721bb2d1fb8f6e1fdf3bfdcff520061dfccdda042c4a168fbb",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "hyphen",
+      "reference": "0017",
+      "candidate": "Code 00-17.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "multiple-decimal-runs",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "7c9aac7f653854ee4ca6d4ecb9027862f735fe9e52094f45bb47ac749b050743",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "lexical-adjacent-left",
+      "reference": "0017",
+      "candidate": "CodeX0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "c39d450b976a7d2c2d28418a3df43431886b7e511357ffcc78b95ec98ad32317",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "lexical-adjacent-right",
+      "reference": "0017",
+      "candidate": "Code 0017X.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "cbaa4f6cde73699a690c5ba27a0c4a884eb47f33c59ad7925a33be4e27cac076",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "combining-adjacent",
+      "reference": "0017",
+      "candidate": "Code 0017\u093c.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "fd0332ae8992c3a516b43c490eac5da7b1ccb60ce91fdf62001dbfbeb431b587",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "mark-only-word",
+      "reference": "0017",
+      "candidate": "\u093c 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "99c7fceda9ea153d4bd14250f762655dcfebc5609686af400a0002f83e0ed5eb",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "negative-sign",
+      "reference": "0017",
+      "candidate": "Code -0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "02d7e4b4a98c64b5328896f03e213864b1cfb9559a3d86238672de5f0db83ac9",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "plus-sign",
+      "reference": "0017",
+      "candidate": "Code +0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "9c1a4cd8baf8a85a7b3d065199aaa0fdefe6fa58e28b311bbd87635fc4af3573",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "unicode-minus",
+      "reference": "0017",
+      "candidate": "Code \u22120017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "5dee18bff2c5eaad694ec764032ffcb4e2f2aca5441c458032757ce19207d906",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "trailing-decimal",
+      "reference": "0017",
+      "candidate": "0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "d9d2230511524f92688ebb30e883638a814d643581b48e18671a05bf4f489c0a",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "bare-danda",
+      "reference": "0017",
+      "candidate": "0017\u0964",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "7a57a9a237155c7cd9eb507dcdab36dd319ec325425c77bf01a2f9db23505254",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "trailing-spaces",
+      "reference": "0017",
+      "candidate": "Code 0017. ",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "4d883acbf6bf1e422951b6a9e8cc0941600c1991be03db5ffb0670471b196790",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "leading-space",
+      "reference": "0017",
+      "candidate": " Code 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "d7dfa04d7f6a921f2e4e4c1525a2cca3c963f4ccebed3632a14f7fe559f6b14e",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "multistop",
+      "reference": "0017",
+      "candidate": "Code 0017..",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "62c4f34fc33b71dcaed6c08f58875ab4003eacea49e2f69878cb1157ce93f45c",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "stop-mid",
+      "reference": "0017",
+      "candidate": "Code. 0017",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "2463177143847a6b50cc05b7e880cc3999cd19287861615518cd15e681bbca18",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "question",
+      "reference": "0017",
+      "candidate": "Code 0017?",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "8e3b9511b4eff1554bfb96744fe773572ff10551447d23bb574000230935b256",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "quoted",
+      "reference": "0017",
+      "candidate": "Code \"0017\".",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "9e85d9c400cf54117dd6ff6b8d967e04291ff7e21ffb404912dd7537fc0fe98e",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "separator-tab",
+      "reference": "0017",
+      "candidate": "Code\t0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "09f0de0e8d8a18256ac3201c9eff7738666ddbc68381cc5f084a57527825db2e",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "separator-nbsp",
+      "reference": "0017",
+      "candidate": "Code\u00a00017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "87131f5ca9ec2776213f21a75ce33b7cafb7554e4e75407e1743ac0578bd6264",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "separator-line",
+      "reference": "0017",
+      "candidate": "Code\u20280017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "6d7012be71853f9c2beeda9cc995d55922d57a9e56f337ea8d2ff41b6cff11cc",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "control-nul",
+      "reference": "0017",
+      "candidate": "Code\u0000 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "7c6b21af73a8eb5261666ee8ecf3b8b54af8ebcf63a1cbf8d8cf37bbd5604ebb",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "format-joiner",
+      "reference": "0017",
+      "candidate": "Co\u200dde 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "dd5b0c7e5eb7c84239ffde16da49d5350e59df100bbe024560e433a0892aef55",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "format-bidi",
+      "reference": "0017",
+      "candidate": "Code \u202e0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "cf777b6a57ceae6bb621be84566241da7874829740ef591d86232cd008a32eb5",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "format-bom",
+      "reference": "0017",
+      "candidate": "\ufeffCode 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "877bd62d983db79f9547f4f5cfb6a8ab86ef48026a0c8b3c9ee1a7a7b0f6143a",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "unsupported-accent",
+      "reference": "0017",
+      "candidate": "Caf\u00e9 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "ba0b5b649091b9c590e984169fa2eb83a6b46b4fdef2fd87de0d84a383bd529a",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "unsupported-letter",
+      "reference": "0017",
+      "candidate": "\u041a\u043e\u0434 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "703add4c0883853de8155d1c009a9e9b74a825808568b33f12beb0ac5c0ea1ca",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "unassigned-block",
+      "reference": "0017",
+      "candidate": "\u0984 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "f45aa80acc478c46d37c85db5a38522a5ff912c97f2cb496bf2fc8fc22d9ba5b",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "traditional-numeral",
+      "reference": "0017",
+      "candidate": "Code \u0bf0 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "1dd9c72af39236844fbebc4c57883ccadcbcb5ca2552374a0b250023e5d5f6a0",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "superscript",
+      "reference": "0017",
+      "candidate": "Code \u00b2 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "a9589c7f19288e8fbf41de6c3b8d5006ccf1f5a5d6737e0bfe6314e6062003c1",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "chinese-number",
+      "reference": "0017",
+      "candidate": "Code \u4e00 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "91c0b439d7fe8f89719f206407de5c3b5b8b3a40afdd6821627a2681563e5c79",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "fullwidth",
+      "reference": "0017",
+      "candidate": "Code \uff10\uff10\uff11\uff17.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "outside-declared-alphabet",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "092ce0f0ccda1f68c44bf063fa3231c6968632d64a23881b5ad660738d0fd01b",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "mixed",
+      "reference": "0017",
+      "candidate": "Code 00\u09677.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "outside-declared-alphabet",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "e3ddcecf067e45f8b8767f722d3c383885032dfaa67932b7bed16e2e07fea424",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "arabic",
+      "reference": "0017",
+      "candidate": "Code \u0660\u0660\u0661\u0667.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "outside-declared-alphabet",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "425994415993184cdc5b2b8df61ff5f63ee50d4f6eeb5570204ecfcae971c8c6",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "math-astral",
+      "reference": "0017",
+      "candidate": "Code \ud835\udfd8\ud835\udfd8\ud835\udfd9\ud835\udfdf.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "outside-declared-alphabet",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "1f8453258bded044a5839f508944e6075370aeeabd02ce997027691dad23e01f",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "new-astral",
+      "reference": "0017",
+      "candidate": "Code \ud833\udcf0.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "outside-declared-alphabet",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "2cd558b62276460161c1398af4fb60d4953ae4f6c60f54d9a62c5f5706739966",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "width-33",
+      "reference": "0017",
+      "candidate": "Code 000000000000000000000000000000000.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "over-width",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "71518882b11537cd53ff5f11ab406556eb431353d5bc2a91f9c1d50f19f7cec7",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "new-astral-decimal-prefix",
+      "reference": "0017",
+      "candidate": "Code \ud81b\udd71 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "multiple-decimal-runs",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "042b9709607e2404bb0118d0d9ec6dc27536cb57302a1b226a8bce5ed1fed567",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "colon-label",
+      "reference": "0017",
+      "candidate": "Code: 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "e41024a2da6824e9ca01f0bc04a753d56035dd130d7418a68127283972c762eb",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "spaced-sign",
+      "reference": "0017",
+      "candidate": "Code - 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "9ae1db7ea59388e4b8588181afd2c646d42dcdefb4cae6df5b72b822dade6115",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "roman-numeral",
+      "reference": "0017",
+      "candidate": "Code 0017 \u2160.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-context-shape",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "b810a0b658d8035e96afaca3260a57c7c7d898e9fc68f9a04404ef5c744594d6",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "word-adjacent-joiner",
+      "reference": "0017",
+      "candidate": "Code 00\u200d17.",
+      "reference_digits": "ascii",
+      "candidate_digits": "ascii",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "multiple-decimal-runs",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "ascii",
+        "candidate_text_sha256": "a89c7a4d08b1ff4ce59a2f261513d0dabd3b3e78d217ca85e261127bfaa81dd0",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "unknown-candidate",
+      "reference": "0017",
+      "candidate": "Code 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "other",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "unsupported-candidate-declaration",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": null,
+        "candidate_text_sha256": "781148cc2d104388fd183e236d704d22335f0f1d058b10c3791634727f8a6ac8",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    },
+    {
+      "label": "wrong-declared-candidate",
+      "reference": "0017",
+      "candidate": "Code 0017.",
+      "reference_digits": "ascii",
+      "candidate_digits": "devanagari",
+      "exit": 11,
+      "report": {
+        "schema": "cue-lab-literal-span-review/1",
+        "scope": "selected-literal-token-only",
+        "selection_status": "abstain",
+        "reason": "outside-declared-alphabet",
+        "context_not_evaluated": true,
+        "review_required": true,
+        "declared_candidate_digits": "devanagari",
+        "candidate_text_sha256": "781148cc2d104388fd183e236d704d22335f0f1d058b10c3791634727f8a6ac8",
+        "selected_span": null,
+        "token_comparison": null
+      }
+    }
+  ]
+}

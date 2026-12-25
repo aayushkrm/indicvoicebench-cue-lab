@@ -72,7 +72,7 @@ The first row resolves to 4,201 paise (**ACCEPT**). The second lacks the require
 
 | Offline entry point | Exact supported field |
 |---|---|
-| [Literal digit token v1](literal-digits/README.md) · [opt-in Indic decimal v2](literal-digits/README-PROFILE-V2.md) | Compare two independently selected identifier tokens across two original or ten opt-in fixed declared digit alphabets; preserve leading zeroes, abstain outside the declared set. Separate CLI, not a browser, batch route or language validator. |
+| [Literal digit token v1](literal-digits/README.md) · [opt-in Indic decimal v2](literal-digits/README-PROFILE-V2.md) | Compare two independently selected identifier tokens across two original or ten opt-in fixed declared digit alphabets; preserve leading zeroes, abstain outside the declared set. Separate CLI, not a browser, batch route or language validator. The opt-in [literal span proposal](literal-digits/README-SPAN.md) locates one structural candidate in a narrow complete written line and always requires separate context review (exit 11). |
 | [Numeric INR](currency-lab/README.md) | Integer paise in three fixed invented contexts; explicit currency, supported grouping and uniform digit scripts. |
 | [INR number words](currency-words/README.md) | Fully spelled supported Indian-rupee amounts (lakh/crore and paise), with explicit word/word or numeric-reference/word mode using the unchanged numeric parser. |
 | [Hindi tagged clock](hindi-clock/README.md) | Stipulated integer minute, fixed Hindi schedule label, explicit machine h23/h12 tag and uniform ASCII/Devanagari digits. Tags are technical metadata, not official Hindi or expected speech. |

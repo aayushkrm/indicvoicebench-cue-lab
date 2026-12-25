@@ -1,6 +1,7 @@
 """Small bounded JSON transport for the two documented public fixture helpers."""
 from __future__ import annotations
 import argparse
+from decimal import Decimal, DecimalException
 import http.client
 import json
 import os
@@ -54,12 +55,20 @@ def _unique(pairs):
 def _invalid_constant(_):
     raise ValueError("invalid JSON constant")
 
-def strict_json(raw,cap):
+def _decision_decimal(token):
+    value=Decimal(token)
+    # Decimal may return NaN on an unrepresentable finite JSON literal if
+    # an ambient in-process InvalidOperation trap was disabled.
+    if not value.is_finite():raise ValueError("invalid decimal literal")
+    return value
+
+def strict_json(raw,cap,*,exact_decimals=False):
     require(isinstance(raw,bytes) and 0 < len(raw) <= cap,"JSON content is missing or too large.")
     try:
         obj = json.loads(raw.decode("utf-8","strict"),object_pairs_hook=_unique,
-                         parse_constant=_invalid_constant)
-    except (ValueError,UnicodeError,RecursionError):
+                         parse_constant=_invalid_constant,
+                         parse_float=_decision_decimal if exact_decimals else float)
+    except (ValueError,UnicodeError,RecursionError,DecimalException):
         raise FixtureError("Invalid JSON content.") from None
     require(isinstance(obj,dict),"Expected a JSON object.")
     return obj
@@ -101,7 +110,9 @@ def post_json(endpoint,payload,key,*,connection_factory=None):
         response=connection.getresponse()
         require(response.status==200,"The public service did not return a successful response.")
         raw=read_json_body(response,cap)
-        return strict_json(raw,cap)
+        # Only Decisions retains exact fractional literals until typed range
+        # validation. Default/catalog/synthesis JSON keeps its former types.
+        return strict_json(raw,cap,exact_decimals=endpoint==DECISION_ENDPOINT)
     except ResponseFramingError as exc:
         raise FixtureError(str(exc)) from None
     except (OSError,http.client.HTTPException,ssl.SSLError):

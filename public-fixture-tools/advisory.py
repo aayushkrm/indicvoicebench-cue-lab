@@ -4,6 +4,7 @@ No arbitrary text, hidden data, automated acceptance, credential read or request
 unless the exact --send flag is supplied. Does not change or run the local UI.
 """
 from __future__ import annotations
+from decimal import Decimal
 import math
 import sys
 from fixtures import select_fixture,LABELS
@@ -36,12 +37,18 @@ def build_payload(fixture,variant,model):
           "criteria":OPTIONS}}
     }
 
-def _probability(value):
-    require(type(value) in (int,float) and 0<=value<=1 and math.isfinite(value),
-            "The service returned an invalid probability or confidence.")
+def _probability(value,*,_wire_decimals=False):
+    if _wire_decimals and type(value) is Decimal:
+        # JSON fractional literals must be inside the mathematical domain
+        # before float rounding (e.g. negative underflow or just above one).
+        valid=value.is_finite() and 0<=value<=1
+    else:
+        # Preserve the existing direct Python int/float contract.
+        valid=type(value) in (int,float) and 0<=value<=1 and math.isfinite(value)
+    require(valid,"The service returned an invalid probability or confidence.")
     return float(value)
 
-def parse_advisory(obj,model):
+def parse_advisory(obj,model,*,_wire_decimals=False):
     require(obj.get("model")==model,"Unexpected decision model in response.")
     answers=obj.get("answers")
     require(isinstance(answers,dict) and set(answers)=={QUESTION_ID},"Unexpected decision answer IDs.")
@@ -51,12 +58,12 @@ def parse_advisory(obj,model):
     require(isinstance(a["choice"],str) and a["choice"] in OPTIONS,"Unexpected decision option.")
     raw=a["probabilities"]
     require(isinstance(raw,dict) and set(raw)==set(OPTIONS),"Unexpected decision probability keys.")
-    probs={k:_probability(raw[k]) for k in OPTIONS}
+    probs={k:_probability(raw[k],_wire_decimals=_wire_decimals) for k in OPTIONS}
     require(abs(sum(probs.values())-1)<=SUM_TOLERANCE,"Decision probabilities do not sum to one.")
     choice=a["choice"]
     top=probs[choice]
     require(top==max(probs.values()),"The returned choice is not a highest-probability option.")
-    confidence=_probability(a["confidence"])
+    confidence=_probability(a["confidence"],_wire_decimals=_wire_decimals)
     expected=(top-1/len(OPTIONS))/(1-1/len(OPTIONS))
     # The public decision model reports a rescaled confidence in addition to
     # the top probability. Tolerance accommodates independently rounded data.
@@ -97,7 +104,7 @@ def main(argv=None,*,key_reader=None,connection_factory=None,out=None,err=None):
         require_no_tls_keylog()
         key=read_key(key_reader)
         obj=post_json(DECISION_ENDPOINT,payload,key,connection_factory=connection_factory)
-        answer=parse_advisory(obj,args.model)
+        answer=parse_advisory(obj,args.model,_wire_decimals=True)
         print_json({**base,"status":"advisory_response","advisory":answer,
                     "review":review_result(answer,args.variant),
                     "limits":"No calibration demonstrated on these examples; no deterministic score or audio claim."},out,key)

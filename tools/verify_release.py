@@ -124,21 +124,25 @@ c5afabb3b20357f2d64780d97174dfcb9a3e1edf2d2b7a95bfc774830bb1f344  listener-audit
 c49bc7395173af6abb779e7ba36f42cd51a348de23fa77701593bfc9a30f1fa0  listener-audit/examples/template-observations.json
 b76c55afaa25b07393c1d22c09ecf5470b46e2c72b0f7e9323521a41d8baa89f  listener-audit/tests/test_validate.py
 8619e72a69cda9eab08e9bb594ebfa1f6881921c125f5eddbb3d862f7a1897f4  listener-audit/validate.py
-ee9e571f91a2055097a280f030c48c2f31ad3e17d2936360b5bb143fbf35f8a3  literal-digits/MANIFEST.sha256
+7a1816848a98d9a16f886b3c103b8891d966633d4f1ad0017ffc38340a3f9529  literal-digits/MANIFEST.sha256
 46b74320978739eb5bab7c64e70bc9ffa39787d92384c1a6d0fd68f2b755e9a4  literal-digits/README-PROFILE-V2.md
+30efad8e51592fa0e0759ae09e0adaf4ee63e6f3e67d2b852bd1027aa45209b5  literal-digits/README-SPAN.md
 ad8ff9c44443eb2ee40fef88df5119da6b768743af551ac6f4dc043ecd79c4b5  literal-digits/README.md
 3140e0948f144f10e669dc9c7324f3461a5e43c66b4cc5cc537f2b3899de5798  literal-digits/compare_tokens.py
+3449276b4a331fa1cf8d6b8e761752605fe56646cf7ded629e4179233a8959f9  literal-digits/select_span.py
+89a884b7045a8173433b0888f651017dfed50163ad425302d1b74bba7152df80  literal-digits/span-controls.json
 3d2952461b206c6ec2329db97ef221bee717265fe15a44c5e29e22897c5059f6  literal-digits/test_compare_profiles.py
 6793a6bc6bb2328ed4c971ce6928936c7487c1f8e06833db6745287be3be8db8  literal-digits/test_compare_tokens.py
-00c6d2dfcb8c6bf2d97915b920150897627eddb4380a26bc979239390d39159b  public-fixture-tools/MANIFEST.sha256
+3d846f6be66559b8a5a0a634208c88aa0f893b22598a7ab6acd9b12557b92152  literal-digits/test_select_span.py
+fbb5953dd8b0d2808e9a8d62686cfc6b5540821db824e44c8922a87fa49b38be  public-fixture-tools/MANIFEST.sha256
 bbafd57cd747998bb0864a034b10d3848b5ae150b0489360f3562141eff6b08e  public-fixture-tools/QA.json
-da903c2b6431b54883e1766da811987dd20bc57b5a04cea527432138f254bf22  public-fixture-tools/README.md
-0eaa20834b5a8d6466b5f6725a5dc1986fe458793949734b3b2c0fd24869262f  public-fixture-tools/advisory.py
+9707b97ca2ae9a44d77ac8e97b567296330c264d7209bfce8c7ebbad775edbd4  public-fixture-tools/README.md
+825ef0132fced29392900fb8657613e333d20aa1348e56ebf5f215d963d53eb0  public-fixture-tools/advisory.py
 c252eb5c4e651e4e0d63facb5420811414d5620663232383ee5e3cb1351dac10  public-fixture-tools/fixtures.py
 eaaa44f192e93c4eb7db8ad7bfe755e3205eecf39ad6ae9e614ed4a3d9166b87  public-fixture-tools/http_body.py
 239e21e478ce01758d3ac5bde4b77d8c6cc04951a5b9ddbcd9ebbb546d510cf0  public-fixture-tools/synthesize.py
-ccac5b4719295ef336e1453e8d08edbf93080bce58d4f4d6a5e03089a2601421  public-fixture-tools/tests/test_public_fixture_tools.py
-1efa931cc978b04ffbb3e4bfd304e24f0285b1fa26a2e9647b502ad5c670e9cc  public-fixture-tools/transport.py
+d80d8d620882b49d36f43c4309e19f401789cce901501b1db61ffadc6035f001  public-fixture-tools/tests/test_public_fixture_tools.py
+ef007c8431403f75858b678180ed4aeff133bb502d501dcc7a764b7fa9509b15  public-fixture-tools/transport.py
 f68a1f84330796cb53ab493fb82aad20ddaff100b8da3c9aa30391c84d584e17  public-transcription/BOUND-RECEIPT.md
 c1c891661e8b8f62d3f108fed0e37259b804bac8bf56a0dc33e3d0f92ca1e4fb  public-transcription/MANIFEST.sha256
 505c4d702552fe8ae856cb7ecc371632e9205de8b2d3855ef756a6ebd3f39b8d  public-transcription/QA.json
@@ -168,7 +172,7 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = 'adbc06858f551e10d31c07a0e4d43e8d6aa8d1a7204630cdcd304da0dd4f57b6'
+PINNED['tests/test_verify_release.py'] = '5082f77fc20638824e7c40bf96919b6ff3b36003b1c08114a3a35ac12c236594'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'field-batch', 'hindi-clock', 'listener-audit', 'literal-digits', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -210,6 +214,7 @@ SUITES = (
     ('build-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_build.py', '-q'), 'unittest', 3, 'local build and CSP regression methods'),
     ('literal-digit-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_compare_tokens.py', '-q'), 'unittest', 6, 'constructed cross-script literal-sequence, actual CLI and local I/O methods'),
     ('indic-decimal-profile-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_compare_profiles.py', '-q'), 'unittest', 8, 'explicit ten-alphabet profile, exact legacy and actual CLI constructed boundaries'),
+    ('literal-span-selector-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_select_span.py', '-q'), 'unittest', 7, 'constructed structural selection, original v2 token traces, fixed Unicode17 and actual CLI/source/I-O methods; review required'),
     ('inr-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-lab', '-p', 'test_*.py', '-q'), 'unittest', 54, 'constructed INR policy and local-I/O methods'),
     ('inr-word-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-words', '-p', 'test_*.py', '-q'), 'unittest', 12, 'constructed INR word grammar and visible regression methods'),
     ('hindi-clock-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'hindi-clock', '-p', 'test_*.py', '-q'), 'unittest', 12, 'constructed Hindi tagged clock grammar and visible regression methods'),
@@ -222,7 +227,7 @@ SUITES = (
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 35, 'mock transcription, local-input and optional captured-WAV digest methods'),
     ('transcript-review-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'review_transcript_tests', '-q'), 'unittest', 16, 'constructed declared intent and receipt Core traces, mock stdout handoff and bounded source, worker, FD and explicit paired-file capture methods'),
     ('bound-receipt-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'bound_receipt_tests', '-q'), 'unittest', 8, 'constructed local captured-WAV receipt mock handoff, old parity, v2 Core and digest refusal methods'),
-    ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 42, 'mock fixture helpers and local-output methods'),
+    ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 44, 'mock fixture helpers and local-output methods'),
     ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 20, 'unfilled template and artificial structure methods'),
     ('listener-concordance-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'concordance_tests', '-q'), 'unittest', 18, 'invented paired-report literal count, binding, refusal and CLI methods'),
     ('release-verifier-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_verify_release.py', '-q'), 'unittest', 42, 'local integrity, runtime identity and subprocess-boundary methods'),
