@@ -2,9 +2,9 @@
   "schema": "cue-lab-public-stt-adapter-qa/2",
   "status": "mock transport only; no real service calls or account access",
   "files_sha256": {
-    "README.md": "100c8906c64e97250f2a5837e2f9822693158abdd46b75ee1aaa123ba112a03d",
-    "http_body.py": "c0743bdf966e9597b982f89ae093d0ab687f7e1545f73f4ab7ad2d46d93fcf36",
-    "tests/test_transcribe.py": "16edeaa2164a92f454bc5aa519d9af9b358d502be053a13274a71634fcd5bb45",
+    "README.md": "3ecfb4fbb8d3cc10c6cfc705e82ba76811916d7f49b7f91a2af405a68eca2661",
+    "http_body.py": "eaaa44f192e93c4eb7db8ad7bfe755e3205eecf39ad6ae9e614ed4a3d9166b87",
+    "tests/test_transcribe.py": "551744f7c9bfab62f5ee65e55b073b294b1b93d604680fdef1a7581448042945",
     "transcribe.py": "92538fe8ff6bf3971d747bf75f780fa9fa12a57413d7dc5b4d8b200462fb5bb0"
   },
   "tests": [
@@ -17,11 +17,13 @@
     "test_file_replacement_before_open_refused",
     "test_language_echo_withheld",
     "test_malformed_response",
+    "test_missing_parser_defect_metadata_refused_before_body",
     "test_mutation_after_read_refused",
     "test_no_abbreviated_consent_or_parameters",
     "test_no_endpoint_override_or_model_defaults",
     "test_no_redirect_or_error_body_or_retry",
     "test_nonfile_or_symlink",
+    "test_observed_stdlib_header_defects_refused_before_body",
     "test_omitted_language",
     "test_one_explicit_request",
     "test_path_replacement_after_read_refused",
@@ -35,16 +37,18 @@
     "test_timeout_no_echo",
     "test_validation_before_key"
   ],
-  "test_count": 26,
+  "test_count": 28,
   "test_failures": 0,
   "offline_cli_entrypoint_verified": true,
   "network": "Production HTTPS constructor patched to fail in unit tests; explicit mock transport only. Actual entry-point local validation and invalid abbreviated flag rejection launched in a minimal key-free process environment. No live request made.",
-  "scope": "Public-docs-only exact user-approved single upload. Tests cover exact consent flag, selected-file identity, detected mutations, bounded response/framing, sanitized errors, no redirect/retry, inert escaped JSON. No raw user files, natural-language model output or real service response. Technical structural test bytes only. No quality/eligibility claim. Local file boundary checks include raw directory-indicating path syntax rejection before credential access. Actual stdlib HTTP parsing is tested with in-memory scripted bytes; no network. Narrow local HTTP framing regression: actual header multiplicity and ordinary bounded chunk parsing with mandatory delimiters; unsupported extensions/trailers refused; close-delimited completion not independently guaranteed. No provider response or actual speech.",
+  "scope": "Public-docs-only exact user-approved single upload. Tests cover exact consent flag, selected-file identity, detected mutations, bounded response/framing, sanitized errors, no redirect/retry, inert escaped JSON. No raw user files, natural-language model output or real service response. Technical structural test bytes only. No quality/eligibility claim. Local file boundary checks include raw directory-indicating path syntax rejection before credential access. Actual stdlib HTTP parsing is tested with in-memory scripted bytes; no network. Narrow local HTTP framing regression: actual header multiplicity and ordinary bounded chunk parsing with mandatory delimiters; unsupported extensions/trailers refused; close-delimited completion not independently guaranteed. No provider response or actual speech. Observed stdlib HTTPMessage header-parser defects or unavailable defect metadata now cause refusal before reading response data; this does not certify raw-wire header validity.",
   "public_references": [
     "https://docs.sarvam.ai/api-reference/speech-to-text/transcribe",
     "https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/rest-api",
     "https://www.rfc-editor.org/rfc/rfc9110.html#section-8.3",
-    "https://www.rfc-editor.org/rfc/rfc9112.html#section-7.1"
+    "https://www.rfc-editor.org/rfc/rfc9112.html#section-7.1",
+    "https://www.rfc-editor.org/rfc/rfc9112.html#section-5.1",
+    "https://docs.python.org/3/library/email.errors.html"
   ],
   "offline_entrypoint_checks": [
     "local WAV validation",
@@ -64,6 +68,9 @@
     "same_http_body_helper_bytes_in_both_clients": true,
     "response_closed_after_handling": true,
     "provider_calls": 0,
-    "technical_key_byte_match_refused_before_connection": true
+    "technical_key_byte_match_refused_before_connection": true,
+    "observed_stdlib_header_parser_defects_refused_before_body": true,
+    "missing_header_defect_metadata_refused": true,
+    "full_raw_wire_header_validation": false
   }
 }

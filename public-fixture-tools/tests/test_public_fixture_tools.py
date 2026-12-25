@@ -12,9 +12,11 @@ MODEL="mock-decision";TTS_MODEL="mock:fixture";VOICE="mock_voice";KEY="MOCK_ONLY
 class Response:
     def __init__(self,body,status=200,ctype="application/json",length=None,transfer=None,encoding=None):
         self.body=body;self.status=status;self.reads=[];self.closed=False
-        self.headers={"Content-Type":ctype,"Content-Length":length,"Transfer-Encoding":transfer,"Content-Encoding":encoding}
+        self.headers=http.client.HTTPMessage()
+        for name,value in (("Content-Type",ctype),("Content-Length",length),("Transfer-Encoding",transfer),("Content-Encoding",encoding)):
+            if value is not None:self.headers[name]=value
         self.fp=io.BytesIO(format(len(body),"x").encode()+b"\r\n"+body+b"\r\n0\r\n\r\n") if transfer is not None and transfer.strip().lower()=="chunked" else None
-    def getheaders(self):return [(name,value) for name,value in self.headers.items() if value is not None]
+    def getheaders(self):return list(self.headers.items())
     def getheader(self,name):return self.headers.get(name)
     def read(self,n):self.reads.append(n);return self.body[:n]
     def close(self):
@@ -236,6 +238,34 @@ class Tests(unittest.TestCase):
             self.assertEqual((r[0],r[1]),(2,""));self.assert_one(r,t.DECISION_ENDPOINT);self.assertTrue(resp.isclosed())
         raw=format(len(body),"x").encode()+b"\r\n"+body+b"\r\n0\r\n\r\n"
         r=self.invoke(a.main,self.advisory_args("--send"),response=self.raw_response(b"Content-Type: application/json\r\nTransfer-Encoding: chunked \t\r\n",raw));self.assertEqual(r[0],0)
+
+    def test_observed_stdlib_header_defects_refused_before_body(self):
+        body=json.dumps(decision_obj()).encode();fields=b"Content-Type: application/json\r\nContent-Length: "+str(len(body)).encode()+b"\r\n"
+        valid=self.raw_response(fields,body);self.assertFalse(valid.headers.defects)
+        r=self.invoke(a.main,self.advisory_args("--send"),response=valid);self.assertEqual(r[0],0);self.assert_one(r,t.DECISION_ENDPOINT);self.assertTrue(valid.isclosed())
+        malformed=(fields+b"Transfer-Encoding : chunked\r\n",fields+b"not-a-header\r\nTransfer-Encoding: chunked\r\n",
+                   fields+b": chunked\r\n",b" malformed\r\n"+fields)
+        for header in malformed:
+            try:resp=self.raw_response(header,body)
+            except http.client.HTTPException:continue
+            self.assertTrue(resp.headers.defects)
+            with patch.object(resp,'read',side_effect=AssertionError("Unexpected body read")):
+                r=self.invoke(a.main,self.advisory_args("--send"),response=resp)
+            self.assertEqual((r[0],r[1]),(2,""));self.assert_one(r,t.DECISION_ENDPOINT);self.assertTrue(resp.isclosed());self.assertIn("parser defects",r[2]);self.assertNotIn(KEY,r[2])
+        # The shared transport must also refuse before a structural synthesis
+        # response can publish anything; re-use the existing non-speech mock.
+        body=synthesis_response().body;headers=b"Content-Type: application/json\r\nContent-Length: "+str(len(body)).encode()+b"\r\nnot-a-header\r\nTransfer-Encoding: chunked\r\n"
+        try:resp=self.raw_response(headers,body)
+        except http.client.HTTPException:return
+        self.assertTrue(resp.headers.defects)
+        with patch.object(resp,'read',side_effect=AssertionError("Unexpected body read")):
+            r=self.invoke(s.main,self.synthesis_args("--send"),response=resp)
+        self.assertEqual((r[0],r[1]),(2,""));self.assert_one(r,t.SYNTHESIS_ENDPOINT);self.assertTrue(resp.isclosed());self.assertFalse(self.path.exists());self.assertEqual(list(self.path.parent.iterdir()),[])
+
+    def test_missing_parser_defect_metadata_refused_before_body(self):
+        resp=response_json(decision_obj());resp.headers=object()
+        r=self.invoke(a.main,self.advisory_args("--send"),response=resp)
+        self.assertEqual((r[0],r[1],resp.reads),(2,"",[]));self.assert_one(r,t.DECISION_ENDPOINT);self.assertIn("cannot be checked",r[2]);self.assertTrue(resp.closed)
 
     def test_strict_chunked_allocation_count_and_metadata_caps(self):
         headers=b"Content-Type: application/json\r\nTransfer-Encoding: chunked\r\n"

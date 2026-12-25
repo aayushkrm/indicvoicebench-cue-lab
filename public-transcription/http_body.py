@@ -26,6 +26,15 @@ def _require(flag, message):
 
 
 def _headers(response):
+    # HTTPResponse.begin() uses the stdlib HTTPMessage parser, which can
+    # record malformed header lines as defects while omitting later fields.
+    # Refuse observed parser defects (or unavailable defect metadata) before
+    # interpreting the remaining fields or reading a body. This is not a
+    # claim that the stdlib detects every malformed raw-wire header.
+    message = getattr(response, 'headers', None)
+    defects = getattr(message, 'defects', None)
+    _require(isinstance(defects, (list, tuple)) and not defects,
+             'Response headers have parser defects or cannot be checked.')
     # Read actual field instances, not getheader()'s comma-joined value.
     # A duplicate JSON Content-Type after a charset parameter must not hide
     # behind a naive split at the first semicolon.
@@ -40,6 +49,10 @@ def _headers(response):
         _require(isinstance(value, str) and value.isascii() and '\r' not in value and '\n' not in value and ',' not in value,
                  'Unsupported response framing or media field.')
         result[name] = value.strip(' \t')
+    # Also refuse a defect exposed while retrieving parsed field instances.
+    defects = getattr(message, 'defects', None)
+    _require(isinstance(defects, (list, tuple)) and not defects,
+             'Response headers have parser defects or cannot be checked.')
     _require(isinstance(result.get('content-type'), str) and bool(_JSON_TYPE.fullmatch(result['content-type'])),
              'Unsupported JSON response media type or parameter.')
     return result

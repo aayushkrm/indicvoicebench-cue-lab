@@ -29,15 +29,12 @@ class Response:
         self.body,self.status,self.ctype,self.length=body,status,ctype,length
         self.transfer,self.encoding=transfer,encoding
         self.reads=0;self.closed=False
+        self.headers=http.client.HTTPMessage()
+        for name,value in (("Content-Type",ctype),("Content-Length",length),("Transfer-Encoding",transfer),("Content-Encoding",encoding)):
+            if value is not None:self.headers[name]=value
         self.fp=io.BytesIO(format(len(body),"x").encode()+b"\r\n"+body+b"\r\n0\r\n\r\n") if transfer is not None and transfer.strip().lower()=="chunked" else None
-    def getheaders(self):
-        return [(name,value) for name,value in (("Content-Type",self.ctype),("Content-Length",self.length),("Transfer-Encoding",self.transfer),("Content-Encoding",self.encoding)) if value is not None]
-    def getheader(self,name,default=None):
-        if name.lower()=="content-type":return self.ctype
-        if name.lower()=="content-length":return self.length
-        if name.lower()=="transfer-encoding":return self.transfer
-        if name.lower()=="content-encoding":return self.encoding
-        return default
+    def getheaders(self):return list(self.headers.items())
+    def getheader(self,name,default=None):return self.headers.get(name,default)
     def read(self,n):self.reads+=1;return self.body[:n]
     def close(self):
         self.closed=True
@@ -267,6 +264,26 @@ class Tests(unittest.TestCase):
         # not by guessing the raw parser's normalized chunked flag.
         raw=format(len(body),"x").encode()+b"\r\n"+body+b"\r\n0\r\n\r\n"
         self.assertEqual(self.invoke(response=self.raw_response(b"Content-Type: application/json\r\nTransfer-Encoding: chunked \t\r\n",raw))[0],0)
+
+    def test_observed_stdlib_header_defects_refused_before_body(self):
+        body=b'{"transcript":"","language_code":null}'
+        fields=b"Content-Type: application/json\r\nContent-Length: "+str(len(body)).encode()+b"\r\n"
+        valid=self.raw_response(fields,body);self.assertFalse(valid.headers.defects)
+        self.assertEqual(self.invoke(response=valid)[0],0);self.assertTrue(valid.isclosed())
+        malformed=(fields+b"Transfer-Encoding : chunked\r\n",fields+b"not-a-header\r\nTransfer-Encoding: chunked\r\n",
+                   fields+b": chunked\r\n",b" malformed\r\n"+fields)
+        for header in malformed:
+            try:response=self.raw_response(header,body)
+            except http.client.HTTPException:continue  # a stricter stdlib may reject during begin()
+            self.assertTrue(response.headers.defects)
+            with patch.object(response,'read',side_effect=AssertionError("Unexpected body read")):
+                code,out,err,reads,conn,calls=self.invoke(response=response)
+            self.assertEqual((code,out,len(conn.calls)),(2,"",1));self.assertIn("parser defects",err);self.assertNotIn(KEY,err);self.assertTrue(conn.closed);self.assertTrue(response.isclosed())
+
+    def test_missing_parser_defect_metadata_refused_before_body(self):
+        response=Response();response.headers=object()
+        code,out,err,reads,conn,calls=self.invoke(response=response)
+        self.assertEqual((code,out,response.reads,len(conn.calls)),(2,"",0,1));self.assertIn("cannot be checked",err);self.assertTrue(response.closed);self.assertTrue(conn.closed)
 
     def test_strict_chunked_allocation_count_and_metadata_caps(self):
         headers=b"Content-Type: application/json\r\nTransfer-Encoding: chunked\r\n"

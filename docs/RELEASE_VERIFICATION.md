@@ -37,8 +37,8 @@ The JSON output preserves different units rather than pooling them into a score:
 | typed-field-properties | 66,920 | Generated time/code state cases in the narrow grammar |
 | build-tests | 3 | Local build/CSP test methods |
 | inr-tests | 54 | Constructed INR policy and local-file boundary test methods |
-| transcription-tests | 26 | Mock transport/input-boundary test methods |
-| fixture-tool-tests | 36 | Mock transport/output-boundary test methods |
+| transcription-tests | 28 | Mock transport/input-boundary test methods |
+| fixture-tool-tests | 38 | Mock transport/output-boundary test methods |
 | listener-template-tests | 19 | Unfilled listener-template/artificial record structure methods |
 | release-verifier-tests | 37 | Invented local source/manifest and mocked subprocess boundary test methods |
 
