@@ -1,0 +1,726 @@
+{
+  "schema": "ivb-hindi-machine-clock-constructed-controls/1",
+  "status": "VISIBLE_CONSTRUCTED_REVIEWER_REGRESSION",
+  "controls": [
+    {
+      "id": "R001",
+      "family": "midnight and cross-script",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u0966:\u0966\u096a\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 12:04 AM\u0964",
+      "stipulated_minute": 4,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 4,
+      "expected_candidate_minute": 4
+    },
+    {
+      "id": "R002",
+      "family": "midday Devanagari",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 12:39\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0967\u0968:\u0969\u096f pm\u0964",
+      "stipulated_minute": 759,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 759,
+      "expected_candidate_minute": 759
+    },
+    {
+      "id": "R003",
+      "family": "last hour",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0968\u0969:\u096b\u096e\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 11:58 PM\u0964",
+      "stipulated_minute": 1438,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 1438,
+      "expected_candidate_minute": 1438
+    },
+    {
+      "id": "R004",
+      "family": "explicit morning machine tag",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:03\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0966:\u0966\u0969 am\u0964",
+      "stipulated_minute": 603,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 603,
+      "expected_candidate_minute": 603
+    },
+    {
+      "id": "R005",
+      "family": "hour eleven explicit",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0967:\u096a\u096d\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 11:47 AM\u0964",
+      "stipulated_minute": 707,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 707,
+      "expected_candidate_minute": 707
+    },
+    {
+      "id": "R006",
+      "family": "hour twelve explicit",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 12:59\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0968:\u096b\u096f PM\u0964",
+      "stipulated_minute": 779,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 779,
+      "expected_candidate_minute": 779
+    },
+    {
+      "id": "R007",
+      "family": "one-digit h12",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u096f:\u0966\u096d\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 9:07 am\u0964",
+      "stipulated_minute": 547,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 547,
+      "expected_candidate_minute": 547
+    },
+    {
+      "id": "R008",
+      "family": "zero-padded h12",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 01:19\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0966\u0967:\u0967\u096f AM\u0964",
+      "stipulated_minute": 79,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 79,
+      "expected_candidate_minute": 79
+    },
+    {
+      "id": "R009",
+      "family": "post-noon range",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0969:\u0966\u0968\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 1:02 PM\u0964",
+      "stipulated_minute": 782,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 782,
+      "expected_candidate_minute": 782
+    },
+    {
+      "id": "R010",
+      "family": "evening padded hour",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 20:16\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0966\u096e:\u0967\u096c pm\u0964",
+      "stipulated_minute": 1216,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 1216,
+      "expected_candidate_minute": 1216
+    },
+    {
+      "id": "R011",
+      "family": "h12 reference midnight",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0967\u0968:\u096b\u0967 am\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 00:51\u0964",
+      "stipulated_minute": 51,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 51,
+      "expected_candidate_minute": 51
+    },
+    {
+      "id": "R012",
+      "family": "h12 reference pm",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:25 PM\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0968\u096b\u0964",
+      "stipulated_minute": 1105,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 1105,
+      "expected_candidate_minute": 1105
+    },
+    {
+      "id": "R013",
+      "family": "valid h12 padding/case",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0966\u0969:\u096b\u096a AM\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 3:54 am\u0964",
+      "stipulated_minute": 234,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 234,
+      "expected_candidate_minute": 234
+    },
+    {
+      "id": "R014",
+      "family": "same mode distinct scripts",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 07:08\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0966\u096d:\u0966\u096e\u0964",
+      "stipulated_minute": 428,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 428,
+      "expected_candidate_minute": 428
+    },
+    {
+      "id": "R015",
+      "family": "evening hour ten",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0968\u0968:\u0966\u096f\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:09 pm\u0964",
+      "stipulated_minute": 1329,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 1329,
+      "expected_candidate_minute": 1329
+    },
+    {
+      "id": "R016",
+      "family": "exact noon",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0968:\u0966\u0966 pm\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0968:\u0966\u0966\u0964",
+      "stipulated_minute": 720,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 720,
+      "expected_candidate_minute": 720
+    },
+    {
+      "id": "R017",
+      "family": "maximum minute",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 23:59\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0967\u0967:\u096b\u096f PM\u0964",
+      "stipulated_minute": 1439,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 1439,
+      "expected_candidate_minute": 1439
+    },
+    {
+      "id": "R018",
+      "family": "minimum minute",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 12:00 AM\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u0966:\u0966\u0966\u0964",
+      "stipulated_minute": 0,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 0,
+      "expected_candidate_minute": 0
+    },
+    {
+      "id": "R019",
+      "family": "midnight vs midday",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 00:04\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0968:\u0966\u096a PM\u0964",
+      "stipulated_minute": 4,
+      "expected": "REJECT",
+      "expected_reference_minute": 4,
+      "expected_candidate_minute": 724
+    },
+    {
+      "id": "R020",
+      "family": "h12 meridiem different",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0968:\u0969\u096f\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 12:39 am\u0964",
+      "stipulated_minute": 759,
+      "expected": "REJECT",
+      "expected_reference_minute": 759,
+      "expected_candidate_minute": 39
+    },
+    {
+      "id": "R021",
+      "family": "adjacent minute",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 23:59\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0967:\u096b\u096e PM\u0964",
+      "stipulated_minute": 1439,
+      "expected": "REJECT",
+      "expected_reference_minute": 1439,
+      "expected_candidate_minute": 1438
+    },
+    {
+      "id": "R022",
+      "family": "explicit h23 versus pm",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0966\u0969\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:03 PM\u0964",
+      "stipulated_minute": 603,
+      "expected": "REJECT",
+      "expected_reference_minute": 603,
+      "expected_candidate_minute": 1323
+    },
+    {
+      "id": "R023",
+      "family": "hour magnitude",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 01:19\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0967:\u0967\u096f\u0964",
+      "stipulated_minute": 79,
+      "expected": "REJECT",
+      "expected_reference_minute": 79,
+      "expected_candidate_minute": 679
+    },
+    {
+      "id": "R024",
+      "family": "tagged hour mismatch",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:25 PM\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u096c:\u0968\u096b\u0964",
+      "stipulated_minute": 1105,
+      "expected": "REJECT",
+      "expected_reference_minute": 1105,
+      "expected_candidate_minute": 385
+    },
+    {
+      "id": "R025",
+      "family": "mixed-side scripts distinct minute",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 21:46\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0968\u0967:\u096a\u096b\u0964",
+      "stipulated_minute": 1306,
+      "expected": "REJECT",
+      "expected_reference_minute": 1306,
+      "expected_candidate_minute": 1305
+    },
+    {
+      "id": "R026",
+      "family": "midnight hour shift",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0967\u0968:\u096b\u0967 am\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0966\u0967:\u096b\u0967\u0964",
+      "stipulated_minute": 51,
+      "expected": "REJECT",
+      "expected_reference_minute": 51,
+      "expected_candidate_minute": 111
+    },
+    {
+      "id": "R027",
+      "family": "same hour/minute different meridiem",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 7:08 PM\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0966\u096d:\u0966\u096e AM\u0964",
+      "stipulated_minute": 1148,
+      "expected": "REJECT",
+      "expected_reference_minute": 1148,
+      "expected_candidate_minute": 428
+    },
+    {
+      "id": "R028",
+      "family": "minute tens",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 09:07\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u096f:\u0967\u096d am\u0964",
+      "stipulated_minute": 547,
+      "expected": "REJECT",
+      "expected_reference_minute": 547,
+      "expected_candidate_minute": 557
+    },
+    {
+      "id": "R029",
+      "family": "single minute difference",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u096e:\u0968\u096f\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 6:28 PM\u0964",
+      "stipulated_minute": 1109,
+      "expected": "REJECT",
+      "expected_reference_minute": 1109,
+      "expected_candidate_minute": 1108
+    },
+    {
+      "id": "R030",
+      "family": "min adjacent",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 00:00\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0968:\u0966\u0967 AM\u0964",
+      "stipulated_minute": 0,
+      "expected": "REJECT",
+      "expected_reference_minute": 0,
+      "expected_candidate_minute": 1
+    },
+    {
+      "id": "R031",
+      "family": "h12 reference difference",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0966\u096e:\u0967\u096c pm\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0968\u0966:\u0967\u096b\u0964",
+      "stipulated_minute": 1216,
+      "expected": "REJECT",
+      "expected_reference_minute": 1216,
+      "expected_candidate_minute": 1215
+    },
+    {
+      "id": "R032",
+      "family": "midday vs midnight same explicit cycle",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0968:\u0966\u0966\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 00:00\u0964",
+      "stipulated_minute": 720,
+      "expected": "REJECT",
+      "expected_reference_minute": 720,
+      "expected_candidate_minute": 0
+    },
+    {
+      "id": "R033",
+      "family": "adjacent hours",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u096b:\u096b\u096f\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 06:00\u0964",
+      "stipulated_minute": 359,
+      "expected": "REJECT",
+      "expected_reference_minute": 359,
+      "expected_candidate_minute": 360
+    },
+    {
+      "id": "R034",
+      "family": "minute transposition",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 03:54 AM\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0969:\u096a\u096b am\u0964",
+      "stipulated_minute": 234,
+      "expected": "REJECT",
+      "expected_reference_minute": 234,
+      "expected_candidate_minute": 225
+    },
+    {
+      "id": "R035",
+      "family": "night/morning different",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0968\u0968:\u0966\u096f\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 10:09 AM\u0964",
+      "stipulated_minute": 1329,
+      "expected": "REJECT",
+      "expected_reference_minute": 1329,
+      "expected_candidate_minute": 609
+    },
+    {
+      "id": "R036",
+      "family": "explicit PM difference",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096a:\u096b\u096d\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0966\u0968:\u096b\u096d AM\u0964",
+      "stipulated_minute": 897,
+      "expected": "REJECT",
+      "expected_reference_minute": 897,
+      "expected_candidate_minute": 177
+    },
+    {
+      "id": "R037",
+      "family": "mixed hour scripts",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:03\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 1\u0966:03\u0964",
+      "stipulated_minute": 603,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 603,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R038",
+      "family": "mixed across hour and minute",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0968:\u0969\u096f\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0968:39\u0964",
+      "stipulated_minute": 759,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 759,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R039",
+      "family": "mixed minute digit scripts",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 11:58 PM\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0967:5\u096e PM\u0964",
+      "stipulated_minute": 1438,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 1438,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R040",
+      "family": "h23 required zero pad",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 09:07\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 9:07\u0964",
+      "stipulated_minute": 547,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 547,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R041",
+      "family": "h24 outside cycle",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 12:39\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 24:00\u0964",
+      "stipulated_minute": 759,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 759,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R042",
+      "family": "minute range",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 23:58\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0968\u0969:\u096c\u0966\u0964",
+      "stipulated_minute": 1438,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 1438,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R043",
+      "family": "h12 zero hour",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0966\u0969:\u096b\u096a AM\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0966\u0966:\u096b\u096a AM\u0964",
+      "stipulated_minute": 234,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 234,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R044",
+      "family": "h12 high hour",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 12:39 PM\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0967\u0969:\u0969\u096f pm\u0964",
+      "stipulated_minute": 759,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 759,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R045",
+      "family": "minute width",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 13:02\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 1:2 PM\u0964",
+      "stipulated_minute": 782,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 782,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R046",
+      "family": "excess hour padding",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 20:16\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 008:16 pm\u0964",
+      "stipulated_minute": 1216,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 1216,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R047",
+      "family": "missing meridiem",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 12:39\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 12:39\u0964",
+      "stipulated_minute": 759,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 759,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R048",
+      "family": "meridiem conflicting with h23",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 23:58\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 23:58 PM\u0964",
+      "stipulated_minute": 1438,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 1438,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R049",
+      "family": "mixed-case marker",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:03\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:03 Am\u0964",
+      "stipulated_minute": 603,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 603,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R050",
+      "family": "punctuated marker outside grammar",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 12:39\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 12:39 p.m.\u0964",
+      "stipulated_minute": 759,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 759,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R051",
+      "family": "non-ASCII spacing",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 13:02\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 1:02\u202fPM\u0964",
+      "stipulated_minute": 782,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 782,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R052",
+      "family": "two spaces before marker",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 20:16\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 8:16  pm\u0964",
+      "stipulated_minute": 1216,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 1216,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R053",
+      "family": "competing marker",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 12:39\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 12:39 pm AM\u0964",
+      "stipulated_minute": 759,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 759,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R054",
+      "family": "lexical daypart unsupported",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0969:\u0966\u0968\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967:\u0966\u0968 \u0926\u094b\u092a\u0939\u0930\u0964",
+      "stipulated_minute": 782,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 782,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R055",
+      "family": "missing machine tag",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:03\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f 10:03 AM\u0964",
+      "stipulated_minute": 603,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 603,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R056",
+      "family": "tag casing",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 12:39\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [H23]: 12:39\u0964",
+      "stipulated_minute": 759,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 759,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R057",
+      "family": "unsupported cycle",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 13:02\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h24]: 13:02\u0964",
+      "stipulated_minute": 782,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 782,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R058",
+      "family": "tag colon fullwidth confusable",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 09:07\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]\uff1a 09:07\u0964",
+      "stipulated_minute": 547,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 547,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R059",
+      "family": "fullwidth numeral",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0968:\u0969\u096f\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \uff11\uff12:\uff13\uff19\u0964",
+      "stipulated_minute": 759,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 759,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R060",
+      "family": "other Indic digit set",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 23:58\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u09e8\u09e9:\u09eb\u09ee\u0964",
+      "stipulated_minute": 1438,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 1438,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R061",
+      "family": "zero-width joiner",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 09:07\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 09:\u200d07\u0964",
+      "stipulated_minute": 547,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 547,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R062",
+      "family": "seconds unsupported",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 12:39\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 12:39:00\u0964",
+      "stipulated_minute": 759,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 759,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R063",
+      "family": "ASCII punctuation in place of danda",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 13:02\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 13:02.",
+      "stipulated_minute": 782,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 782,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R064",
+      "family": "conditional suffix outside context",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:03\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:03 \u092f\u0926\u093f \u0938\u0902\u092d\u0935 \u0939\u094b\u0964",
+      "stipulated_minute": 603,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 603,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R065",
+      "family": "overlong no truncation",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 12:39\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 12:39\u0964                                                                                                                                                                ",
+      "stipulated_minute": 759,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 759,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "R066",
+      "family": "different context equal supported side values",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:03\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0967\u0966:\u0966\u0969 am\u0964",
+      "stipulated_minute": 603,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 603,
+      "expected_candidate_minute": 603
+    },
+    {
+      "id": "R067",
+      "family": "invalid reference cannot compare",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0966\u0966:\u096b\u096a AM\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 00:54\u0964",
+      "stipulated_minute": 54,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": null,
+      "expected_candidate_minute": 54
+    },
+    {
+      "id": "R068",
+      "family": "valid reference differs from stipulated minute",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 00:04\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 12:04 AM\u0964",
+      "stipulated_minute": 5,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 4,
+      "expected_candidate_minute": 4
+    },
+    {
+      "id": "R069",
+      "family": "boolean stipulation not integer",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 00:01\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 00:01\u0964",
+      "stipulated_minute": true,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 1,
+      "expected_candidate_minute": 1
+    },
+    {
+      "id": "R070",
+      "family": "float stipulation invalid",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 00:00\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 12:00 AM\u0964",
+      "stipulated_minute": 0.0,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 0,
+      "expected_candidate_minute": 0
+    },
+    {
+      "id": "R071",
+      "family": "out-of-range stipulation",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 23:59\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 11:59 pm\u0964",
+      "stipulated_minute": 1440,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 1439,
+      "expected_candidate_minute": 1439
+    },
+    {
+      "id": "R072",
+      "family": "nonstring candidate",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:03\u0964",
+      "candidate": null,
+      "stipulated_minute": 603,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 603,
+      "expected_candidate_minute": null
+    }
+  ]
+}

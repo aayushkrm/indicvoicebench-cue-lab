@@ -57,9 +57,9 @@ class ReleaseVerifierTests(unittest.TestCase):
         restored, sha = v.verify_tree(self.root, self.sha)
         self.assertEqual(restored, self.files)
         self.assertEqual(sha, self.sha)
-        self.assertEqual(len(restored), 65)
-        self.assertEqual(len(v.MANIFESTS), 6)
-        self.assertEqual(len(v.PINNED), 61)
+        self.assertEqual(len(restored), 74)
+        self.assertEqual(len(v.MANIFESTS), 7)
+        self.assertEqual(len(v.PINNED), 70)
         self.assertEqual(restored['public-transcription/http_body.py'],restored['public-fixture-tools/http_body.py'])
         self.assertEqual(restored['currency-words/reference/inr_comparator.py'],restored['currency-lab/inr_comparator.py'])
 
@@ -193,7 +193,7 @@ class ReleaseVerifierTests(unittest.TestCase):
 
     def test_fixed_commands_and_workdirs(self):
         runtimes={'python':'/example/local/python','node':'/example/local/node'}
-        self.assertEqual(len(v.SUITES),10)
+        self.assertEqual(len(v.SUITES),11)
         for task,runtime,cwd,args,_,_,_ in v.SUITES:
             cmd,p=v._fixed_command(task,self.root,runtimes)
             self.assertEqual(cmd,[runtimes[runtime],*(v.PY_FLAGS if runtime=='python' else ()),*args]); self.assertEqual(p,self.root/cwd)
@@ -217,7 +217,7 @@ class ReleaseVerifierTests(unittest.TestCase):
             return self.fake_summary(task)
         with patch.object(v,'_runtime_paths',return_value=runtime),patch.object(v,'_capture',side_effect=capture):
             report=v.verify_release(self.root,self.sha)
-        self.assertEqual(report['status'],'PASS');self.assertEqual([s[0] for s in seen],[s[0] for s in v.SUITES]);self.assertEqual(len(report['checks']),10)
+        self.assertEqual(report['status'],'PASS');self.assertEqual([s[0] for s in seen],[s[0] for s in v.SUITES]);self.assertEqual(len(report['checks']),11)
         self.assertEqual(report['browser_runtime'],'NOT_TESTED');self.assertEqual(report['live_api'],'NOT_TESTED');self.assertTrue(report['external_manifest_digest_checked'])
         self.assertTrue(all(not p.exists() for _,p in seen))
 

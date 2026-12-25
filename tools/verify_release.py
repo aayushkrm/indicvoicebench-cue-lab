@@ -45,6 +45,15 @@ d1bc9b89b417b81c0982de4058f9a5c985ffd9754e14cbee4060541f6ce16989  currency-words
 64a1882d81da3eaa9c8250541d5f2f5e782fa76f8eb4b7efd4c49dfbac98fe45  currency-words/test_words.py
 03258460739c45763039a79f8a4af22259a16589aa35047f7be818d2d89714fe  data/examples.json
 67173765d3212e0884b7348c11dee1d835ad07d73bca6730f5e305048d652e5b  docs/METHODOLOGY.md
+bd3db2aba54bf86d85f939dd79bebc29c85d93625c2b66233cd1360626d9fec5  hindi-clock/MANIFEST.sha256
+e63ee229f6a7ddc7ee5d5fcb3432acac353e2cb0a28b1fb3eda32d407fcf2e3e  hindi-clock/POLICY.md
+2e3b08978661983bf4d38903a23c87034ac1b8946b5fc7f5b8fdc1228269b594  hindi-clock/QA.json
+d7a489677b1736758f895dfbfddeceb39282f3aa59704461083312d950dc4061  hindi-clock/README.md
+b0147b956f191bb6d25bb7ca2d0b91b25c6838fb8e10a10a9aee2a6123152657  hindi-clock/development-controls.json
+60513fffdbf09a6aa9380cc108eea21d91cc9d8efe1620688715625125cb4a44  hindi-clock/evaluate_clock.py
+6a9929b113dd454665782cb62dcbf7a60e878f572aeec04c991c1752fbe2fd10  hindi-clock/hindi_clock.py
+62cc4e42baeab444deb6bfb5c7a0b25c599641cdc675029d7cdd8b1a0ce0cb28  hindi-clock/reviewer-controls.json
+a911b0451b48e1aea6103189551fdd9159c9bbb9c65f1dc818f7db478481b33a  hindi-clock/test_hindi_clock.py
 651eeffecdf86e9e9bf363cd7961903941c6b5385e88faaadfb793b6491f899c  index.html
 deac7fcd72ee120a82cbfc4fbff7bfab100fbeac9a6bef181816b30ba88229c0  listener-audit/MANIFEST.sha256
 720ca884cd4ef2692e21b1bd0337565870ecbcbebb0c544910bc4984ecff8140  listener-audit/QA.json
@@ -79,9 +88,9 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = '14138c027263041262bbac1134c55a37369df80d259f0f04f304f37ca3a4db71'
+PINNED['tests/test_verify_release.py'] = '636603e16bfbd46bbb565579b43f0ccbd1b6c5063f913dafce2a9abe3bada082'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
-NESTED = ('currency-lab', 'currency-words', 'listener-audit', 'public-fixture-tools', 'public-transcription')
+NESTED = ('currency-lab', 'currency-words', 'hindi-clock', 'listener-audit', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
 MANIFESTS = frozenset({ROOT_MANIFEST, *(p + '/' + ROOT_MANIFEST for p in NESTED)})
 SHA_RE = re.compile(r'[0-9a-f]{64}', re.ASCII)
@@ -102,6 +111,7 @@ SUITES = (
     ('build-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_build.py', '-q'), 'unittest', 3, 'local build and CSP regression methods'),
     ('inr-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-lab', '-p', 'test_*.py', '-q'), 'unittest', 54, 'constructed INR policy and local-I/O methods'),
     ('inr-word-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-words', '-p', 'test_*.py', '-q'), 'unittest', 12, 'constructed INR word grammar and visible regression methods'),
+    ('hindi-clock-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'hindi-clock', '-p', 'test_*.py', '-q'), 'unittest', 12, 'constructed Hindi tagged clock grammar and visible regression methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 28, 'mock transcription and local-input methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 38, 'mock fixture helpers and local-output methods'),
     ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 19, 'unfilled template and artificial structure methods'),

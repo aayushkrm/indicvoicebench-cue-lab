@@ -1,0 +1,1206 @@
+{
+  "schema": "ivb-hindi-machine-clock-constructed-controls/1",
+  "status": "VISIBLE_CONSTRUCTED_DEVELOPMENT_REGRESSION",
+  "controls": [
+    {
+      "id": "D001",
+      "family": "midnight_modes",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 00:00\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 12:00 am\u0964",
+      "stipulated_minute": 0,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 0,
+      "expected_candidate_minute": 0
+    },
+    {
+      "id": "D002",
+      "family": "noon_modes",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 12:00\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0967\u0968:\u0966\u0966 PM\u0964",
+      "stipulated_minute": 720,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 720,
+      "expected_candidate_minute": 720
+    },
+    {
+      "id": "D003",
+      "family": "midnight_minutes",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u0966:\u0966\u096d\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 12:07 AM\u0964",
+      "stipulated_minute": 7,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 7,
+      "expected_candidate_minute": 7
+    },
+    {
+      "id": "D004",
+      "family": "noon_minutes",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0968:\u0966\u096a\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 12:04 pm\u0964",
+      "stipulated_minute": 724,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 724,
+      "expected_candidate_minute": 724
+    },
+    {
+      "id": "D005",
+      "family": "explicit_h23_ten",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0966:\u096a\u096c\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 10:46 am\u0964",
+      "stipulated_minute": 646,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 646,
+      "expected_candidate_minute": 646
+    },
+    {
+      "id": "D006",
+      "family": "explicit_h23_eleven",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 11:17\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0967:\u0967\u096d AM\u0964",
+      "stipulated_minute": 677,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 677,
+      "expected_candidate_minute": 677
+    },
+    {
+      "id": "D007",
+      "family": "explicit_h23_ten_same_mode",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:03\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0966\u0969\u0964",
+      "stipulated_minute": 603,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 603,
+      "expected_candidate_minute": 603
+    },
+    {
+      "id": "D008",
+      "family": "explicit_h23_twelve_last_minute",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0968:\u096b\u096f\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 12:59 PM\u0964",
+      "stipulated_minute": 779,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 779,
+      "expected_candidate_minute": 779
+    },
+    {
+      "id": "D009",
+      "family": "last_minute_of_day",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 23:59\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0967:\u096b\u096f pm\u0964",
+      "stipulated_minute": 1439,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 1439,
+      "expected_candidate_minute": 1439
+    },
+    {
+      "id": "D010",
+      "family": "first_post_noon_hour",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0969:\u0966\u0966\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 1:00 PM\u0964",
+      "stipulated_minute": 780,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 780,
+      "expected_candidate_minute": 780
+    },
+    {
+      "id": "D011",
+      "family": "early_hour_width",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 01:05\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0967:\u0966\u096b am\u0964",
+      "stipulated_minute": 65,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 65,
+      "expected_candidate_minute": 65
+    },
+    {
+      "id": "D012",
+      "family": "leading_zero_h23",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u096f:\u0966\u0968\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 9:02 AM\u0964",
+      "stipulated_minute": 542,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 542,
+      "expected_candidate_minute": 542
+    },
+    {
+      "id": "D013",
+      "family": "padded_h12_equivalence",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0966\u0967:\u0966\u096f am\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 1:09 AM\u0964",
+      "stipulated_minute": 69,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 69,
+      "expected_candidate_minute": 69
+    },
+    {
+      "id": "D014",
+      "family": "padded_h12_pm",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 7:08 PM\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0966\u096d:\u0966\u096e pm\u0964",
+      "stipulated_minute": 1148,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 1148,
+      "expected_candidate_minute": 1148
+    },
+    {
+      "id": "D015",
+      "family": "h12_to_h23",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 9:41 am\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u096f:\u096a\u0967\u0964",
+      "stipulated_minute": 581,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 581,
+      "expected_candidate_minute": 581
+    },
+    {
+      "id": "D016",
+      "family": "zero_hour_same_mode",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u0966:\u096b\u096e\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 00:58\u0964",
+      "stipulated_minute": 58,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 58,
+      "expected_candidate_minute": 58
+    },
+    {
+      "id": "D017",
+      "family": "h23_ten_cross_script",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0966:\u0966\u0967\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 10:01\u0964",
+      "stipulated_minute": 601,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 601,
+      "expected_candidate_minute": 601
+    },
+    {
+      "id": "D018",
+      "family": "h23_eleven_cross_script",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 11:59\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0967:\u096b\u096f\u0964",
+      "stipulated_minute": 719,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 719,
+      "expected_candidate_minute": 719
+    },
+    {
+      "id": "D019",
+      "family": "late_hour_exact",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0966\u096c\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 18:06\u0964",
+      "stipulated_minute": 1086,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 1086,
+      "expected_candidate_minute": 1086
+    },
+    {
+      "id": "D020",
+      "family": "one_digit_h12",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0966\u0968:\u0969\u096d\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 2:37 am\u0964",
+      "stipulated_minute": 157,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 157,
+      "expected_candidate_minute": 157
+    },
+    {
+      "id": "D021",
+      "family": "two_digit_minute_zero",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 08:04\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u096e:\u0966\u096a\u0964",
+      "stipulated_minute": 484,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 484,
+      "expected_candidate_minute": 484
+    },
+    {
+      "id": "D022",
+      "family": "h12_evening_to_h23",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:25 pm\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0968\u096b\u0964",
+      "stipulated_minute": 1105,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 1105,
+      "expected_candidate_minute": 1105
+    },
+    {
+      "id": "D023",
+      "family": "midnight_h12_to_h23",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0967\u0968:\u0969\u0967 AM\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 00:31\u0964",
+      "stipulated_minute": 31,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 31,
+      "expected_candidate_minute": 31
+    },
+    {
+      "id": "D024",
+      "family": "noon_h12_to_h23",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 12:31 pm\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0968:\u0969\u0967\u0964",
+      "stipulated_minute": 751,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 751,
+      "expected_candidate_minute": 751
+    },
+    {
+      "id": "D025",
+      "family": "zero_padded_pm",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 08:52 PM\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0968\u0966:\u096b\u0968\u0964",
+      "stipulated_minute": 1252,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 1252,
+      "expected_candidate_minute": 1252
+    },
+    {
+      "id": "D026",
+      "family": "h12_both_deva_upper_lower",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u096c:\u0967\u0967 am\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0966\u096c:\u0967\u0967 AM\u0964",
+      "stipulated_minute": 371,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 371,
+      "expected_candidate_minute": 371
+    },
+    {
+      "id": "D027",
+      "family": "h12_both_ascii_upper_lower",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 11:04 PM\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 11:04 pm\u0964",
+      "stipulated_minute": 1384,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 1384,
+      "expected_candidate_minute": 1384
+    },
+    {
+      "id": "D028",
+      "family": "same_surface_supported",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096d:\u0969\u0969\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096d:\u0969\u0969\u0964",
+      "stipulated_minute": 1053,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 1053,
+      "expected_candidate_minute": 1053
+    },
+    {
+      "id": "D029",
+      "family": "ten_pm_explicit_tag",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 10:52 PM\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0968\u0968:\u096b\u0968\u0964",
+      "stipulated_minute": 1372,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 1372,
+      "expected_candidate_minute": 1372
+    },
+    {
+      "id": "D030",
+      "family": "eleven_pm_explicit_tag",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0967:\u0966\u0966 pm\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 23:00\u0964",
+      "stipulated_minute": 1380,
+      "expected": "ACCEPT",
+      "expected_reference_minute": 1380,
+      "expected_candidate_minute": 1380
+    },
+    {
+      "id": "D031",
+      "family": "midnight_vs_noon",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 00:00\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 12:00 PM\u0964",
+      "stipulated_minute": 0,
+      "expected": "REJECT",
+      "expected_reference_minute": 0,
+      "expected_candidate_minute": 720
+    },
+    {
+      "id": "D032",
+      "family": "noon_vs_midnight",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0968:\u0966\u0966\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 12:00 am\u0964",
+      "stipulated_minute": 720,
+      "expected": "REJECT",
+      "expected_reference_minute": 720,
+      "expected_candidate_minute": 0
+    },
+    {
+      "id": "D033",
+      "family": "meridiem_flip",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 1:05 am\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967:\u0966\u096b PM\u0964",
+      "stipulated_minute": 65,
+      "expected": "REJECT",
+      "expected_reference_minute": 65,
+      "expected_candidate_minute": 785
+    },
+    {
+      "id": "D034",
+      "family": "meridiem_flip_other",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 09:10 PM\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 9:10 am\u0964",
+      "stipulated_minute": 1270,
+      "expected": "REJECT",
+      "expected_reference_minute": 1270,
+      "expected_candidate_minute": 550
+    },
+    {
+      "id": "D035",
+      "family": "explicit_ten_vs_eleven",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0966:\u096a\u096c\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 11:46\u0964",
+      "stipulated_minute": 646,
+      "expected": "REJECT",
+      "expected_reference_minute": 646,
+      "expected_candidate_minute": 706
+    },
+    {
+      "id": "D036",
+      "family": "explicit_eleven_vs_twelve",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 11:17\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0968:\u0967\u096d\u0964",
+      "stipulated_minute": 677,
+      "expected": "REJECT",
+      "expected_reference_minute": 677,
+      "expected_candidate_minute": 737
+    },
+    {
+      "id": "D037",
+      "family": "minute_change_before_noon",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:03\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0966:\u0969\u0966 am\u0964",
+      "stipulated_minute": 603,
+      "expected": "REJECT",
+      "expected_reference_minute": 603,
+      "expected_candidate_minute": 630
+    },
+    {
+      "id": "D038",
+      "family": "minute_change_at_noon",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0968:\u0966\u096a\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 12:40 pm\u0964",
+      "stipulated_minute": 724,
+      "expected": "REJECT",
+      "expected_reference_minute": 724,
+      "expected_candidate_minute": 760
+    },
+    {
+      "id": "D039",
+      "family": "last_minute_vs_first",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 23:59\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u0966:\u0966\u0966\u0964",
+      "stipulated_minute": 1439,
+      "expected": "REJECT",
+      "expected_reference_minute": 1439,
+      "expected_candidate_minute": 0
+    },
+    {
+      "id": "D040",
+      "family": "hour_boundary_no_carry",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0969:\u0966\u0966\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 12:59 PM\u0964",
+      "stipulated_minute": 780,
+      "expected": "REJECT",
+      "expected_reference_minute": 780,
+      "expected_candidate_minute": 779
+    },
+    {
+      "id": "D041",
+      "family": "minute_leading_zero",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 01:05\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 1:50 am\u0964",
+      "stipulated_minute": 65,
+      "expected": "REJECT",
+      "expected_reference_minute": 65,
+      "expected_candidate_minute": 110
+    },
+    {
+      "id": "D042",
+      "family": "morning_minute_change",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 9:02 AM\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u096f:\u0966\u0969\u0964",
+      "stipulated_minute": 542,
+      "expected": "REJECT",
+      "expected_reference_minute": 542,
+      "expected_candidate_minute": 543
+    },
+    {
+      "id": "D043",
+      "family": "padded_h12_changed_hour",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0966\u0967:\u0966\u096f am\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 02:09 am\u0964",
+      "stipulated_minute": 69,
+      "expected": "REJECT",
+      "expected_reference_minute": 69,
+      "expected_candidate_minute": 129
+    },
+    {
+      "id": "D044",
+      "family": "evening_minute_change",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 7:08 PM\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u096f:\u0966\u096f\u0964",
+      "stipulated_minute": 1148,
+      "expected": "REJECT",
+      "expected_reference_minute": 1148,
+      "expected_candidate_minute": 1149
+    },
+    {
+      "id": "D045",
+      "family": "h12_to_h23_changed_period",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 9:41 am\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0968\u0967:\u096a\u0967\u0964",
+      "stipulated_minute": 581,
+      "expected": "REJECT",
+      "expected_reference_minute": 581,
+      "expected_candidate_minute": 1301
+    },
+    {
+      "id": "D046",
+      "family": "zero_hour_minute_change",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u0966:\u096b\u096e\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 00:59\u0964",
+      "stipulated_minute": 58,
+      "expected": "REJECT",
+      "expected_reference_minute": 58,
+      "expected_candidate_minute": 59
+    },
+    {
+      "id": "D047",
+      "family": "explicit_h23_same_ten_hour",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0966:\u0966\u0967\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 10:10\u0964",
+      "stipulated_minute": 601,
+      "expected": "REJECT",
+      "expected_reference_minute": 601,
+      "expected_candidate_minute": 610
+    },
+    {
+      "id": "D048",
+      "family": "explicit_h23_noon_changed",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 11:59\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0968:\u0966\u0966\u0964",
+      "stipulated_minute": 719,
+      "expected": "REJECT",
+      "expected_reference_minute": 719,
+      "expected_candidate_minute": 720
+    },
+    {
+      "id": "D049",
+      "family": "late_value_changed",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096e:\u0966\u096c\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 18:16\u0964",
+      "stipulated_minute": 1086,
+      "expected": "REJECT",
+      "expected_reference_minute": 1086,
+      "expected_candidate_minute": 1096
+    },
+    {
+      "id": "D050",
+      "family": "h12_pm_changed_hour",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 2:37 pm\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0969:\u0969\u096d PM\u0964",
+      "stipulated_minute": 877,
+      "expected": "REJECT",
+      "expected_reference_minute": 877,
+      "expected_candidate_minute": 937
+    },
+    {
+      "id": "D051",
+      "family": "same_script_changed_minute",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u096e:\u0966\u096a\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0966\u096e:\u096a\u0966\u0964",
+      "stipulated_minute": 484,
+      "expected": "REJECT",
+      "expected_reference_minute": 484,
+      "expected_candidate_minute": 520
+    },
+    {
+      "id": "D052",
+      "family": "h12_evening_changed_hour",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 6:25 pm\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 17:25\u0964",
+      "stipulated_minute": 1105,
+      "expected": "REJECT",
+      "expected_reference_minute": 1105,
+      "expected_candidate_minute": 1045
+    },
+    {
+      "id": "D053",
+      "family": "midnight_h12_changed_minute",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0967\u0968:\u0969\u0967 AM\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 00:13\u0964",
+      "stipulated_minute": 31,
+      "expected": "REJECT",
+      "expected_reference_minute": 31,
+      "expected_candidate_minute": 13
+    },
+    {
+      "id": "D054",
+      "family": "noon_h12_changed_pm_to_am",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 12:31 pm\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0968:\u0969\u0967 am\u0964",
+      "stipulated_minute": 751,
+      "expected": "REJECT",
+      "expected_reference_minute": 751,
+      "expected_candidate_minute": 31
+    },
+    {
+      "id": "D055",
+      "family": "padded_h12_pm_changed",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 08:52 PM\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0968\u0966:\u0968\u096b\u0964",
+      "stipulated_minute": 1252,
+      "expected": "REJECT",
+      "expected_reference_minute": 1252,
+      "expected_candidate_minute": 1225
+    },
+    {
+      "id": "D056",
+      "family": "deva_h12_changed_period",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u096c:\u0967\u0967 am\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: \u0966\u096c:\u0967\u0967 PM\u0964",
+      "stipulated_minute": 371,
+      "expected": "REJECT",
+      "expected_reference_minute": 371,
+      "expected_candidate_minute": 1091
+    },
+    {
+      "id": "D057",
+      "family": "near_midnight_changed_minute",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 11:04 PM\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 11:05 pm\u0964",
+      "stipulated_minute": 1384,
+      "expected": "REJECT",
+      "expected_reference_minute": 1384,
+      "expected_candidate_minute": 1385
+    },
+    {
+      "id": "D058",
+      "family": "same_mode_one_minute",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096d:\u0969\u0969\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u096d:\u0969\u096a\u0964",
+      "stipulated_minute": 1053,
+      "expected": "REJECT",
+      "expected_reference_minute": 1053,
+      "expected_candidate_minute": 1054
+    },
+    {
+      "id": "D059",
+      "family": "ten_pm_vs_ten_am",
+      "reference": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h12]: 10:52 PM\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: \u0967\u0966:\u096b\u0968\u0964",
+      "stipulated_minute": 1372,
+      "expected": "REJECT",
+      "expected_reference_minute": 1372,
+      "expected_candidate_minute": 652
+    },
+    {
+      "id": "D060",
+      "family": "eleven_pm_vs_eleven_am",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0967:\u0966\u0966 pm\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 11:00\u0964",
+      "stipulated_minute": 1380,
+      "expected": "REJECT",
+      "expected_reference_minute": 1380,
+      "expected_candidate_minute": 660
+    },
+    {
+      "id": "D061",
+      "family": "missing_mode_tag",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f: \u0967\u0966:\u0967\u096b\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D062",
+      "family": "missing_h12_meridiem",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0966:\u0967\u096b\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D063",
+      "family": "h23_matching_meridiem_unsupported",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:15 am\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D064",
+      "family": "h23_conflicting_meridiem",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:15 PM\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D065",
+      "family": "h23_24_midnight_outside_policy",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0968\u096a:\u0966\u0966\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D066",
+      "family": "h23_hour_outside_range",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 99:00\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D067",
+      "family": "h23_minute_outside_range",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u096c\u0966\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D068",
+      "family": "h23_hour_requires_two_digits",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 7:05\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D069",
+      "family": "h23_excess_hour_width",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 010:15\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D070",
+      "family": "minute_requires_two_digits",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:5\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D071",
+      "family": "h12_zero_hour",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 0:15 am\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D072",
+      "family": "h12_padded_zero_hour",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0966\u0966:\u0967\u096b pm\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D073",
+      "family": "h12_hour_13_invalid",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0969:\u0967\u096b pm\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D074",
+      "family": "h12_three_digit_hour",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 010:15 am\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D075",
+      "family": "h12_invalid_minute",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:60 am\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D076",
+      "family": "h12_suffix_no_space",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:15am\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D077",
+      "family": "h12_suffix_double_space",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:15  am\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D078",
+      "family": "h12_mixed_case_meridiem",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:15 Am\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D079",
+      "family": "h12_dotted_meridiem",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:15 a.m.\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D080",
+      "family": "h12_competing_meridiem",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:15 am PM\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D081",
+      "family": "h12_prefix_meridiem",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: am 10:15\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D082",
+      "family": "native_coarse_daypart",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:15 \u0938\u0941\u092c\u0939\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D083",
+      "family": "fullwidth_colon",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10\uff1a15\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D084",
+      "family": "decimal_dot",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10.15\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D085",
+      "family": "mixed_script_across_hour_minute",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:\u0967\u096b\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D086",
+      "family": "mixed_script_within_hour",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 1\u0966:15\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D087",
+      "family": "other_arabic_decimal_block",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0661\u0660:\u0661\u0665\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D088",
+      "family": "other_bengali_decimal_block",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u09e7\u09e6:\u09e7\u09eb\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D089",
+      "family": "fullwidth_digits",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \uff11\uff10:\uff11\uff15\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D090",
+      "family": "compatibility_math_digits",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \ud835\udfd9\ud835\udfd8:\ud835\udfd9\ud835\udfdd\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D091",
+      "family": "unknown_h24_tag",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h24]: 10:15\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D092",
+      "family": "uppercase_mode_tag",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [H23]: 10:15\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D093",
+      "family": "tag_colon_spacing",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]:\u0967\u0966:\u0967\u096b\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D094",
+      "family": "extra_context_space",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f  [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D095",
+      "family": "ascii_terminal_period",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b.",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D096",
+      "family": "trailing_space",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964 ",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D097",
+      "family": "qualified_context",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0932\u0917\u092d\u0917 \u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D098",
+      "family": "competing_time",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b \u092f\u093e 11:15\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D099",
+      "family": "timezone_suffix",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:15 IST\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D100",
+      "family": "invisible_format_control",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:\u200b15\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D101",
+      "family": "meridiem_nbsp",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:15\u00a0am\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D102",
+      "family": "nonstr_candidate_null",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": null,
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D103",
+      "family": "nonstr_candidate_bool",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": true,
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D104",
+      "family": "codepoint_cap",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905\u0905",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D105",
+      "family": "context_change_same_value",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 10:15\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": 615
+    },
+    {
+      "id": "D106",
+      "family": "context_change_different_value",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 11:15 AM\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": 675
+    },
+    {
+      "id": "D107",
+      "family": "context_change_cross_script_mode",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: \u0967\u0966:\u0967\u096b am\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": 615
+    },
+    {
+      "id": "D108",
+      "family": "context_change_midnight",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u092a\u094d\u0930\u0926\u0930\u094d\u0936\u0928\u0940 \u0915\u093e \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u092e\u092f [h23]: 00:00\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": 0
+    },
+    {
+      "id": "D109",
+      "family": "stipulated_reference_disagrees",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:15 am\u0964",
+      "stipulated_minute": 616,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": 615
+    },
+    {
+      "id": "D110",
+      "family": "stipulation_bool_invalid",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:15 am\u0964",
+      "stipulated_minute": true,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": 615
+    },
+    {
+      "id": "D111",
+      "family": "stipulation_negative_invalid",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:15 am\u0964",
+      "stipulated_minute": -1,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": 615
+    },
+    {
+      "id": "D112",
+      "family": "stipulation_outside_day",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:15 am\u0964",
+      "stipulated_minute": 1440,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": 615
+    },
+    {
+      "id": "D113",
+      "family": "stipulation_numeric_string_invalid",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:15 am\u0964",
+      "stipulated_minute": "615",
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": 615
+    },
+    {
+      "id": "D114",
+      "family": "stipulation_float_invalid",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:15 am\u0964",
+      "stipulated_minute": 615.0,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": 615
+    },
+    {
+      "id": "D115",
+      "family": "stipulation_null_invalid",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 10:15 am\u0964",
+      "stipulated_minute": null,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": 615
+    },
+    {
+      "id": "D116",
+      "family": "unsupported_reference_mode",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h11]: 10:15\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": null,
+      "expected_candidate_minute": 615
+    },
+    {
+      "id": "D117",
+      "family": "unsupported_reference_and_candidate",
+      "reference": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 24:00\u0964",
+      "candidate": "\u092a\u0920\u0928 \u0938\u0924\u094d\u0930 \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h12]: 12:00\u0964",
+      "stipulated_minute": 720,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": null,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D118",
+      "family": "reference_nonstr_integer",
+      "reference": 615,
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": null,
+      "expected_candidate_minute": 615
+    },
+    {
+      "id": "D119",
+      "family": "candidate_seconds_unsupported",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:15:00\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    },
+    {
+      "id": "D120",
+      "family": "candidate_inserted_newline",
+      "reference": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: \u0967\u0966:\u0967\u096b\u0964",
+      "candidate": "\u0915\u093e\u0930\u094d\u092f\u0936\u093e\u0932\u093e \u0915\u093e \u0906\u0930\u0902\u092d \u0938\u092e\u092f [h23]: 10:\n15\u0964",
+      "stipulated_minute": 615,
+      "expected": "ABSTAIN",
+      "expected_reference_minute": 615,
+      "expected_candidate_minute": null
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "actual_model_or_audio_data": false,
+  "browser_changed": false,
+  "development": {
+    "abstain": 60,
+    "accept": 30,
+    "decision_labels_matched": 120,
+    "decisive": 60,
+    "discordances": 0,
+    "fixture_sha256": "b0147b956f191bb6d25bb7ca2d0b91b25c6838fb8e10a10a9aee2a6123152657",
+    "observed_false_decisive": 0,
+    "pairs": 120,
+    "reject": 30,
+    "side_labels": 240,
+    "side_labels_matched": 240,
+    "supported_side_labels": 190,
+    "unsupported_side_labels": 50
+  },
+  "fluent_reference_review_performed": false,
+  "generated_grammar_scopes": {
+    "h12_duplicate_surface_options_possible": true,
+    "h12_invalid_range_cases": 3328,
+    "h12_minute_script_width_case_formats": 11520,
+    "h23_invalid_range_cases": 11040,
+    "h23_minute_script_forms": 2880,
+    "paired_same_changed_cycle_comparisons": 5760
+  },
+  "human_observations": 0,
+  "provider_calls": 0,
+  "python": "3.12.16",
+  "reviewer_visible_regression": {
+    "abstain": 36,
+    "accept": 18,
+    "decision_labels_matched": 72,
+    "decisive": 36,
+    "discordances": 0,
+    "fixture_sha256": "62cc4e42baeab444deb6bfb5c7a0b25c599641cdc675029d7cdd8b1a0ce0cb28",
+    "fresh_blind_holdout": false,
+    "observed_false_decisive": 0,
+    "pairs": 72,
+    "reject": 18,
+    "side_labels": 144,
+    "side_labels_matched": 144,
+    "supported_trace_arithmetic_checks": 113,
+    "unsupported_null_trace_checks": 31
+  },
+  "schema": "ivb-hindi-machine-clock-constructed-qa/1",
+  "scope": "Invented typed written schedule-field controls and finite arithmetic/grammar only; no real speech or language coverage",
+  "test_methods_passed": 12
+}
