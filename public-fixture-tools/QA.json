@@ -2,14 +2,15 @@
   "schema": "cue-lab-public-fixture-tools-qa/1",
   "status": "Public-docs-only fixed invented text workflow; mock transport and local preflights only. No actual service call or audio playback.",
   "fixture_catalog_sha256": "03258460739c45763039a79f8a4af22259a16589aa35047f7be818d2d89714fe",
-  "unchanged_html_sha256": "5ae1d0ffeebd68f68aaceed73af3f971f225d065b460b199101416e5e433ee16",
+  "unchanged_html_sha256": "651eeffecdf86e9e9bf363cd7961903941c6b5385e88faaadfb793b6491f899c",
   "files_sha256": {
-    "README.md": "135da467eea644ff5bdd945bed636333bc72b0bd6dd67f37d6f20f7c46938a24",
-    "transport.py": "f31c74bd317ebd2029472550f440413f4c975a06bd3696162b50c89a241a3b2c",
-    "fixtures.py": "c252eb5c4e651e4e0d63facb5420811414d5620663232383ee5e3cb1351dac10",
+    "README.md": "a81cf0a7e75a44bb51515e78bfb95ea9f2e366d60e6c62e6980466c93cc171f3",
     "advisory.py": "c5bd705d865f1053cf3989cfa31508052bcfe54b0d6e7d07358d79e5535811ac",
+    "fixtures.py": "c252eb5c4e651e4e0d63facb5420811414d5620663232383ee5e3cb1351dac10",
+    "http_body.py": "c0743bdf966e9597b982f89ae093d0ab687f7e1545f73f4ab7ad2d46d93fcf36",
     "synthesize.py": "7562e0522334452f90a1004fe48c8211e51d8ab0e35c8af335e6ccc6a339dc3c",
-    "tests/test_public_fixture_tools.py": "a2bf49099c4ab7e3c4884490c9475dcd8b6860b5ac6522fad742740d38337eb2"
+    "tests/test_public_fixture_tools.py": "21d4cf163aa9d69c0dda00638055134f0e651afc548f14d2fc7dda77dcfce02e",
+    "transport.py": "2270ab6ddbe79f1aa6e271b9398973ac0c0a8790cad8c19b861c82d9eb5e329b"
   },
   "tests": [
     "test_abbreviated_options_and_arbitrary_url_refused",
@@ -29,15 +30,19 @@
     "test_key_validation_and_accidental_payload_credential",
     "test_late_link_collision_no_partial_or_overwrite",
     "test_malformed_decisions_rejected",
+    "test_malformed_synthesis_framing_never_writes",
     "test_malformed_synthesis_responses_never_write",
     "test_no_model_or_voice_defaults",
     "test_output_directory_syntax_refused_before_key",
     "test_output_permissions_changed_during_authorized_mock_request",
+    "test_raw_header_multiplicity_and_media_type_subset",
     "test_real_http_response_parser_framing_offline",
     "test_review_decision_threshold_and_disagreement",
     "test_sanitized_status_error_no_body_or_retry",
     "test_selected_directory_replaced_during_request_refused",
     "test_sensitive_audio_bytes_withheld",
+    "test_strict_chunked_allocation_count_and_metadata_caps",
+    "test_strict_chunked_delimiters_sizes_and_completion",
     "test_symlink_target_or_parent_refused_before_key",
     "test_synthesis_mock_wire_and_exact_exclusive_output",
     "test_synthesis_preview_no_key_or_output",
@@ -45,7 +50,7 @@
     "test_unwritable_or_unsearchable_output_preflight",
     "test_world_writable_or_invalid_path_refused_before_key"
   ],
-  "test_count": 32,
+  "test_count": 36,
   "test_failures": 0,
   "offline_entrypoint_checks": [
     "catalog (six examples)",
@@ -55,11 +60,28 @@
     "synthesis directory syntax rejection",
     "synthesis unwritable output directory rejection"
   ],
-  "scope": "One selected existing authored pair for advisory, one selected authored reference for optional caller-authorized synthesis. Decision probabilities/top ID and rescaled confidence checked; advisory only and no calibration measured. Returned synthesis bytes must pass local narrow format and exclusive output checks; tests use only technical byte structures with mock response, no recorded or generated speech. No external provider calls, no credentials accessed, no real API success claim. Local file boundary checks include raw directory-indicating path syntax rejection, pinned regular catalog identity/special-file safeguards and current output directory writability/searchability before credential access. Actual stdlib HTTP parsing is tested with in-memory scripted bytes; no network.",
+  "scope": "One selected existing authored pair for advisory, one selected authored reference for optional caller-authorized synthesis. Decision probabilities/top ID and rescaled confidence checked; advisory only and no calibration measured. Returned synthesis bytes must pass local narrow format and exclusive output checks; tests use only technical byte structures with mock response, no recorded or generated speech. No external provider calls, no credentials accessed, no real API success claim. Local file boundary checks include raw directory-indicating path syntax rejection, pinned regular catalog identity/special-file safeguards and current output directory writability/searchability before credential access. Actual stdlib HTTP parsing is tested with in-memory scripted bytes; no network. Narrow local HTTP framing regression: actual header multiplicity and ordinary bounded chunk parsing with mandatory delimiters; unsupported extensions/trailers refused; close-delimited completion not independently guaranteed. No provider response or actual speech.",
   "references": [
     "https://docs.sarvam.ai/api/token-factory/decisions-api",
     "https://docs.sarvam.ai/api/token-factory/models/sarvam-prism",
     "https://docs.sarvam.ai/api-reference/decisions/systemone",
-    "https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api"
-  ]
+    "https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api",
+    "https://www.rfc-editor.org/rfc/rfc9110.html#section-8.3",
+    "https://www.rfc-editor.org/rfc/rfc9112.html#section-7.1"
+  ],
+  "http_subset_regression": {
+    "actual_raw_header_lists_checked": true,
+    "duplicate_conflicting_media_fields_refused": true,
+    "ordinary_content_length_and_chunked_pass": true,
+    "strict_hex_and_crlf_chunk_boundaries": true,
+    "zero_chunk_final_crlf_required": true,
+    "oversize_declared_chunk_refused_before_read": true,
+    "chunk_count_and_framing_byte_caps": true,
+    "chunk_extensions_nonempty_trailers_unsupported": true,
+    "close_delimited_completion_not_independently_guaranteed": true,
+    "same_http_body_helper_bytes_in_both_clients": true,
+    "response_closed_after_handling": true,
+    "provider_calls": 0,
+    "malformed_synthesis_framing_does_not_publish_structural_output": true
+  }
 }

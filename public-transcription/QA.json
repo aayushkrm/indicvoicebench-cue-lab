@@ -2,11 +2,13 @@
   "schema": "cue-lab-public-stt-adapter-qa/2",
   "status": "mock transport only; no real service calls or account access",
   "files_sha256": {
-    "README.md": "0e7ec6ffae0265b4cb112a1cb7d0821e4e18b4db0da614397cb81c4de07a9bb9",
-    "transcribe.py": "8f8efcc0b02bd276c56d47b00691565dd66e71528f3f42271d672ad76130d13d",
-    "tests/test_transcribe.py": "b8d78348a3c2ef9cb71cc46ed6784d8c52cc002beb04d65a46c33bd15ddf0816"
+    "README.md": "100c8906c64e97250f2a5837e2f9822693158abdd46b75ee1aaa123ba112a03d",
+    "http_body.py": "c0743bdf966e9597b982f89ae093d0ab687f7e1545f73f4ab7ad2d46d93fcf36",
+    "tests/test_transcribe.py": "16edeaa2164a92f454bc5aa519d9af9b358d502be053a13274a71634fcd5bb45",
+    "transcribe.py": "92538fe8ff6bf3971d747bf75f780fa9fa12a57413d7dc5b4d8b200462fb5bb0"
   },
   "tests": [
+    "test_artificial_credential_in_selected_pcm_refused_before_connection",
     "test_boundary_collision_refused",
     "test_conflicting_response_framing_or_encoding_refused",
     "test_directory_syntax_refused_before_key",
@@ -24,24 +26,44 @@
     "test_one_explicit_request",
     "test_path_replacement_after_read_refused",
     "test_pcm_limit_and_integrity",
+    "test_raw_header_multiplicity_and_media_type_subset",
     "test_real_http_parser_framing_offline",
     "test_response_key_never_echoed",
     "test_reversible_json_without_extra",
+    "test_strict_chunked_allocation_count_and_metadata_caps",
+    "test_strict_chunked_delimiters_sizes_and_completion",
     "test_timeout_no_echo",
     "test_validation_before_key"
   ],
-  "test_count": 22,
+  "test_count": 26,
   "test_failures": 0,
   "offline_cli_entrypoint_verified": true,
   "network": "Production HTTPS constructor patched to fail in unit tests; explicit mock transport only. Actual entry-point local validation and invalid abbreviated flag rejection launched in a minimal key-free process environment. No live request made.",
-  "scope": "Public-docs-only exact user-approved single upload. Tests cover exact consent flag, selected-file identity, detected mutations, bounded response/framing, sanitized errors, no redirect/retry, inert escaped JSON. No raw user files, natural-language model output or real service response. Technical structural test bytes only. No quality/eligibility claim. Local file boundary checks include raw directory-indicating path syntax rejection before credential access. Actual stdlib HTTP parsing is tested with in-memory scripted bytes; no network.",
+  "scope": "Public-docs-only exact user-approved single upload. Tests cover exact consent flag, selected-file identity, detected mutations, bounded response/framing, sanitized errors, no redirect/retry, inert escaped JSON. No raw user files, natural-language model output or real service response. Technical structural test bytes only. No quality/eligibility claim. Local file boundary checks include raw directory-indicating path syntax rejection before credential access. Actual stdlib HTTP parsing is tested with in-memory scripted bytes; no network. Narrow local HTTP framing regression: actual header multiplicity and ordinary bounded chunk parsing with mandatory delimiters; unsupported extensions/trailers refused; close-delimited completion not independently guaranteed. No provider response or actual speech.",
   "public_references": [
     "https://docs.sarvam.ai/api-reference/speech-to-text/transcribe",
-    "https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/rest-api"
+    "https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/rest-api",
+    "https://www.rfc-editor.org/rfc/rfc9110.html#section-8.3",
+    "https://www.rfc-editor.org/rfc/rfc9112.html#section-7.1"
   ],
   "offline_entrypoint_checks": [
     "local WAV validation",
     "abbreviated send flag rejected",
     "directory-indicating syntax rejected"
-  ]
+  ],
+  "http_subset_regression": {
+    "actual_raw_header_lists_checked": true,
+    "duplicate_conflicting_media_fields_refused": true,
+    "ordinary_content_length_and_chunked_pass": true,
+    "strict_hex_and_crlf_chunk_boundaries": true,
+    "zero_chunk_final_crlf_required": true,
+    "oversize_declared_chunk_refused_before_read": true,
+    "chunk_count_and_framing_byte_caps": true,
+    "chunk_extensions_nonempty_trailers_unsupported": true,
+    "close_delimited_completion_not_independently_guaranteed": true,
+    "same_http_body_helper_bytes_in_both_clients": true,
+    "response_closed_after_handling": true,
+    "provider_calls": 0,
+    "technical_key_byte_match_refused_before_connection": true
+  }
 }

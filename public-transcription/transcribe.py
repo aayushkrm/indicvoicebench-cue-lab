@@ -14,6 +14,7 @@ import stat
 import struct
 import sys
 from pathlib import Path
+from http_body import ResponseFramingError, read_json_body
 
 HOST = "api.sarvam.ai"
 ENDPOINT = "/speech-to-text"
@@ -179,11 +180,15 @@ def transcribe_once(raw, model, language, key, *, connection_factory=None):
     validate_key(key)
     require(key not in model and (language is None or key not in language),
             "Credential and public input parameters must be distinct.")
+    validate_pcm_wav(raw)
+    require(key.encode("ascii") not in raw,
+            "Credential and selected audio bytes must be distinct; upload withheld.")
     boundary, body = build_multipart(raw, model, language)
     headers = {"Content-Type": "multipart/form-data; boundary=" + boundary,
                "Content-Length": str(len(body)), "Accept": "application/json", KEY_HEADER: key}
     factory = connection_factory or http.client.HTTPSConnection
     connection = None
+    response = None
     try:
         connection = factory(HOST, port=443, timeout=SOCKET_TIMEOUT_SECONDS,
                              context=ssl.create_default_context())
@@ -191,34 +196,22 @@ def transcribe_once(raw, model, language, key, *, connection_factory=None):
         response = connection.getresponse()
         # http.client never follows redirects automatically. No remote error body is displayed.
         require(response.status == 200, "The transcription service did not return a successful response.")
-        ctype = response.getheader("Content-Type")
-        require(isinstance(ctype, str) and ctype.split(";", 1)[0].strip().lower() == "application/json",
-                "The service did not return JSON.")
-        declared = response.getheader("Content-Length")
-        transfer = response.getheader("Transfer-Encoding")
-        encoding = response.getheader("Content-Encoding")
-        require(transfer is None or isinstance(transfer, str) and transfer.strip().lower() == "chunked",
-                "The service returned unsupported transfer framing.")
-        require(not (declared is not None and transfer is not None),
-                "The service returned conflicting response framing.")
-        require(encoding is None or isinstance(encoding, str) and encoding.strip().lower() == "identity",
-                "The service returned unsupported response encoding.")
-        if declared is not None:
-            require(isinstance(declared, str) and declared.isascii() and declared.isdecimal() and len(declared) <= 10,
-                    "Invalid service response length.")
-            n = int(declared)
-            require(0 < n <= MAX_RESPONSE_BYTES, "The service response is missing or too large.")
-        raw_response = response.read(MAX_RESPONSE_BYTES + 1)
-        if declared is not None:
-            require(len(raw_response) == n, "The service response was incomplete.")
+        raw_response = read_json_body(response, MAX_RESPONSE_BYTES)
         result = parse_response(raw_response)
         require(key not in result["transcript"] and
                 (result.get("language_code") is None or key not in result["language_code"]),
                 "The service returned unexpected sensitive text; output withheld.")
         return result
+    except ResponseFramingError as exc:
+        raise AdapterError(str(exc)) from None
     except (OSError, http.client.HTTPException, ssl.SSLError):
         raise AdapterError("The connection failed or timed out; no automatic retry was made.") from None
     finally:
+        if response is not None:
+            try:
+                response.close()
+            except (OSError, http.client.HTTPException):
+                pass
         if connection is not None:
             try:
                 connection.close()

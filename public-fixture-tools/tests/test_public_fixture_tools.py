@@ -7,13 +7,19 @@ import advisory as a
 import fixtures as f
 import synthesize as s
 import transport as t
+import http_body as framing
 MODEL="mock-decision";TTS_MODEL="mock:fixture";VOICE="mock_voice";KEY="MOCK_ONLY_KEY_NOT_A_CREDENTIAL"
 class Response:
     def __init__(self,body,status=200,ctype="application/json",length=None,transfer=None,encoding=None):
-        self.body=body;self.status=status;self.reads=[]
+        self.body=body;self.status=status;self.reads=[];self.closed=False
         self.headers={"Content-Type":ctype,"Content-Length":length,"Transfer-Encoding":transfer,"Content-Encoding":encoding}
+        self.fp=io.BytesIO(format(len(body),"x").encode()+b"\r\n"+body+b"\r\n0\r\n\r\n") if transfer is not None and transfer.strip().lower()=="chunked" else None
+    def getheaders(self):return [(name,value) for name,value in self.headers.items() if value is not None]
     def getheader(self,name):return self.headers.get(name)
     def read(self,n):self.reads.append(n);return self.body[:n]
+    def close(self):
+        self.closed=True
+        if self.fp is not None:self.fp.close()
 class Connection:
     def __init__(self,response,error=None,before_response=None):
         self.response=response;self.error=error;self.before_response=before_response;self.requests=[];self.closed=False
@@ -196,6 +202,72 @@ class Tests(unittest.TestCase):
         incomplete=response(b"Transfer-Encoding: chunked\r\n",b"10\r\n{}")
         r=self.invoke(a.main,self.advisory_args("--send"),response=incomplete)
         self.assertEqual(r[0],2);self.assertEqual(r[1],"");self.assert_one(r,t.DECISION_ENDPOINT)
+
+    @staticmethod
+    def raw_response(headers,payload):
+        class MemorySocket:
+            def makefile(self,*args,**kwargs):return io.BytesIO(b"HTTP/1.1 200 OK\r\n"+headers+b"\r\n"+payload)
+        r=http.client.HTTPResponse(MemorySocket());r.begin();return r
+
+    def test_strict_chunked_delimiters_sizes_and_completion(self):
+        body=json.dumps(decision_obj()).encode();size=format(len(body),"x").encode()
+        headers=b"Content-Type: application/json\r\nTransfer-Encoding: chunked\r\n"
+        valid=b"5\r\n"+body[:5]+b"\r\n"+format(len(body)-5,"X").encode()+b"\r\n"+body[5:]+b"\r\n00\r\n\r\n"
+        resp=self.raw_response(headers,valid);r=self.invoke(a.main,self.advisory_args("--send"),response=resp);self.assertEqual(r[0],0);self.assert_one(r,t.DECISION_ENDPOINT);self.assertTrue(resp.isclosed())
+        bad=[size+b"\r\n"+body+b"XY0\r\n\r\n",size+b"\r\n"+body+b"\r\n0\r\n",
+             b"+"+size+b"\r\n"+body+b"\r\n0\r\n\r\n",size+b"\n"+body+b"\r\n0\r\n\r\n",
+             b"0x"+size+b"\r\n"+body+b"\r\n0\r\n\r\n",size+b";test=1\r\n"+body+b"\r\n0\r\n\r\n",
+             size+b"\r\n"+body+b"\r\n0\r\nX-Mock: trailer\r\n\r\n",size+b"\r\n"+body+b"\r\n0\n\r\n"]
+        for raw in bad:
+            resp=self.raw_response(headers,raw);r=self.invoke(a.main,self.advisory_args("--send"),response=resp)
+            self.assertEqual((r[0],r[1]),(2,""));self.assert_one(r,t.DECISION_ENDPOINT);self.assertTrue(resp.isclosed());self.assertNotIn(KEY,r[2])
+
+    def test_raw_header_multiplicity_and_media_type_subset(self):
+        body=json.dumps(decision_obj()).encode();base=b"Content-Length: "+str(len(body)).encode()+b"\r\n"
+        for content in (b"application/json",b'application/json; charset="UTF-8"',b"APPLICATION/JSON; charset=utf-8"):
+            resp=self.raw_response(b"Content-Type: "+content+b"\r\n"+base,body);r=self.invoke(a.main,self.advisory_args("--send"),response=resp);self.assertEqual(r[0],0);self.assertTrue(resp.isclosed())
+        for typ in (b"Content-Type: application/json; charset=utf-8\r\nContent-Type: text/plain\r\n",
+                    b"Content-Type: application/json\r\nContent-Type: application/json\r\n",
+                    b"Content-Type: application/json; charset=utf-8, text/plain\r\n",
+                    b"Content-Type: application/json; charset=latin1\r\n",
+                    b"Content-Type: application/json; other=mock\r\n",
+                    b"Content-Type: application/json;\r\n charset=utf-8\r\n"):
+            resp=self.raw_response(typ+base,body);r=self.invoke(a.main,self.advisory_args("--send"),response=resp)
+            self.assertEqual((r[0],r[1]),(2,""));self.assert_one(r,t.DECISION_ENDPOINT);self.assertTrue(resp.isclosed())
+        raw=format(len(body),"x").encode()+b"\r\n"+body+b"\r\n0\r\n\r\n"
+        r=self.invoke(a.main,self.advisory_args("--send"),response=self.raw_response(b"Content-Type: application/json\r\nTransfer-Encoding: chunked \t\r\n",raw));self.assertEqual(r[0],0)
+
+    def test_strict_chunked_allocation_count_and_metadata_caps(self):
+        headers=b"Content-Type: application/json\r\nTransfer-Encoding: chunked\r\n"
+        class NoChunkAllocation(io.BytesIO):
+            def read(self,*args,**kwargs):raise AssertionError("Oversized declaration attempted body allocation")
+        guard=Response(b'{}',transfer="chunked")
+        guard.fp=NoChunkAllocation(format(t.RESPONSE_CAPS[t.DECISION_ENDPOINT]+1,"x").encode()+b"\r\n")
+        with self.assertRaises(framing.ResponseFramingError):framing.read_json_body(guard,t.RESPONSE_CAPS[t.DECISION_ENDPOINT])
+        guard.close()
+        exact=Response(b'{}',transfer="chunked")
+        self.assertEqual(framing.read_json_body(exact,2),b'{}');exact.close()
+        for raw,cfg in ((format(t.RESPONSE_CAPS[t.DECISION_ENDPOINT]+1,"x").encode()+b"\r\n",{}),
+                        (b"0"*framing.MAX_CHUNK_LINE+b"\r\n",{}),
+                        (b"1\r\na\r\n1\r\nb\r\n0\r\n\r\n",{"MAX_CHUNKS":1}),
+                        (b"1\r\na\r\n0\r\n\r\n",{"MAX_FRAMING_BYTES":5})):
+            with (patch.multiple(framing,**cfg) if cfg else contextlib.nullcontext()):
+                resp=self.raw_response(headers,raw);r=self.invoke(a.main,self.advisory_args("--send"),response=resp)
+                self.assertEqual((r[0],r[1]),(2,""));self.assert_one(r,t.DECISION_ENDPOINT);self.assertTrue(resp.isclosed())
+
+    def test_malformed_synthesis_framing_never_writes(self):
+        # Existing technical structural byte fixture only; no speech generation.
+        body=synthesis_response().body;size=format(len(body),"x").encode()
+        for headers,raw in ((b"Content-Type: application/json\r\nTransfer-Encoding: chunked\r\n",size+b"\r\n"+body+b"XY0\r\n\r\n"),
+                            (b"Content-Type: application/json\r\nTransfer-Encoding: chunked\r\n",size+b"\r\n"+body+b"\r\n0\r\n"),
+                            (b"Content-Type: application/json; charset=utf-8\r\nContent-Type: text/plain\r\nContent-Length: "+str(len(body)).encode()+b"\r\n",body)):
+            resp=self.raw_response(headers,raw);r=self.invoke(s.main,self.synthesis_args("--send"),response=resp)
+            self.assertEqual((r[0],r[1]),(2,""));self.assert_one(r,t.SYNTHESIS_ENDPOINT);self.assertFalse(self.path.exists());self.assertEqual(list(self.path.parent.iterdir()),[]);self.assertTrue(resp.isclosed())
+        # A fully framed ordinary chunked response still saves the exact
+        # existing technical WAV fixture once, with no generated speech.
+        resp=self.raw_response(b"Content-Type: application/json\r\nTransfer-Encoding: chunked\r\n",size+b"\r\n"+body+b"\r\n0\r\n\r\n")
+        r=self.invoke(s.main,self.synthesis_args("--send"),response=resp)
+        self.assertEqual(r[0],0);self.assert_one(r,t.SYNTHESIS_ENDPOINT);self.assertEqual(self.path.read_bytes(),structural_pcm());self.assertTrue(resp.isclosed())
 
     def test_endpoint_allowlist(self):
         with self.assertRaises(t.FixtureError):

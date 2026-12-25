@@ -11,6 +11,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import transcribe as t
+import http_body as framing
 
 MODEL="mock:fixture"
 KEY="MOCK_KEY_NOT_A_CREDENTIAL"
@@ -27,7 +28,10 @@ class Response:
     def __init__(self,body=b'{"transcript":"","language_code":null}',status=200,ctype="application/json",length=None,transfer=None,encoding=None):
         self.body,self.status,self.ctype,self.length=body,status,ctype,length
         self.transfer,self.encoding=transfer,encoding
-        self.reads=0
+        self.reads=0;self.closed=False
+        self.fp=io.BytesIO(format(len(body),"x").encode()+b"\r\n"+body+b"\r\n0\r\n\r\n") if transfer is not None and transfer.strip().lower()=="chunked" else None
+    def getheaders(self):
+        return [(name,value) for name,value in (("Content-Type",self.ctype),("Content-Length",self.length),("Transfer-Encoding",self.transfer),("Content-Encoding",self.encoding)) if value is not None]
     def getheader(self,name,default=None):
         if name.lower()=="content-type":return self.ctype
         if name.lower()=="content-length":return self.length
@@ -35,6 +39,9 @@ class Response:
         if name.lower()=="content-encoding":return self.encoding
         return default
     def read(self,n):self.reads+=1;return self.body[:n]
+    def close(self):
+        self.closed=True
+        if self.fp is not None:self.fp.close()
 
 class MockConnection:
     def __init__(self,response,error=None):
@@ -218,6 +225,72 @@ class Tests(unittest.TestCase):
         self.assertEqual(code,0);self.assertTrue(c.closed)
         code,out,err,reads,c,connections=self.invoke(response=Response(encoding="identity"))
         self.assertEqual(code,0);self.assertTrue(c.closed)
+
+    @staticmethod
+    def raw_response(headers,payload):
+        class MemorySocket:
+            def makefile(self,*args,**kwargs):return io.BytesIO(b"HTTP/1.1 200 OK\r\n"+headers+b"\r\n"+payload)
+        r=http.client.HTTPResponse(MemorySocket());r.begin();return r
+
+    def test_strict_chunked_delimiters_sizes_and_completion(self):
+        body=b'{"transcript":"","language_code":null}'
+        headers=b"Content-Type: application/json\r\nTransfer-Encoding: chunked\r\n"
+        size=format(len(body),"x").encode()
+        # All examples are synthetic protocol bytes only, no service data.
+        valid=b"5\r\n"+body[:5]+b"\r\n"+format(len(body)-5,"X").encode()+b"\r\n"+body[5:]+b"\r\n00\r\n\r\n"
+        r=self.raw_response(headers,valid);code,out,err,reads,conn,calls=self.invoke(response=r)
+        self.assertEqual((code,json.loads(out)),(0,{"transcript":"","language_code":None}));self.assertTrue(conn.closed);self.assertTrue(r.isclosed())
+        bad=[size+b"\r\n"+body+b"XY0\r\n\r\n",size+b"\r\n"+body+b"\r\n0\r\n",
+             b"+"+size+b"\r\n"+body+b"\r\n0\r\n\r\n",size+b"\n"+body+b"\r\n0\r\n\r\n",
+             b"0x"+size+b"\r\n"+body+b"\r\n0\r\n\r\n",size+b";test=1\r\n"+body+b"\r\n0\r\n\r\n",
+             size+b"\r\n"+body+b"\r\n0\r\nX-Mock: trailer\r\n\r\n",size+b"\r\n"+body+b"\r\n0\n\r\n"]
+        for raw in bad:
+            with self.subTest(size=len(raw)):
+                r=self.raw_response(headers,raw);code,out,err,reads,conn,calls=self.invoke(response=r)
+                self.assertEqual((code,out,len(conn.calls)),(2,"",1));self.assertTrue(conn.closed);self.assertTrue(r.isclosed());self.assertNotIn(KEY,err)
+
+    def test_raw_header_multiplicity_and_media_type_subset(self):
+        body=b'{"transcript":"","language_code":null}';length=str(len(body)).encode()
+        base=b"Content-Length: "+length+b"\r\n"
+        for content in (b"application/json",b'application/json; charset="UTF-8"',b"APPLICATION/JSON; charset=utf-8"):
+            r=self.raw_response(b"Content-Type: "+content+b"\r\n"+base,body)
+            self.assertEqual(self.invoke(response=r)[0],0);self.assertTrue(r.isclosed())
+        for typ in (b"Content-Type: application/json; charset=utf-8\r\nContent-Type: text/plain\r\n",
+                    b"Content-Type: application/json\r\nContent-Type: application/json\r\n",
+                    b"Content-Type: application/json; charset=utf-8, text/plain\r\n",
+                    b"Content-Type: application/json; charset=latin1\r\n",
+                    b"Content-Type: application/json; other=mock\r\n",
+                    b"Content-Type: application/json;\r\n charset=utf-8\r\n"):
+            r=self.raw_response(typ+base,body);code,out,err,reads,conn,calls=self.invoke(response=r)
+            self.assertEqual((code,out,len(conn.calls)),(2,"",1));self.assertTrue(r.isclosed());self.assertNotIn(KEY,err)
+        # HTTP OWS on chunked transfer is handled by the checked body stream,
+        # not by guessing the raw parser's normalized chunked flag.
+        raw=format(len(body),"x").encode()+b"\r\n"+body+b"\r\n0\r\n\r\n"
+        self.assertEqual(self.invoke(response=self.raw_response(b"Content-Type: application/json\r\nTransfer-Encoding: chunked \t\r\n",raw))[0],0)
+
+    def test_strict_chunked_allocation_count_and_metadata_caps(self):
+        headers=b"Content-Type: application/json\r\nTransfer-Encoding: chunked\r\n"
+        class NoChunkAllocation(io.BytesIO):
+            def read(self,*args,**kwargs):raise AssertionError("Oversized declaration attempted body allocation")
+        guard=Response(b'{}',transfer="chunked")
+        guard.fp=NoChunkAllocation(format(t.MAX_RESPONSE_BYTES+1,"x").encode()+b"\r\n")
+        with self.assertRaises(framing.ResponseFramingError):framing.read_json_body(guard,t.MAX_RESPONSE_BYTES)
+        guard.close()
+        exact=Response(b'{}',transfer="chunked")
+        self.assertEqual(framing.read_json_body(exact,2),b'{}');exact.close()
+        for raw,cfg in ((format(t.MAX_RESPONSE_BYTES+1,"x").encode()+b"\r\n",{}),
+                        (b"0"*framing.MAX_CHUNK_LINE+b"\r\n",{}),
+                        (b"1\r\na\r\n1\r\nb\r\n0\r\n\r\n",{"MAX_CHUNKS":1}),
+                        (b"1\r\na\r\n0\r\n\r\n",{"MAX_FRAMING_BYTES":5})):
+            with (patch.multiple(framing,**cfg) if cfg else contextlib.nullcontext()):
+                r=self.raw_response(headers,raw);code,out,err,reads,conn,calls=self.invoke(response=r)
+                self.assertEqual((code,out,len(conn.calls)),(2,"",1));self.assertTrue(r.isclosed())
+
+    def test_artificial_credential_in_selected_pcm_refused_before_connection(self):
+        raw=pcm(100);self.file.write_bytes(raw[:44]+KEY.encode("ascii")+raw[44+len(KEY):])
+        code,out,err,reads,conn,calls=self.invoke()
+        self.assertEqual((code,out,reads,calls,conn.calls),(2,"",[t.KEY_ENV],[],[]))
+        self.assertNotIn(KEY,err);self.assertIn("upload withheld",err)
 
     def test_language_echo_withheld(self):
         # Artificial short credential sentinel only: key substring of a

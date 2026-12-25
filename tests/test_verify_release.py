@@ -57,9 +57,10 @@ class ReleaseVerifierTests(unittest.TestCase):
         restored, sha = v.verify_tree(self.root, self.sha)
         self.assertEqual(restored, self.files)
         self.assertEqual(sha, self.sha)
-        self.assertEqual(len(restored), 53)
+        self.assertEqual(len(restored), 55)
         self.assertEqual(len(v.MANIFESTS), 5)
-        self.assertEqual(len(v.PINNED), 49)
+        self.assertEqual(len(v.PINNED), 51)
+        self.assertEqual(restored['public-transcription/http_body.py'],restored['public-fixture-tools/http_body.py'])
 
     def test_manifest_digest_mismatch(self):
         self.refuse('manifest-digest-mismatch',v.verify_tree,self.root,'0'*64)

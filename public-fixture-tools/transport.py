@@ -7,6 +7,7 @@ import os
 import re
 import ssl
 import sys
+from http_body import ResponseFramingError, read_json_body
 
 HOST = "api.sarvam.ai"
 KEY_ENV = "SARVAM_API_KEY"
@@ -85,6 +86,7 @@ def post_json(endpoint,payload,key,*,connection_factory=None):
     headers={"Content-Type":"application/json","Accept":"application/json",
              "Content-Length":str(len(body)),"api-subscription-key":key}
     connection=None
+    response=None
     try:
         factory=connection_factory or http.client.HTTPSConnection
         connection=factory(HOST,port=443,timeout=SOCKET_TIMEOUT_SECONDS,
@@ -92,29 +94,16 @@ def post_json(endpoint,payload,key,*,connection_factory=None):
         connection.request("POST",endpoint,body=body,headers=headers)
         response=connection.getresponse()
         require(response.status==200,"The public service did not return a successful response.")
-        content_type=response.getheader("Content-Type")
-        require(isinstance(content_type,str) and content_type.split(";",1)[0].strip().lower()=="application/json",
-                "The public service did not return JSON.")
-        declared=response.getheader("Content-Length")
-        transfer=response.getheader("Transfer-Encoding")
-        encoding=response.getheader("Content-Encoding")
-        require(transfer is None or isinstance(transfer,str) and transfer.strip().lower()=="chunked",
-                "Unsupported response transfer framing.")
-        require(not (transfer is not None and declared is not None),"Conflicting response framing.")
-        require(encoding is None or isinstance(encoding,str) and encoding.strip().lower()=="identity",
-                "Unsupported response encoding.")
-        if declared is not None:
-            require(isinstance(declared,str) and declared.isascii() and declared.isdecimal() and len(declared)<=10,
-                    "Invalid response length.")
-            n=int(declared)
-            require(0<n<=cap,"Response exceeds the local size limit.")
-        raw=response.read(cap+1)
-        if declared is not None:
-            require(len(raw)==n,"Incomplete public service response.")
+        raw=read_json_body(response,cap)
         return strict_json(raw,cap)
+    except ResponseFramingError as exc:
+        raise FixtureError(str(exc)) from None
     except (OSError,http.client.HTTPException,ssl.SSLError):
         raise FixtureError("Connection failed or timed out; no automatic retry was made.") from None
     finally:
+        if response is not None:
+            try:response.close()
+            except (OSError,http.client.HTTPException):pass
         if connection is not None:
             try:connection.close()
             except OSError:pass

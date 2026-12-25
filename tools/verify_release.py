@@ -15,10 +15,10 @@ import sys
 import tempfile
 import time
 
-# The preceding reviewed release's unchanged member bytes. This lock guards
-# the code we execute even if somebody accidentally regenerates a manifest.
+# Exact reviewed payload member bytes for this curated release. This lock
+# guards the code we execute even if somebody regenerates a manifest.
 # It does not authenticate this verifier or its own release manifest.
-_BASELINE = """60c9bdd905fcf45ac485c680d32e9773962cf061b6f041dcddd033911558a672  .gitignore
+_PAYLOAD_LOCK = """60c9bdd905fcf45ac485c680d32e9773962cf061b6f041dcddd033911558a672  .gitignore
 fe78768a5b13c2cf2f8b95e579b5b2894d321c8169aad12b502cc2ad17ea3b32  browser-qa.json
 9b551111577624cbafeb82b74b18a526d4b4e16944530849bb74567063a9ca5a  currency-lab/MANIFEST.sha256
 6884c1a0ebbd0e4ed9eb4b6b6123c2fee657d603853e19e5a115604ddfb97a4b  currency-lab/POLICY.md
@@ -43,19 +43,21 @@ deac7fcd72ee120a82cbfc4fbff7bfab100fbeac9a6bef181816b30ba88229c0  listener-audit
 c49bc7395173af6abb779e7ba36f42cd51a348de23fa77701593bfc9a30f1fa0  listener-audit/examples/template-observations.json
 9bcd61b6dfe52b8e7f79df30cf90b23098e33dd2307187208ecb872ee893cec8  listener-audit/tests/test_validate.py
 1660af364c681e3f17ba122824f11e86d852d92aff3aa5e57d8b32943359c062  listener-audit/validate.py
-812b1ca5ba679fffdbc74313b8d2ebd56f94eb9038d685d76c7d16c8fc3dd876  public-fixture-tools/MANIFEST.sha256
-347081ad30582b28fa4f21271e8f327f90926bca28eeb01bf26b779c392df154  public-fixture-tools/QA.json
-135da467eea644ff5bdd945bed636333bc72b0bd6dd67f37d6f20f7c46938a24  public-fixture-tools/README.md
+e67c9bd78e053c4bf798f3365acd66b2a82b530cc6983741f19017b3ca047ed4  public-fixture-tools/MANIFEST.sha256
+08ba6c5c52223047110323dc210d6f463df4ba179b7e18a8d34875269343a733  public-fixture-tools/QA.json
+a81cf0a7e75a44bb51515e78bfb95ea9f2e366d60e6c62e6980466c93cc171f3  public-fixture-tools/README.md
 c5bd705d865f1053cf3989cfa31508052bcfe54b0d6e7d07358d79e5535811ac  public-fixture-tools/advisory.py
 c252eb5c4e651e4e0d63facb5420811414d5620663232383ee5e3cb1351dac10  public-fixture-tools/fixtures.py
+c0743bdf966e9597b982f89ae093d0ab687f7e1545f73f4ab7ad2d46d93fcf36  public-fixture-tools/http_body.py
 7562e0522334452f90a1004fe48c8211e51d8ab0e35c8af335e6ccc6a339dc3c  public-fixture-tools/synthesize.py
-a2bf49099c4ab7e3c4884490c9475dcd8b6860b5ac6522fad742740d38337eb2  public-fixture-tools/tests/test_public_fixture_tools.py
-f31c74bd317ebd2029472550f440413f4c975a06bd3696162b50c89a241a3b2c  public-fixture-tools/transport.py
-33a2ef2f79527a5748d5f9d770b20fc3ae94bf8b9fae2d506f3318c3d39f97d1  public-transcription/MANIFEST.sha256
-8e7daf4a0412ed50fc1254bb75e00d8fec126ba1f85e7bcbfe24ff9dfc7e7508  public-transcription/QA.json
-0e7ec6ffae0265b4cb112a1cb7d0821e4e18b4db0da614397cb81c4de07a9bb9  public-transcription/README.md
-b8d78348a3c2ef9cb71cc46ed6784d8c52cc002beb04d65a46c33bd15ddf0816  public-transcription/tests/test_transcribe.py
-8f8efcc0b02bd276c56d47b00691565dd66e71528f3f42271d672ad76130d13d  public-transcription/transcribe.py
+21d4cf163aa9d69c0dda00638055134f0e651afc548f14d2fc7dda77dcfce02e  public-fixture-tools/tests/test_public_fixture_tools.py
+2270ab6ddbe79f1aa6e271b9398973ac0c0a8790cad8c19b861c82d9eb5e329b  public-fixture-tools/transport.py
+c14877ce2b5f42977d4507a7f98e40e48148f52a4b8210d4f1eef4eae4cf5e4f  public-transcription/MANIFEST.sha256
+62ffd3bc36f11c0f0b6c689f7924be914ff010e769995adb4839e425dde4b8bb  public-transcription/QA.json
+100c8906c64e97250f2a5837e2f9822693158abdd46b75ee1aaa123ba112a03d  public-transcription/README.md
+c0743bdf966e9597b982f89ae093d0ab687f7e1545f73f4ab7ad2d46d93fcf36  public-transcription/http_body.py
+16edeaa2164a92f454bc5aa519d9af9b358d502be053a13274a71634fcd5bb45  public-transcription/tests/test_transcribe.py
+92538fe8ff6bf3971d747bf75f780fa9fa12a57413d7dc5b4d8b200462fb5bb0  public-transcription/transcribe.py
 afc81bd4b3fcac4e9249b748c956b446eeea3877dba9349f7326300a87f82b3d  src/cue-check.js
 b70a53a058fa3ea8a7dfac5a6c0acb2dc053d8973e947a89017ad3c45b4b39fc  src/index.template.html
 655469cd736d3a863e916352080c482ade2b10f912590b8184cdee9aa99e3ac7  src/style.css
@@ -66,8 +68,8 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 4399e8bb3369650e02264e984cbc2a5eb9252f5489a8c8cf9f4150e5f0842d2d  tests/test_properties.cjs
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
-PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _BASELINE.splitlines()))
-PINNED['tests/test_verify_release.py'] = '36a865f56ed9df044e2a744b466b765fcb417f9cfc7d8119943f58c1ee7beef1'
+PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
+PINNED['tests/test_verify_release.py'] = 'b833ee86b02e45837611304c6ecb9a292023369648d0f8a0255f3aae3f236a22'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('currency-lab', 'listener-audit', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -89,8 +91,8 @@ SUITES = (
     ('typed-field-properties', 'node', '.', ('tests/test_properties.cjs',), 'properties', 66920, 'generated time/code state cases'),
     ('build-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_build.py', '-q'), 'unittest', 3, 'local build and CSP regression methods'),
     ('inr-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-lab', '-p', 'test_*.py', '-q'), 'unittest', 54, 'constructed INR policy and local-I/O methods'),
-    ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 22, 'mock transcription and local-input methods'),
-    ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 32, 'mock fixture helpers and local-output methods'),
+    ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 26, 'mock transcription and local-input methods'),
+    ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 36, 'mock fixture helpers and local-output methods'),
     ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 19, 'unfilled template and artificial structure methods'),
     ('release-verifier-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_verify_release.py', '-q'), 'unittest', 37, 'local integrity and subprocess-boundary methods'),
 )
