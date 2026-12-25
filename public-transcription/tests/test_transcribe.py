@@ -61,6 +61,46 @@ class Tests(unittest.TestCase):
         def reader(name):reads.append(name);return key
         code=t.main(args or [str(self.file),"--model",MODEL,"--send"],key_reader=reader,connection_factory=factory,out=out,err=err)
         return code,out.getvalue(),err.getvalue(),reads,conn,calls
+    def test_tls_keylog_cli_refused_before_key_or_context(self):
+        log=Path(self.tmp.name)/"mock-debug-output"
+        for existing in (False,True):
+            with self.subTest(existing=existing):
+                if existing:log.write_bytes(b"unchanged marker")
+                with patch.dict(os.environ,{"SSLKEYLOGFILE":str(log)},clear=True),patch.object(t.ssl,"create_default_context",side_effect=AssertionError("TLS context entered")):
+                    code,out,err,reads,conn,calls=self.invoke()
+                    self.assertEqual(os.environ["SSLKEYLOGFILE"],str(log))
+                self.assertEqual((code,out,err),(2,"","Unset SSLKEYLOGFILE before sending.\n"))
+                self.assertEqual((reads,conn.calls,calls),([],[],[]))
+                self.assertEqual(log.exists(),existing)
+                if existing:self.assertEqual(log.read_bytes(),b"unchanged marker")
+
+    def test_tls_keylog_direct_refused_before_context(self):
+        log=Path(self.tmp.name)/"mock-debug-output"
+        with patch.dict(os.environ,{"SSLKEYLOGFILE":str(log)},clear=True),patch.object(t.ssl,"create_default_context",side_effect=AssertionError("TLS context entered")):
+            with self.assertRaises(t.AdapterError)as err:
+                t.transcribe_once(pcm(),MODEL,None,KEY,connection_factory=lambda **kw:self.fail("Factory entered"))
+            self.assertEqual(str(err.exception),"Unset SSLKEYLOGFILE before sending.")
+            self.assertEqual(os.environ["SSLKEYLOGFILE"],str(log))
+        self.assertFalse(log.exists())
+
+    def test_tls_keylog_dry_preview_with_nonempty_setting(self):
+        log=Path(self.tmp.name)/"mock-debug-output"
+        with patch.dict(os.environ,{"SSLKEYLOGFILE":str(log)},clear=True),patch.object(t.ssl,"create_default_context",side_effect=AssertionError("TLS context entered")):
+            code,out,err,reads,conn,calls=self.invoke([str(self.file),"--model",MODEL])
+            self.assertEqual(os.environ["SSLKEYLOGFILE"],str(log))
+        self.assertEqual(code,0);self.assertIn("No request sent",out);self.assertEqual(err,"")
+        self.assertEqual((reads,conn.calls,calls),([],[],[]));self.assertFalse(log.exists())
+
+    def test_tls_keylog_unset_or_empty_keeps_verified_mock_transport(self):
+        for env in ({},{"SSLKEYLOGFILE":""}):
+            with self.subTest(env=env),patch.dict(os.environ,env,clear=True):
+                code,out,err,reads,conn,calls=self.invoke()
+                self.assertEqual((code,json.loads(out),err),(0,{"transcript":"","language_code":None},""))
+                self.assertEqual(reads,[t.KEY_ENV]);self.assertEqual(len(calls),1);self.assertEqual(len(conn.calls),1)
+                ctx=calls[0][3];self.assertTrue(ctx.check_hostname);self.assertEqual(ctx.verify_mode,t.ssl.CERT_REQUIRED)
+                self.assertIsNone(ctx.keylog_filename)
+                self.assertEqual(dict(os.environ),env)
+
     def test_dry_run(self):
         code,out,err,reads,c,connections=self.invoke([str(self.file),"--model",MODEL])
         self.assertEqual(code,0);self.assertIn("No request sent",out);self.assertEqual((reads,connections,c.calls),([],[],[]))

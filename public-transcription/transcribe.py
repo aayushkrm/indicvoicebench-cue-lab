@@ -37,6 +37,11 @@ def require(ok, message):
     if not ok:
         raise AdapterError(message)
 
+def require_no_tls_keylog():
+    # The default TLS context can enable file logging from this environment
+    # variable. Refuse before context construction; never clear it in place.
+    require(not os.environ.get("SSLKEYLOGFILE"), "Unset SSLKEYLOGFILE before sending.")
+
 def validate_pcm_wav(raw):
     """Check exact RIFF PCM structure. No conversion or new audio."""
     require(isinstance(raw, bytes) and 44 < len(raw) <= MAX_WAV_BYTES,
@@ -176,6 +181,7 @@ def parse_response(raw):
 
 def transcribe_once(raw, model, language, key, *, connection_factory=None):
     """Send one explicit request to the fixed HTTPS destination."""
+    require_no_tls_keylog()
     validate_options(model, language)
     validate_key(key)
     require(key not in model and (language is None or key not in language),
@@ -240,6 +246,7 @@ def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=N
         if not args.send:
             print("Validated locally. No request sent. Use --send only if you authorize this clip upload.", file=out)
             return 0
+        require_no_tls_keylog()
         reader = key_reader or os.environ.get
         result = transcribe_once(raw, args.model, args.language, reader(KEY_ENV),
                                  connection_factory=connection_factory)

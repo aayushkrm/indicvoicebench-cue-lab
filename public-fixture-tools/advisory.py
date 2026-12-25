@@ -7,7 +7,7 @@ from __future__ import annotations
 import math
 import sys
 from fixtures import select_fixture,LABELS
-from transport import (FixtureError,require,validate_model,encode_payload,read_key,
+from transport import (FixtureError,require,validate_model,encode_payload,read_key,require_no_tls_keylog,
                        post_json,print_json,ExactParser,DECISION_ENDPOINT)
 
 QUESTION_ID="field_review"
@@ -94,6 +94,7 @@ def main(argv=None,*,key_reader=None,connection_factory=None,out=None,err=None):
             print_json({**base,"status":"local_preview_no_request","selected_state":payload["state"],
                         "model_parameter_supplied":True,"question":QUESTION_ID},out)
             return 0
+        require_no_tls_keylog()
         key=read_key(key_reader)
         obj=post_json(DECISION_ENDPOINT,payload,key,connection_factory=connection_factory)
         answer=parse_advisory(obj,args.model)

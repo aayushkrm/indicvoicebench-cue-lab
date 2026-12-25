@@ -75,6 +75,51 @@ class Tests(unittest.TestCase):
     def assert_no_key_or_call(self,result):
         code,out,err,reads,conn,calls=result
         self.assertEqual((reads,conn.requests,calls),([],[],[]))
+    def test_tls_keylog_cli_refused_before_key_or_context(self):
+        log=Path(self.tmp.name)/"mock-debug-output"
+        for existing in (False,True):
+            if existing:log.write_bytes(b"unchanged marker")
+            for main,args in ((a.main,self.advisory_args("--send")),(s.main,self.synthesis_args("--send"))):
+                with self.subTest(operation=main.__module__,existing=existing),patch.dict(os.environ,{"SSLKEYLOGFILE":str(log)},clear=True),patch.object(t.ssl,"create_default_context",side_effect=AssertionError("TLS context entered")):
+                    r=self.invoke(main,args)
+                    self.assertEqual(r[:3],(2,"","Unset SSLKEYLOGFILE before sending.\n"))
+                    self.assert_no_key_or_call(r)
+                    self.assertEqual(os.environ["SSLKEYLOGFILE"],str(log))
+                self.assertEqual(log.exists(),existing);self.assertFalse(self.path.exists())
+                if existing:self.assertEqual(log.read_bytes(),b"unchanged marker")
+
+    def test_tls_keylog_direct_refused_before_context(self):
+        log=Path(self.tmp.name)/"mock-debug-output"
+        for endpoint in (t.DECISION_ENDPOINT,t.SYNTHESIS_ENDPOINT):
+            with self.subTest(endpoint=endpoint),patch.dict(os.environ,{"SSLKEYLOGFILE":str(log)},clear=True),patch.object(t.ssl,"create_default_context",side_effect=AssertionError("TLS context entered")):
+                with self.assertRaises(t.FixtureError)as err:
+                    t.post_json(endpoint,{"model":MODEL},KEY,connection_factory=lambda **kw:self.fail("Factory entered"))
+                self.assertEqual(str(err.exception),"Unset SSLKEYLOGFILE before sending.")
+                self.assertEqual(os.environ["SSLKEYLOGFILE"],str(log))
+            self.assertFalse(log.exists())
+
+    def test_tls_keylog_dry_previews_with_nonempty_setting(self):
+        log=Path(self.tmp.name)/"mock-debug-output"
+        for main,args in ((a.main,self.advisory_args()),(s.main,self.synthesis_args())):
+            with self.subTest(operation=main.__module__),patch.dict(os.environ,{"SSLKEYLOGFILE":str(log)},clear=True),patch.object(t.ssl,"create_default_context",side_effect=AssertionError("TLS context entered")):
+                r=self.invoke(main,args)
+                self.assertEqual(r[0],0);self.assertEqual(r[2],"");self.assert_no_key_or_call(r)
+                self.assertEqual(json.loads(r[1])["status"],"local_preview_no_request")
+                self.assertEqual(os.environ["SSLKEYLOGFILE"],str(log))
+            self.assertFalse(log.exists());self.assertFalse(self.path.exists())
+
+    def test_tls_keylog_unset_or_empty_keeps_verified_mock_transport(self):
+        for env in ({},{"SSLKEYLOGFILE":""}):
+            for main,args,endpoint,response in ((a.main,self.advisory_args("--send"),t.DECISION_ENDPOINT,response_json(decision_obj())),
+                                                (s.main,self.synthesis_args("--send"),t.SYNTHESIS_ENDPOINT,synthesis_response())):
+                with self.subTest(operation=main.__module__,env=env),patch.dict(os.environ,env,clear=True):
+                    r=self.invoke(main,args,response=response)
+                    self.assertEqual(r[0],0);self.assertEqual(r[2],"");self.assert_one(r,endpoint)
+                    ctx=r[5][0][3];self.assertTrue(ctx.check_hostname);self.assertEqual(ctx.verify_mode,t.ssl.CERT_REQUIRED)
+                    self.assertIsNone(ctx.keylog_filename);self.assertEqual(dict(os.environ),env)
+                if main is s.main:
+                    self.assertEqual(self.path.read_bytes(),structural_pcm());self.path.unlink()
+
     def test_exact_pinned_catalog(self):
         catalog=f.get_catalog();self.assertEqual(len(catalog),6)
         self.assertEqual(hashlib.sha256(f.FIXTURE_PATH.read_bytes()).hexdigest(),f.FIXTURE_SHA256)

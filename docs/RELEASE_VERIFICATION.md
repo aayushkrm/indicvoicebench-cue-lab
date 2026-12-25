@@ -42,8 +42,8 @@ The JSON output preserves different units rather than pooling them into a score:
 | civil-date-tests | 17 | Exact tagged Gregorian date traces, constructed arithmetic/format/refusal and fixed fixture replay methods |
 | field-batch-tests | 15 | Original explicit v1 routing, exact direct-trace and fixed-source boundary methods |
 | field-batch-v2-tests | 16 | Opt-in v2 routing, v1 compatibility, direct traces and fixed-source boundary methods |
-| transcription-tests | 28 | Mock transport/input-boundary test methods |
-| fixture-tool-tests | 38 | Mock transport/output-boundary test methods |
+| transcription-tests | 32 | Mock transport/input-boundary test methods including TLS debug-environment refusal |
+| fixture-tool-tests | 42 | Mock transport/output-boundary test methods including TLS debug-environment refusal |
 | listener-template-tests | 19 | Unfilled listener-template/artificial record structure methods |
 | release-verifier-tests | 42 | Invented local source/manifest, runtime identity and mocked subprocess boundary test methods |
 

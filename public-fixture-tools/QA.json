@@ -4,13 +4,13 @@
   "fixture_catalog_sha256": "03258460739c45763039a79f8a4af22259a16589aa35047f7be818d2d89714fe",
   "unchanged_html_sha256": "651eeffecdf86e9e9bf363cd7961903941c6b5385e88faaadfb793b6491f899c",
   "files_sha256": {
-    "README.md": "6703f585d55c0b956ba07b0f1ca211ece7c32566d1a2e6d7fd60b7899e0f2c8a",
-    "advisory.py": "c5bd705d865f1053cf3989cfa31508052bcfe54b0d6e7d07358d79e5535811ac",
+    "README.md": "4ff30c6ea6dbfc3a1700bc624855112336f81251484db9d9cac44260b5d888f6",
+    "advisory.py": "0eaa20834b5a8d6466b5f6725a5dc1986fe458793949734b3b2c0fd24869262f",
     "fixtures.py": "c252eb5c4e651e4e0d63facb5420811414d5620663232383ee5e3cb1351dac10",
     "http_body.py": "eaaa44f192e93c4eb7db8ad7bfe755e3205eecf39ad6ae9e614ed4a3d9166b87",
-    "synthesize.py": "7562e0522334452f90a1004fe48c8211e51d8ab0e35c8af335e6ccc6a339dc3c",
-    "tests/test_public_fixture_tools.py": "8ec1524d5efbcb9361cb24bb2ae8590dac9ef5b9bd87536fa784c89868de4a8f",
-    "transport.py": "2270ab6ddbe79f1aa6e271b9398973ac0c0a8790cad8c19b861c82d9eb5e329b"
+    "synthesize.py": "239e21e478ce01758d3ac5bde4b77d8c6cc04951a5b9ddbcd9ebbb546d510cf0",
+    "tests/test_public_fixture_tools.py": "ccac5b4719295ef336e1453e8d08edbf93080bce58d4f4d6a5e03089a2601421",
+    "transport.py": "1efa931cc978b04ffbb3e4bfd304e24f0285b1fa26a2e9647b502ad5c670e9cc"
   },
   "tests": [
     "test_abbreviated_options_and_arbitrary_url_refused",
@@ -49,10 +49,14 @@
     "test_synthesis_mock_wire_and_exact_exclusive_output",
     "test_synthesis_preview_no_key_or_output",
     "test_target_appearing_during_request_not_overwritten",
+    "test_tls_keylog_cli_refused_before_key_or_context",
+    "test_tls_keylog_direct_refused_before_context",
+    "test_tls_keylog_dry_previews_with_nonempty_setting",
+    "test_tls_keylog_unset_or_empty_keeps_verified_mock_transport",
     "test_unwritable_or_unsearchable_output_preflight",
     "test_world_writable_or_invalid_path_refused_before_key"
   ],
-  "test_count": 38,
+  "test_count": 42,
   "test_failures": 0,
   "offline_entrypoint_checks": [
     "catalog (six examples)",
@@ -62,7 +66,7 @@
     "synthesis directory syntax rejection",
     "synthesis unwritable output directory rejection"
   ],
-  "scope": "One selected existing authored pair for advisory, one selected authored reference for optional caller-authorized synthesis. Decision probabilities/top ID and rescaled confidence checked; advisory only and no calibration measured. Returned synthesis bytes must pass local narrow format and exclusive output checks; tests use only technical byte structures with mock response, no recorded or generated speech. No external provider calls, no credentials accessed, no real API success claim. Local file boundary checks include raw directory-indicating path syntax rejection, pinned regular catalog identity/special-file safeguards and current output directory writability/searchability before credential access. Actual stdlib HTTP parsing is tested with in-memory scripted bytes; no network. Narrow local HTTP framing regression: actual header multiplicity and ordinary bounded chunk parsing with mandatory delimiters; unsupported extensions/trailers refused; close-delimited completion not independently guaranteed. No provider response or actual speech. Observed stdlib HTTPMessage header-parser defects or unavailable defect metadata now cause refusal before reading response data; this does not certify raw-wire header validity.",
+  "scope": "One selected existing authored pair for advisory, one selected authored reference for optional caller-authorized synthesis. Decision probabilities/top ID and rescaled confidence checked; advisory only and no calibration measured. Returned synthesis bytes must pass local narrow format and exclusive output checks; tests use only technical byte structures with mock response, no recorded or generated speech. No external provider calls, no credentials accessed, no real API success claim. Local file boundary checks include raw directory-indicating path syntax rejection, pinned regular catalog identity/special-file safeguards and current output directory writability/searchability before credential access. Actual stdlib HTTP parsing is tested with in-memory scripted bytes; no network. Narrow local HTTP framing regression: actual header multiplicity and ordinary bounded chunk parsing with mandatory delimiters; unsupported extensions/trailers refused; close-delimited completion not independently guaranteed. No provider response or actual speech. Observed stdlib HTTPMessage header-parser defects or unavailable defect metadata now cause refusal before reading response data; this does not certify raw-wire header validity. Local TLS debug-environment regression: nonempty SSLKEYLOGFILE refused before credential read and direct context construction; dry previews and unset/empty mock controls preserved. Tests use synthetic paths only and no TLS handshake or session secrets.",
   "references": [
     "https://docs.sarvam.ai/api/token-factory/decisions-api",
     "https://docs.sarvam.ai/api/token-factory/models/sarvam-prism",
@@ -71,7 +75,9 @@
     "https://www.rfc-editor.org/rfc/rfc9110.html#section-8.3",
     "https://www.rfc-editor.org/rfc/rfc9112.html#section-7.1",
     "https://www.rfc-editor.org/rfc/rfc9112.html#section-5.1",
-    "https://docs.python.org/3/library/email.errors.html"
+    "https://docs.python.org/3/library/email.errors.html",
+    "https://docs.python.org/3.12/library/ssl.html#ssl.create_default_context",
+    "https://docs.python.org/3.13/library/ssl.html#ssl.create_default_context"
   ],
   "http_subset_regression": {
     "actual_raw_header_lists_checked": true,
@@ -90,5 +96,16 @@
     "observed_stdlib_header_parser_defects_refused_before_body": true,
     "missing_header_defect_metadata_refused": true,
     "full_raw_wire_header_validation": false
+  },
+  "tls_debug_environment_regression": {
+    "nonempty_setting_refused_before_key_and_tls_context": true,
+    "direct_transport_guarded": true,
+    "absent_or_existing_synthetic_debug_file_untouched": true,
+    "fixed_error_no_environment_value": true,
+    "dry_preview_unchanged": true,
+    "unset_empty_mock_context_verification_unchanged": true,
+    "environment_not_modified_by_guard": true,
+    "tls_handshakes": 0,
+    "real_provider_calls": 0
   }
 }

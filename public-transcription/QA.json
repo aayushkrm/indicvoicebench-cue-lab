@@ -2,10 +2,10 @@
   "schema": "cue-lab-public-stt-adapter-qa/2",
   "status": "mock transport only; no real service calls or account access",
   "files_sha256": {
-    "README.md": "3ecfb4fbb8d3cc10c6cfc705e82ba76811916d7f49b7f91a2af405a68eca2661",
+    "README.md": "06d92726b6058945b18cb80d836132a11b931ce432dcfc4c79c88359c7ebb5f3",
     "http_body.py": "eaaa44f192e93c4eb7db8ad7bfe755e3205eecf39ad6ae9e614ed4a3d9166b87",
-    "tests/test_transcribe.py": "551744f7c9bfab62f5ee65e55b073b294b1b93d604680fdef1a7581448042945",
-    "transcribe.py": "92538fe8ff6bf3971d747bf75f780fa9fa12a57413d7dc5b4d8b200462fb5bb0"
+    "tests/test_transcribe.py": "0835754a195a388531e618c0766999071d33cce4ac1cde9f75ed6e298e9b16ac",
+    "transcribe.py": "bc8a9349cd18fc3dc0ec614353772bdf48efb1b55345bbbbcae9886548ce3729"
   },
   "tests": [
     "test_artificial_credential_in_selected_pcm_refused_before_connection",
@@ -35,20 +35,26 @@
     "test_strict_chunked_allocation_count_and_metadata_caps",
     "test_strict_chunked_delimiters_sizes_and_completion",
     "test_timeout_no_echo",
+    "test_tls_keylog_cli_refused_before_key_or_context",
+    "test_tls_keylog_direct_refused_before_context",
+    "test_tls_keylog_dry_preview_with_nonempty_setting",
+    "test_tls_keylog_unset_or_empty_keeps_verified_mock_transport",
     "test_validation_before_key"
   ],
-  "test_count": 28,
+  "test_count": 32,
   "test_failures": 0,
   "offline_cli_entrypoint_verified": true,
   "network": "Production HTTPS constructor patched to fail in unit tests; explicit mock transport only. Actual entry-point local validation and invalid abbreviated flag rejection launched in a minimal key-free process environment. No live request made.",
-  "scope": "Public-docs-only exact user-approved single upload. Tests cover exact consent flag, selected-file identity, detected mutations, bounded response/framing, sanitized errors, no redirect/retry, inert escaped JSON. No raw user files, natural-language model output or real service response. Technical structural test bytes only. No quality/eligibility claim. Local file boundary checks include raw directory-indicating path syntax rejection before credential access. Actual stdlib HTTP parsing is tested with in-memory scripted bytes; no network. Narrow local HTTP framing regression: actual header multiplicity and ordinary bounded chunk parsing with mandatory delimiters; unsupported extensions/trailers refused; close-delimited completion not independently guaranteed. No provider response or actual speech. Observed stdlib HTTPMessage header-parser defects or unavailable defect metadata now cause refusal before reading response data; this does not certify raw-wire header validity.",
+  "scope": "Public-docs-only exact user-approved single upload. Tests cover exact consent flag, selected-file identity, detected mutations, bounded response/framing, sanitized errors, no redirect/retry, inert escaped JSON. No raw user files, natural-language model output or real service response. Technical structural test bytes only. No quality/eligibility claim. Local file boundary checks include raw directory-indicating path syntax rejection before credential access. Actual stdlib HTTP parsing is tested with in-memory scripted bytes; no network. Narrow local HTTP framing regression: actual header multiplicity and ordinary bounded chunk parsing with mandatory delimiters; unsupported extensions/trailers refused; close-delimited completion not independently guaranteed. No provider response or actual speech. Observed stdlib HTTPMessage header-parser defects or unavailable defect metadata now cause refusal before reading response data; this does not certify raw-wire header validity. Local TLS debug-environment regression: nonempty SSLKEYLOGFILE refused before credential read and direct context construction; dry previews and unset/empty mock controls preserved. Tests use synthetic paths only and no TLS handshake or session secrets.",
   "public_references": [
     "https://docs.sarvam.ai/api-reference/speech-to-text/transcribe",
     "https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/rest-api",
     "https://www.rfc-editor.org/rfc/rfc9110.html#section-8.3",
     "https://www.rfc-editor.org/rfc/rfc9112.html#section-7.1",
     "https://www.rfc-editor.org/rfc/rfc9112.html#section-5.1",
-    "https://docs.python.org/3/library/email.errors.html"
+    "https://docs.python.org/3/library/email.errors.html",
+    "https://docs.python.org/3.12/library/ssl.html#ssl.create_default_context",
+    "https://docs.python.org/3.13/library/ssl.html#ssl.create_default_context"
   ],
   "offline_entrypoint_checks": [
     "local WAV validation",
@@ -72,5 +78,16 @@
     "observed_stdlib_header_parser_defects_refused_before_body": true,
     "missing_header_defect_metadata_refused": true,
     "full_raw_wire_header_validation": false
+  },
+  "tls_debug_environment_regression": {
+    "nonempty_setting_refused_before_key_and_tls_context": true,
+    "direct_transport_guarded": true,
+    "absent_or_existing_synthetic_debug_file_untouched": true,
+    "fixed_error_no_environment_value": true,
+    "dry_preview_unchanged": true,
+    "unset_empty_mock_context_verification_unchanged": true,
+    "environment_not_modified_by_guard": true,
+    "tls_handshakes": 0,
+    "real_provider_calls": 0
   }
 }

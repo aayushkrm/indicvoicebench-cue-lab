@@ -27,6 +27,11 @@ def require(flag, message):
     if not flag:
         raise FixtureError(message)
 
+def require_no_tls_keylog():
+    # The default TLS context can enable file logging from this environment
+    # variable. Refuse before context construction; never clear it in place.
+    require(not os.environ.get("SSLKEYLOGFILE"), "Unset SSLKEYLOGFILE before sending.")
+
 def validate_model(model, *, versioned=False):
     pattern = VERSIONED_MODEL_PATTERN if versioned else MODEL_PATTERN
     require(isinstance(model,str) and bool(pattern.fullmatch(model)),
@@ -78,6 +83,7 @@ def encode_payload(payload):
 
 def post_json(endpoint,payload,key,*,connection_factory=None):
     """One explicit request only, capped JSON, verified TLS, fixed destination."""
+    require_no_tls_keylog()
     require(endpoint in RESPONSE_CAPS,"Unsupported public operation.")
     require(isinstance(key,str) and 1 <= len(key) <= 4096 and
             all(33 <= ord(c) <= 126 for c in key),"Invalid credential format.")

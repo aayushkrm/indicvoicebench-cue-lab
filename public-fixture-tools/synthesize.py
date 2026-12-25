@@ -16,7 +16,7 @@ import struct
 import sys
 import unicodedata
 from fixtures import select_fixture
-from transport import (FixtureError,require,validate_model,encode_payload,read_key,
+from transport import (FixtureError,require,validate_model,encode_payload,read_key,require_no_tls_keylog,
                        post_json,print_json,ExactParser,SYNTHESIS_ENDPOINT)
 
 LANGUAGES=("hi-IN","bn-IN","ta-IN","te-IN","gu-IN","kn-IN","ml-IN","mr-IN","pa-IN","od-IN","en-IN")
@@ -200,6 +200,7 @@ def main(argv=None,*,key_reader=None,connection_factory=None,out=None,err=None):
                             "language":args.language,"format":"WAV at 16000 Hz","output_available":True,
                             "scope":"No key read or file created."},out)
                 return 0
+            require_no_tls_keylog()
             key=read_key(key_reader)
             obj=post_json(SYNTHESIS_ENDPOINT,payload,key,connection_factory=connection_factory)
             raw=decode_response(obj,key)
