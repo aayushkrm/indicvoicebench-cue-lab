@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="388" viewBox="0 0 720 388" role="img" aria-labelledby="title desc">
   <title id="title">Where Cue Lab checks written fields</title>
-  <desc id="desc">Two separate local paths: six invented clock and literal code examples in the browser, and explicitly routed INR numeric, INR words, or machine-tagged clock comparisons in offline Python. Both preserve the written-field decision and reason trace; batch counts stay separate by route. Optional mock-tested public command line tools require explicit opt-in and transfer recognized text manually. The advisory is review only.</desc>
+  <desc id="desc">Two separate local paths: six invented clock and literal code examples in the browser; five explicit INR, machine-tagged Hindi clock and civil-date routes in offline Python. The local script-change gate checks baseline and proposed written fields, with an optional complete-line snapshot binding. The optional public CLI tools are mock-tested only: separately authorize Bulbul synthesis and Saaras transcription, then compare text manually. Prism advisory uses a separate fixed authored pair, not an actual recognition transcript, and cannot override the written decision.</desc>
   <rect x="0" y="0" width="720" height="388" rx="12" fill="#f7f7f2" stroke="#d9e1d9"/>
   <g font-family="sans-serif">
     <text x="24" y="29" fill="#184a40" font-weight="bold" font-size="13" letter-spacing="1.8">CUE LAB  /  EVIDENCE FLOW</text>
@@ -11,7 +11,7 @@
     <rect x="24" y="89" width="672" height="92" rx="7" fill="#e6eee4"/>
     <rect x="24" y="89" width="5" height="92" rx="2" fill="#184a40"/>
     <text x="42" y="113" fill="#184a40" font-size="14" font-weight="bold" letter-spacing="1">01  BROWSER / LOCAL</text>
-    <text x="42" y="140" fill="#20322c" font-size="19" font-weight="bold">Invented clock &amp; code</text>
+    <text x="42" y="140" fill="#20322c" font-size="19" font-weight="bold">Six invented time/code cues</text>
     <text x="42" y="163" fill="#435a50" font-size="15">Typed field rule · no API or key</text>
     <path d="M325 142H359m-9-8 9 8-9 8" fill="none" stroke="#6a8275" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="379" y="140" fill="#184a40" font-weight="bold" font-size="19">Accept · Reject · Abstain</text>
@@ -20,15 +20,15 @@
     <rect x="24" y="191" width="672" height="92" rx="7" fill="#eceee5"/>
     <rect x="24" y="191" width="5" height="92" rx="2" fill="#6c7a43"/>
     <text x="42" y="215" fill="#415629" font-size="14" font-weight="bold" letter-spacing="1">02  PYTHON / OFFLINE</text>
-    <text x="42" y="242" fill="#20322c" font-size="19" font-weight="bold">INR / tagged Hindi clock</text>
-    <text x="42" y="265" fill="#435a50" font-size="15">Explicit routes · exact comparators</text>
+    <text x="42" y="242" fill="#20322c" font-size="19" font-weight="bold">INR · tagged clock · date</text>
+    <text x="42" y="265" fill="#435a50" font-size="15">Five explicit Python routes</text>
     <path d="M325 244H359m-9-8 9 8-9 8" fill="none" stroke="#6a8275" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="379" y="242" fill="#415629" font-weight="bold" font-size="19">Decision and full trace</text>
-    <text x="379" y="265" fill="#435a50" font-size="15">Batch counts by route</text>
+    <text x="379" y="242" fill="#415629" font-weight="bold" font-size="19">Baseline → proposed</text>
+    <text x="379" y="265" fill="#435a50" font-size="15">Gate trace · optional line binding</text>
 
     <rect x="24" y="297" width="672" height="75" rx="7" fill="#184a40"/>
-    <text x="42" y="319" fill="#d5f09b" font-size="13" font-weight="bold" letter-spacing="1">OPTIONAL PUBLIC CLI  /  MOCK-TESTED</text>
-    <text x="42" y="341" fill="#ffffff" font-size="17" font-weight="bold">Opt-in synthesis → separately authorized transcription</text>
-    <text x="42" y="361" fill="#e2eadf" font-size="15">Manual text comparison · advisory review only, no override.</text>
+    <text x="42" y="319" fill="#d5f09b" font-size="13" font-weight="bold" letter-spacing="1">OPTIONAL PUBLIC CLIs  /  MOCK-TESTED · SEPARATE OPT-IN</text>
+    <text x="42" y="341" fill="#ffffff" font-size="17" font-weight="bold">Bulbul synthesis · separately authorize Saaras transcription</text>
+    <text x="42" y="361" fill="#e2eadf" font-size="15">Manual text comparison · separate authored-pair Prism advisory</text>
   </g>
 </svg>

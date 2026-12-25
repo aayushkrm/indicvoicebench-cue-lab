@@ -2,7 +2,7 @@
 
 **Keep a critical written value intact, or abstain when it cannot be resolved.** A time can change notation without changing meaning; a literal code cannot safely lose leading zeroes. Cue Lab makes that distinction inspectable with a decision and reason trace.
 
-**[Try live](https://aayushkrm.github.io/indicvoicebench-cue-lab/)** · **[Use in Python](#use-in-python)** · **[Verify locally](#verify-the-release-in-one-offline-command)**
+**[Try live](https://aayushkrm.github.io/indicvoicebench-cue-lab/)** · **[Run the developer recipe](#run-a-local-change-review)** · **[Verify locally](#verify-the-release-in-one-offline-command)** · [Python routes](#use-in-python)
 
 > **Evidence boundary:** The public browser runs six invented time/code examples locally. INR, tagged Hindi clock and civil-date comparators are separate offline Python modules, not browser features. Optional public API clients are mock-tested; this source contains no recorded speech, model responses, measured model quality or human listening observations.
 
@@ -15,15 +15,33 @@ Open the [live demo](https://aayushkrm.github.io/indicvoicebench-cue-lab/) or `i
 - **Reject:** In *Parcel locker*, choose **Different value**. The literal code `0048` is not `48`. Replay the explanation to inspect the reason trace.
 - Open **Workflow** to inspect the separate optional speech and advisory tools. Selecting a stage never sends a request.
 
-![Two separate local comparison paths: the browser checks invented clock times and literal codes; offline Python checks explicit INR and machine-tagged clock routes, retaining traces and separate route counts. Optional public CLI helpers are mock-tested and transfer text manually; advisory output is separate.](docs/evidence-flow.svg)
+## Run a local change review
 
-The diagram shows the original local browser and four-route batch path; the separate v2 adapter below adds explicit civil-date dispatch.
+From the trusted repository root with Python, run the [fixed voice-workflow recipe](field-batch/README-VOICE-PIPELINE.md). It executes the actual local gate on three invented, complete written tasks (fee, schedule time, enrollment date). No service account, audio, network or model output is needed.
+
+~~~sh
+python -I -S -B field-batch/voice_pipeline_recipe.py
+~~~
+
+| Constructed task | Accept / Reject / Abstain | Gate exit and outcome |
+|---|---|---|
+| All retained | 3 / 0 / 0 | 0 · All written checks accepted |
+| Changed fee + unresolved clock | 1 / 1 / 1 | 10 · Block proposed rejection |
+| Unresolved clock only | 2 / 0 / 1 | 11 · Review proposed abstention |
+
+The recipe also demonstrates three holds **before** any gate call: missing required date, no available final, and an unbound final. These are handwritten projections and caller-side prerequisites, not actual recognition events. The recipe exits 0 when its fixed checks pass; that is separate from the underlying gate exits. No check authorizes a real send or action.
+
+**Next: [bind the exact script and selected lines](field-batch/README-BOUND-REVIEW.md).** The runnable example checks full UTF-8 snapshot and complete-line byte-span digests before one unchanged gate call, then demonstrates refusal of a stale span pin. It does not extract arbitrary fields, establish whole-script meaning or verify omitted requirements.
+
+![Browser: six invented time/code examples with a local typed result. Offline Python: five explicit INR, tagged-clock and date routes for baseline/proposed written review. Optional CLI tools: separately authorized Bulbul synthesis and Saaras transcription, manual text comparison, separate fixed-pair Prism advisory. All public clients are mock-tested only.](docs/evidence-flow.svg)
+
+These are separate local paths, not a connected live model pipeline. The Python change review and bound-script option are not browser features. Each public CLI request needs independent opt-in; Prism reviews a fixed authored pair, not an actual ASR transcript, and cannot override the written decision.
 
 **Review a local clock/code change in JavaScript:** the separate [single-field change review](docs/CHANGE_REVIEW.md) gives two exact original browser-comparator traces against one stipulated intent, plus transition flags and proposed written-check status. No deployed browser feature or new grammar.
 
 ## Use in Python
 
-**Review an intended field before a script change:** the separate [typed script-change gate](field-batch/README-GATE.md) compares the baseline and proposed written surfaces to one explicit reference/route/stipulation using the unchanged v2 adapter. It flags newly rejected/unresolved changes and any unsafe proposed field; exact per-route transitions, no automatic rewrite, inferred mode, speech result or send authorization. This is an offline Python tool, not a new browser feature. For a local developer pipeline, the separate [bounded JSON stdin adapter](field-batch/README-GATE-STDIN.md) emits the exact gate report and distinct written-check exits without writing Python. The [executable voice-workflow recipe](field-batch/README-VOICE-PIPELINE.md) shows why complete required-field projections, and a bound final when reviewing recognition, matter before invoking the gate. It uses three fixed written tasks and no speech or model results. The optional [bound script review](field-batch/README-BOUND-REVIEW.md) checks exact snapshot and complete-line byte-span pins before one unchanged gate call; it cannot extract arbitrary fields or verify the whole script.
+**For your own explicitly typed written inputs:** the [script-change gate](field-batch/README-GATE.md) compares baseline and proposed surfaces to one reference/route/stipulation using the unchanged v2 adapter, retaining exact per-route transition traces. The [bounded JSON stdin adapter](field-batch/README-GATE-STDIN.md) exposes the same full report and distinct local exits without writing Python. No inferred mode, rewrite, speech result or send authorization. See the runnable recipe and bound-script example above for completeness and literal source-binding checks.
 
 The original [in-memory batch v1](field-batch/README.md) dispatches four explicitly typed routes to the original comparators. The separate [opt-in batch v2](field-batch/README-V2.md) adds civil dates without changing the v1 schema or this example. From a trusted POSIX checkout, use Python 3.10+ (syntax baseline), standard library only:
 
