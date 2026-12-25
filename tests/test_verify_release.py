@@ -52,6 +52,8 @@ class ReleaseVerifierTests(unittest.TestCase):
             return b'Standalone build verified.\n'
         if kind == 'demo':
             return b'18 constructed illustration labels verified; 10 separate parser guard controls.\n12 additional input-boundary regressions verified.\n'
+        if kind == 'change-review':
+            return b'78 complete constructed pairs and 61 malformed inputs verified in each of CommonJS and isolated VM.\n18 separate dependency, descriptor and fault boundary recipes verified.\n'
         if kind == 'properties':
             return json.dumps({'status':'PASS','scope':'synthetic parser arithmetic and format closure only, not measured speech or model quality',
                                'counts':{'clock':{'accept':8460,'reject':14400,'abstain':3060},'identifier':{'accept':10000,'reject':21000,'abstain':10000}},'total':66920}).encode()
@@ -61,9 +63,9 @@ class ReleaseVerifierTests(unittest.TestCase):
         restored, sha = v.verify_tree(self.root, self.sha)
         self.assertEqual(restored, self.files)
         self.assertEqual(sha, self.sha)
-        self.assertEqual(len(restored), 127)
+        self.assertEqual(len(restored), 132)
         self.assertEqual(len(v.MANIFESTS), 9)
-        self.assertEqual(len(v.PINNED), 123)
+        self.assertEqual(len(v.PINNED), 128)
         self.assertEqual(restored['public-transcription/http_body.py'],restored['public-fixture-tools/http_body.py'])
         self.assertEqual(restored['currency-words/reference/inr_comparator.py'],restored['currency-lab/inr_comparator.py'])
         self.assertEqual(v.PINNED['civil-date/civil_date.py'], '27a8ba42eb58053b72b23d553f8bf9b6da72757d60a655a8ea4a24ea25a90336')
@@ -204,7 +206,8 @@ class ReleaseVerifierTests(unittest.TestCase):
 
     def test_fixed_commands_and_workdirs(self):
         runtimes={'python':'/example/local/python','node':'/example/local/node'}
-        self.assertEqual(len(v.SUITES),17)
+        self.assertEqual(len(v.SUITES),18)
+        self.assertEqual(v.SUITE_MAP['time-code-change-review-tests'], ('time-code-change-review-tests', 'node', '.', ('tests/test_change_review.cjs',), 'change-review', 18, 'constructed paired Core traces and 18 descriptor/dependency/fault boundary recipes'))
         self.assertEqual(v.SUITE_MAP['civil-date-tests'], ('civil-date-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'civil-date', '-p', 'test_*.py', '-q'), 'unittest', 17, 'constructed civil-date full trace, Gregorian arithmetic and fixed replay methods'))
         self.assertEqual(v.SUITE_MAP['field-batch-tests'], ('field-batch-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch.py', '-q'), 'unittest', 15, 'explicit in-memory route, direct-trace and fixed-source boundary methods'))
         self.assertEqual(v.SUITE_MAP['field-batch-v2-tests'], ('field-batch-v2-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch_v2.py', '-q'), 'unittest', 16, 'explicit v2 route, v1 compatibility, direct-trace and fixed-source boundary methods'))
@@ -245,7 +248,7 @@ class ReleaseVerifierTests(unittest.TestCase):
             report=v.verify_release(self.root,self.sha)
         self.assertEqual(report['status'],'PASS')
         self.assertEqual([s[0] for s in seen],[p[0] for p in v.RUNTIME_PROBES]+[s[0] for s in v.SUITES])
-        self.assertEqual(len(report['checks']),17)
+        self.assertEqual(len(report['checks']),18)
         self.assertEqual(report['schema'],'cue-lab-offline-release-check/2')
         self.assertEqual(report['runtime_identity'],{
             'python':{'version':'3.12.16','releaselevel':'final','serial':0,'unicode':'15.0.0'},
@@ -325,6 +328,11 @@ class ReleaseVerifierTests(unittest.TestCase):
         self.refuse('unexpected-suite-summary',v._interpret,'build-tests',b'Ran 0 tests in 0s\n\nOK\n')
         self.refuse('unexpected-suite-summary',v._interpret,'build-tests',b'Ran 3 tests in 0s\n\nOK (skipped=1)\n')
         self.refuse('unexpected-suite-summary',v._interpret,'build-tests',b'Ran 3 tests in 0s\nRan 3 tests in 0s\n\nOK\n')
+        review=self.fake_summary('time-code-change-review-tests')
+        self.assertEqual(v._interpret('time-code-change-review-tests',review)['count'],18)
+        self.refuse('unexpected-suite-summary',v._interpret,'time-code-change-review-tests',review.replace(b'78 complete',b'77 complete'))
+        self.refuse('unexpected-suite-summary',v._interpret,'time-code-change-review-tests',review.splitlines()[0])
+        self.refuse('unexpected-suite-summary',v._interpret,'time-code-change-review-tests',review+b'fictional extra')
         raw=self.fake_summary('typed-field-properties')
         self.refuse('unexpected-suite-summary',v._interpret,'typed-field-properties',raw.replace(b'66920',b'66920.0'))
         self.refuse('unexpected-suite-summary',v._interpret,'typed-field-properties',raw.replace(b'"status": "PASS"',b'"status": "PASS", "status": "PASS"'))

@@ -19,6 +19,8 @@ Open the [live demo](https://aayushkrm.github.io/indicvoicebench-cue-lab/) or `i
 
 The diagram shows the original local browser and four-route batch path; the separate v2 adapter below adds explicit civil-date dispatch.
 
+**Review a local clock/code change in JavaScript:** the separate [single-field change review](docs/CHANGE_REVIEW.md) gives two exact original browser-comparator traces against one stipulated intent, plus transition flags and proposed written-check status. No deployed browser feature or new grammar.
+
 ## Use in Python
 
 **Review an intended field before a script change:** the separate [typed script-change gate](field-batch/README-GATE.md) compares the baseline and proposed written surfaces to one explicit reference/route/stipulation using the unchanged v2 adapter. It flags newly rejected/unresolved changes and any unsafe proposed field; exact per-route transitions, no automatic rewrite, inferred mode, speech result or send authorization. This is an offline Python tool, not a new browser feature. For a local developer pipeline, the separate [bounded JSON stdin adapter](field-batch/README-GATE-STDIN.md) emits the exact gate report and distinct written-check exits without writing Python.

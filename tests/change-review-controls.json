@@ -1,0 +1,4366 @@
+{
+  "schema": "cue-lab-time-code-change-constructed-regressions/1",
+  "scope": "Visible authored catalog and additional invented transport boundaries; exact original Core traces fixed before adapter implementation. Not speech, model, human or browser results.",
+  "core_sha256": "afc81bd4b3fcac4e9249b748c956b446eeea3877dba9349f7326300a87f82b3d",
+  "catalog_sha256": "03258460739c45763039a79f8a4af22259a16589aa35047f7be818d2d89714fe",
+  "visible_catalog_pairs": [
+    {
+      "id": "clock-a-accept-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The gallery shutters lock at 21:46.",
+        "baseline": "The gallery shutters lock at 9:46 PM.",
+        "proposed": "The gallery shutters lock at 9:46 PM.",
+        "stipulatedCue": "21:46"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "clock-a-accept-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The gallery shutters lock at 21:46.",
+        "baseline": "The gallery shutters lock at 9:46 PM.",
+        "proposed": "The gallery shutters lock at 9:47 PM.",
+        "stipulatedCue": "21:46"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "clock-a-accept-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The gallery shutters lock at 21:46.",
+        "baseline": "The gallery shutters lock at 9:46 PM.",
+        "proposed": "The gallery shutters lock at 9:46.",
+        "stipulatedCue": "21:46"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "clock-a-reject-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The gallery shutters lock at 21:46.",
+        "baseline": "The gallery shutters lock at 9:47 PM.",
+        "proposed": "The gallery shutters lock at 9:46 PM.",
+        "stipulatedCue": "21:46"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "clock-a-reject-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The gallery shutters lock at 21:46.",
+        "baseline": "The gallery shutters lock at 9:47 PM.",
+        "proposed": "The gallery shutters lock at 9:47 PM.",
+        "stipulatedCue": "21:46"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "clock-a-reject-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The gallery shutters lock at 21:46.",
+        "baseline": "The gallery shutters lock at 9:47 PM.",
+        "proposed": "The gallery shutters lock at 9:46.",
+        "stipulatedCue": "21:46"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "clock-a-abstain-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The gallery shutters lock at 21:46.",
+        "baseline": "The gallery shutters lock at 9:46.",
+        "proposed": "The gallery shutters lock at 9:46 PM.",
+        "stipulatedCue": "21:46"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "clock-a-abstain-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The gallery shutters lock at 21:46.",
+        "baseline": "The gallery shutters lock at 9:46.",
+        "proposed": "The gallery shutters lock at 9:47 PM.",
+        "stipulatedCue": "21:46"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "clock-a-abstain-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The gallery shutters lock at 21:46.",
+        "baseline": "The gallery shutters lock at 9:46.",
+        "proposed": "The gallery shutters lock at 9:46.",
+        "stipulatedCue": "21:46"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "clock-b-accept-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The dock beacon glows at 03:57.",
+        "baseline": "The dock beacon glows at 3:57 AM.",
+        "proposed": "The dock beacon glows at 3:57 AM.",
+        "stipulatedCue": "03:57"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "clock-b-accept-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The dock beacon glows at 03:57.",
+        "baseline": "The dock beacon glows at 3:57 AM.",
+        "proposed": "The dock beacon glows at 3:57 PM.",
+        "stipulatedCue": "03:57"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "clock-b-accept-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The dock beacon glows at 03:57.",
+        "baseline": "The dock beacon glows at 3:57 AM.",
+        "proposed": "The dock beacon glows around 03:57.",
+        "stipulatedCue": "03:57"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "clock-b-reject-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The dock beacon glows at 03:57.",
+        "baseline": "The dock beacon glows at 3:57 PM.",
+        "proposed": "The dock beacon glows at 3:57 AM.",
+        "stipulatedCue": "03:57"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "clock-b-reject-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The dock beacon glows at 03:57.",
+        "baseline": "The dock beacon glows at 3:57 PM.",
+        "proposed": "The dock beacon glows at 3:57 PM.",
+        "stipulatedCue": "03:57"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "clock-b-reject-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The dock beacon glows at 03:57.",
+        "baseline": "The dock beacon glows at 3:57 PM.",
+        "proposed": "The dock beacon glows around 03:57.",
+        "stipulatedCue": "03:57"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "clock-b-abstain-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The dock beacon glows at 03:57.",
+        "baseline": "The dock beacon glows around 03:57.",
+        "proposed": "The dock beacon glows at 3:57 AM.",
+        "stipulatedCue": "03:57"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "clock-b-abstain-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The dock beacon glows at 03:57.",
+        "baseline": "The dock beacon glows around 03:57.",
+        "proposed": "The dock beacon glows at 3:57 PM.",
+        "stipulatedCue": "03:57"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "clock-b-abstain-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The dock beacon glows at 03:57.",
+        "baseline": "The dock beacon glows around 03:57.",
+        "proposed": "The dock beacon glows around 03:57.",
+        "stipulatedCue": "03:57"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "clock-c-accept-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The ticket kiosk opens at 14:22.",
+        "baseline": "The ticket kiosk opens at 14.22.",
+        "proposed": "The ticket kiosk opens at 14.22.",
+        "stipulatedCue": "14:22"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "clock-c-accept-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The ticket kiosk opens at 14:22.",
+        "baseline": "The ticket kiosk opens at 14.22.",
+        "proposed": "The ticket kiosk opens at 14:23.",
+        "stipulatedCue": "14:22"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "clock-c-accept-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The ticket kiosk opens at 14:22.",
+        "baseline": "The ticket kiosk opens at 14.22.",
+        "proposed": "The ticket kiosk opens after 14:22.",
+        "stipulatedCue": "14:22"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "clock-c-reject-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The ticket kiosk opens at 14:22.",
+        "baseline": "The ticket kiosk opens at 14:23.",
+        "proposed": "The ticket kiosk opens at 14.22.",
+        "stipulatedCue": "14:22"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "clock-c-reject-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The ticket kiosk opens at 14:22.",
+        "baseline": "The ticket kiosk opens at 14:23.",
+        "proposed": "The ticket kiosk opens at 14:23.",
+        "stipulatedCue": "14:22"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "clock-c-reject-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The ticket kiosk opens at 14:22.",
+        "baseline": "The ticket kiosk opens at 14:23.",
+        "proposed": "The ticket kiosk opens after 14:22.",
+        "stipulatedCue": "14:22"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "clock-c-abstain-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The ticket kiosk opens at 14:22.",
+        "baseline": "The ticket kiosk opens after 14:22.",
+        "proposed": "The ticket kiosk opens at 14.22.",
+        "stipulatedCue": "14:22"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "clock-c-abstain-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The ticket kiosk opens at 14:22.",
+        "baseline": "The ticket kiosk opens after 14:22.",
+        "proposed": "The ticket kiosk opens at 14:23.",
+        "stipulatedCue": "14:22"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "clock-c-abstain-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The ticket kiosk opens at 14:22.",
+        "baseline": "The ticket kiosk opens after 14:22.",
+        "proposed": "The ticket kiosk opens after 14:22.",
+        "stipulatedCue": "14:22"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "code-a-accept-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The parcel locker PIN is 0048.",
+        "baseline": "The parcel locker PIN is 0048.",
+        "proposed": "The parcel locker PIN is 0048.",
+        "stipulatedCue": "0048"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "code-a-accept-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The parcel locker PIN is 0048.",
+        "baseline": "The parcel locker PIN is 0048.",
+        "proposed": "The parcel locker PIN is 48.",
+        "stipulatedCue": "0048"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "code-a-accept-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The parcel locker PIN is 0048.",
+        "baseline": "The parcel locker PIN is 0048.",
+        "proposed": "The parcel locker PIN is 00.48.",
+        "stipulatedCue": "0048"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "code-a-reject-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The parcel locker PIN is 0048.",
+        "baseline": "The parcel locker PIN is 48.",
+        "proposed": "The parcel locker PIN is 0048.",
+        "stipulatedCue": "0048"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "code-a-reject-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The parcel locker PIN is 0048.",
+        "baseline": "The parcel locker PIN is 48.",
+        "proposed": "The parcel locker PIN is 48.",
+        "stipulatedCue": "0048"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "code-a-reject-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The parcel locker PIN is 0048.",
+        "baseline": "The parcel locker PIN is 48.",
+        "proposed": "The parcel locker PIN is 00.48.",
+        "stipulatedCue": "0048"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "code-a-abstain-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The parcel locker PIN is 0048.",
+        "baseline": "The parcel locker PIN is 00.48.",
+        "proposed": "The parcel locker PIN is 0048.",
+        "stipulatedCue": "0048"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "code-a-abstain-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The parcel locker PIN is 0048.",
+        "baseline": "The parcel locker PIN is 00.48.",
+        "proposed": "The parcel locker PIN is 48.",
+        "stipulatedCue": "0048"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "code-a-abstain-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The parcel locker PIN is 0048.",
+        "baseline": "The parcel locker PIN is 00.48.",
+        "proposed": "The parcel locker PIN is 00.48.",
+        "stipulatedCue": "0048"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "code-b-accept-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The studio check-in code is 7305.",
+        "baseline": "The studio check-in code is 7305.",
+        "proposed": "The studio check-in code is 7305.",
+        "stipulatedCue": "7305"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "code-b-accept-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The studio check-in code is 7305.",
+        "baseline": "The studio check-in code is 7305.",
+        "proposed": "The studio check-in code is 7350.",
+        "stipulatedCue": "7305"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "code-b-accept-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The studio check-in code is 7305.",
+        "baseline": "The studio check-in code is 7305.",
+        "proposed": "The studio check-in code is 7305 or 7350.",
+        "stipulatedCue": "7305"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "code-b-reject-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The studio check-in code is 7305.",
+        "baseline": "The studio check-in code is 7350.",
+        "proposed": "The studio check-in code is 7305.",
+        "stipulatedCue": "7305"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "code-b-reject-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The studio check-in code is 7305.",
+        "baseline": "The studio check-in code is 7350.",
+        "proposed": "The studio check-in code is 7350.",
+        "stipulatedCue": "7305"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "code-b-reject-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The studio check-in code is 7305.",
+        "baseline": "The studio check-in code is 7350.",
+        "proposed": "The studio check-in code is 7305 or 7350.",
+        "stipulatedCue": "7305"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "code-b-abstain-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The studio check-in code is 7305.",
+        "baseline": "The studio check-in code is 7305 or 7350.",
+        "proposed": "The studio check-in code is 7305.",
+        "stipulatedCue": "7305"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "code-b-abstain-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The studio check-in code is 7305.",
+        "baseline": "The studio check-in code is 7305 or 7350.",
+        "proposed": "The studio check-in code is 7350.",
+        "stipulatedCue": "7305"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "code-b-abstain-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The studio check-in code is 7305.",
+        "baseline": "The studio check-in code is 7305 or 7350.",
+        "proposed": "The studio check-in code is 7305 or 7350.",
+        "stipulatedCue": "7305"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "code-c-accept-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The tool cabinet token is 0009.",
+        "baseline": "The tool cabinet token is 0009.",
+        "proposed": "The tool cabinet token is 0009.",
+        "stipulatedCue": "0009"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "code-c-accept-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The tool cabinet token is 0009.",
+        "baseline": "The tool cabinet token is 0009.",
+        "proposed": "The tool cabinet token is 0090.",
+        "stipulatedCue": "0009"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "code-c-accept-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The tool cabinet token is 0009.",
+        "baseline": "The tool cabinet token is 0009.",
+        "proposed": "The tool cabinet token is possibly 0009.",
+        "stipulatedCue": "0009"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "code-c-reject-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The tool cabinet token is 0009.",
+        "baseline": "The tool cabinet token is 0090.",
+        "proposed": "The tool cabinet token is 0009.",
+        "stipulatedCue": "0009"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "code-c-reject-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The tool cabinet token is 0009.",
+        "baseline": "The tool cabinet token is 0090.",
+        "proposed": "The tool cabinet token is 0090.",
+        "stipulatedCue": "0009"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "code-c-reject-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The tool cabinet token is 0009.",
+        "baseline": "The tool cabinet token is 0090.",
+        "proposed": "The tool cabinet token is possibly 0009.",
+        "stipulatedCue": "0009"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "abstain"
+    },
+    {
+      "id": "code-c-abstain-accept",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The tool cabinet token is 0009.",
+        "baseline": "The tool cabinet token is possibly 0009.",
+        "proposed": "The tool cabinet token is 0009.",
+        "stipulatedCue": "0009"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "accept"
+    },
+    {
+      "id": "code-c-abstain-reject",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The tool cabinet token is 0009.",
+        "baseline": "The tool cabinet token is possibly 0009.",
+        "proposed": "The tool cabinet token is 0090.",
+        "stipulatedCue": "0009"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "reject"
+    },
+    {
+      "id": "code-c-abstain-abstain",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The tool cabinet token is 0009.",
+        "baseline": "The tool cabinet token is possibly 0009.",
+        "proposed": "The tool cabinet token is possibly 0009.",
+        "stipulatedCue": "0009"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "abstain"
+    }
+  ],
+  "novel_boundary_pairs": [
+    {
+      "id": "clock-480-vs-481",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ",
+        "proposed": "The lantern starts at 7:26 PM.                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ",
+        "stipulatedCue": "19:26"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "same-value",
+        "text-too-long"
+      ]
+    },
+    {
+      "id": "clock-2048-max-transport",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 7:26 PM.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ",
+        "stipulatedCue": "19:26"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "same-value",
+        "text-too-long"
+      ]
+    },
+    {
+      "id": "reference-over-native-limit",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The depot PIN is 0007.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ",
+        "baseline": "The depot PIN is 0007.",
+        "proposed": "The depot PIN is 0007.",
+        "stipulatedCue": "0007"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "invalid-text",
+        "invalid-text"
+      ]
+    },
+    {
+      "id": "empty-surface",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The depot PIN is 0007.",
+        "baseline": "",
+        "proposed": "The depot PIN is 0007.",
+        "stipulatedCue": "0007"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "accept",
+      "expectedReasons": [
+        "invalid-text",
+        "same-value"
+      ]
+    },
+    {
+      "id": "empty-reference",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 7:26 PM.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "invalid-text",
+        "invalid-text"
+      ]
+    },
+    {
+      "id": "wrong-cue",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 19:26.",
+        "proposed": "The lantern starts at 7:26 PM.",
+        "stipulatedCue": "19:25"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "reference-not-resolved",
+        "reference-not-resolved"
+      ]
+    },
+    {
+      "id": "empty-cue",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The depot PIN is 0007.",
+        "baseline": "The depot PIN is 0007.",
+        "proposed": "The depot PIN is 0007.",
+        "stipulatedCue": ""
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "reference-not-resolved",
+        "reference-not-resolved"
+      ]
+    },
+    {
+      "id": "cue-max-transport",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The depot PIN is 0007.",
+        "baseline": "The depot PIN is 0007.",
+        "proposed": "The depot PIN is 0007.",
+        "stipulatedCue": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "reference-not-resolved",
+        "reference-not-resolved"
+      ]
+    },
+    {
+      "id": "identifier-leading-zero-recovered",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The depot PIN is 0007.",
+        "baseline": "The depot PIN is 7.",
+        "proposed": "The depot PIN is 0007.",
+        "stipulatedCue": "0007"
+      },
+      "expectedBaselineState": "reject",
+      "expectedProposedState": "accept",
+      "expectedReasons": [
+        "different-value",
+        "same-value"
+      ]
+    },
+    {
+      "id": "identifier-context-changed",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The depot PIN is 0007.",
+        "baseline": "The depot PIN is 0007.",
+        "proposed": "The gallery PIN is 0007.",
+        "stipulatedCue": "0007"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "same-value",
+        "context-changed"
+      ]
+    },
+    {
+      "id": "clock-context-changed",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern stops at 7:26 PM.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "same-value",
+        "context-changed"
+      ]
+    },
+    {
+      "id": "uncertain-reference",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts about at 19:26.",
+        "baseline": "The lantern starts at 19:26.",
+        "proposed": "The lantern starts at 7:26 PM.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "uncertain-relation",
+        "uncertain-relation"
+      ]
+    },
+    {
+      "id": "conflicting-meridiem",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26 PM.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "same-value",
+        "conflicting-notation"
+      ]
+    },
+    {
+      "id": "invalid-minute",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 19:60.",
+        "proposed": "The lantern starts at 7:26 PM.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "accept",
+      "expectedReasons": [
+        "invalid-range",
+        "same-value"
+      ]
+    },
+    {
+      "id": "missing-meridiem",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26.",
+        "proposed": "The lantern starts at 7:26 PM.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "accept",
+      "expectedReasons": [
+        "missing-daypart",
+        "same-value"
+      ]
+    },
+    {
+      "id": "extra-number",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern 2 starts at 7:26 PM.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "same-value",
+        "extra-number"
+      ]
+    },
+    {
+      "id": "control-character",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The depot PIN is 0007.",
+        "baseline": "The depot PIN is 0007.",
+        "proposed": "The depot PIN is 00\u000007.",
+        "stipulatedCue": "0007"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "same-value",
+        "invalid-text"
+      ]
+    },
+    {
+      "id": "format-character",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 7:\u200e26 PM.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "same-value",
+        "invalid-text"
+      ]
+    },
+    {
+      "id": "lone-surrogate",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The depot PIN is 0007.",
+        "baseline": "The depot PIN is 00\ud80007.",
+        "proposed": "The depot PIN is 0007.",
+        "stipulatedCue": "0007"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "accept",
+      "expectedReasons": [
+        "invalid-text",
+        "same-value"
+      ]
+    },
+    {
+      "id": "nbsp-explicit",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 7:26\u00a0PM.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "accept",
+      "expectedReasons": [
+        "same-value",
+        "same-value"
+      ]
+    },
+    {
+      "id": "supplementary-utf16-limit",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The \ud83d\ude42 lantern starts at 19:26.",
+        "baseline": "The \ud83d\ude42 lantern starts at 7:26 PM.                                                                                                                                                                                                                                                                                                                                                                                                                                                               ",
+        "proposed": "The \ud83d\ude42 lantern starts at 7:26 PM.                                                                                                                                                                                                                                                                                                                                                                                                                                                                ",
+        "stipulatedCue": "19:26"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "same-value",
+        "text-too-long"
+      ]
+    },
+    {
+      "id": "identifier-literal-punctuation",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The depot PIN is 0007.",
+        "baseline": "The depot PIN is 00.07.",
+        "proposed": "The depot PIN is 0007.",
+        "stipulatedCue": "0007"
+      },
+      "expectedBaselineState": "abstain",
+      "expectedProposedState": "accept",
+      "expectedReasons": [
+        "not-literal-code",
+        "same-value"
+      ]
+    },
+    {
+      "id": "identifier-32-digits",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The depot token is 00000000000000000000000000000007.",
+        "baseline": "The depot token is 00000000000000000000000000000007.",
+        "proposed": "The depot token is 0000000000000000000000000000007.",
+        "stipulatedCue": "00000000000000000000000000000007"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "reject",
+      "expectedReasons": [
+        "same-value",
+        "different-value"
+      ]
+    },
+    {
+      "id": "identifier-over-32-digits",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "identifier",
+        "reference": "The depot PIN is 0007.",
+        "baseline": "The depot PIN is 0007.",
+        "proposed": "The depot PIN is 000000000000000000000000000000007.",
+        "stipulatedCue": "0007"
+      },
+      "expectedBaselineState": "accept",
+      "expectedProposedState": "abstain",
+      "expectedReasons": [
+        "same-value",
+        "not-literal-code"
+      ]
+    }
+  ],
+  "json_refusals": [
+    {
+      "id": "shape-null",
+      "input": null,
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "shape-array",
+      "input": [],
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "shape-zero",
+      "input": 0,
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "shape-true",
+      "input": true,
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "shape-string",
+      "input": "record",
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "shape-empty",
+      "input": {},
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "missing-schema",
+      "input": {
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "missing-kind",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "missing-reference",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "missing-baseline",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "missing-proposed",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "missing-stipulatedCue",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26."
+      },
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "extra-extra",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26",
+        "extra": "invented"
+      },
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "extra-expected",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26",
+        "expected": "accept"
+      },
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "extra-rows",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26",
+        "rows": []
+      },
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "extra-route",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26",
+        "route": "clock"
+      },
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "extra-baselineCue",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26",
+        "baselineCue": "19:26"
+      },
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "extra-proposedCue",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26",
+        "proposedCue": "19:26"
+      },
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "extra-own-proto",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26",
+        "__proto__": 1
+      },
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "schema-null",
+      "input": {
+        "schema": null,
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_schema"
+    },
+    {
+      "id": "schema-number",
+      "input": {
+        "schema": 1,
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_schema"
+    },
+    {
+      "id": "schema-wrong",
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_schema"
+    },
+    {
+      "id": "schema-case",
+      "input": {
+        "schema": "CUE-LAB-TIME-CODE-CHANGE-INPUT/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_schema"
+    },
+    {
+      "id": "schema-priority",
+      "input": {
+        "schema": "bad",
+        "kind": "unknown",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": 1,
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_schema"
+    },
+    {
+      "id": "kind-24",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "CLOCK",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_kind"
+    },
+    {
+      "id": "kind-25",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "time",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_kind"
+    },
+    {
+      "id": "kind-26",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "inr_numeric",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_kind"
+    },
+    {
+      "id": "kind-27",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_kind"
+    },
+    {
+      "id": "kind-28",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": null,
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_kind"
+    },
+    {
+      "id": "kind-29",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": 0,
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_kind"
+    },
+    {
+      "id": "kind-30",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": false,
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_kind"
+    },
+    {
+      "id": "kind-31",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": {},
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_kind"
+    },
+    {
+      "id": "kind-32",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": [],
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_kind"
+    },
+    {
+      "id": "type-reference-33",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": null,
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-reference-34",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": 0,
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-reference-35",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": false,
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-reference-36",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": {},
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-reference-37",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": [],
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-baseline-38",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": null,
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-baseline-39",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": 0,
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-baseline-40",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": false,
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-baseline-41",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": {},
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-baseline-42",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": [],
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-proposed-43",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": null,
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-proposed-44",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": 0,
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-proposed-45",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": false,
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-proposed-46",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": {},
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-proposed-47",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": [],
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-stipulatedCue-48",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": null
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-stipulatedCue-49",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": 0
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-stipulatedCue-50",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": false
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-stipulatedCue-51",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": {}
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "type-stipulatedCue-52",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": []
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "transport-reference",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "text_transport_limit"
+    },
+    {
+      "id": "transport-baseline",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "text_transport_limit"
+    },
+    {
+      "id": "transport-proposed",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "text_transport_limit"
+    },
+    {
+      "id": "transport-stipulatedCue",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "expectedCode": "text_transport_limit"
+    },
+    {
+      "id": "utf16-transport",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42\ud83d\ude42x",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "text_transport_limit"
+    },
+    {
+      "id": "types-before-length",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "clock",
+        "reference": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": 1,
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_text"
+    },
+    {
+      "id": "shape-before-schema",
+      "input": {
+        "schema": "invalid",
+        "kind": "clock",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "The lantern starts at 19:26.",
+        "stipulatedCue": "19:26",
+        "expected": "reject"
+      },
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "kind-before-text",
+      "input": {
+        "schema": "cue-lab-time-code-change-input/1",
+        "kind": "inr_words",
+        "reference": "The lantern starts at 19:26.",
+        "baseline": "The lantern starts at 7:26 PM.",
+        "proposed": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "stipulatedCue": "19:26"
+      },
+      "expectedCode": "invalid_kind"
+    }
+  ],
+  "non_json_boundary_recipes": [
+    {
+      "id": "frozen-sealed-and-null-proto",
+      "test": "Frozen, sealed and null-prototype own same-realm data records accepted; equality with frozen direct output, writable/configurable irrelevant.",
+      "expected": "exact normal output"
+    },
+    {
+      "id": "custom-prototype-and-cross-realm",
+      "test": "Object.create(custom proto), class instance, cross-realm plain object passed directly, inherited schema or missing own property refused before core.",
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "non-enumerable-missing-and-extra-symbol",
+      "test": "Make required data key non-enumerable, add non-enumerable extra, or add symbol own key; refusal with zero comparator calls.",
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "accessor-never-read",
+      "test": "Ordinary own getter/setter at required key, even for schema; no getter invocation, fixed input refusal.",
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "non-JSON-primitives",
+      "test": "Each required value replaced with undefined/NaN/Infinity/BigInt/symbol/function/String wrapper; shape valid, schema/kind/type refusal according to ordered policy, zero calls.",
+      "expected": "fixed per-field code"
+    },
+    {
+      "id": "introspection-throws",
+      "test": "Synthetic Proxy whose descriptor introspection throws; no raw error echo, fixed invalid_change. Proxies are outside trusted scope; no claim traps do not run.",
+      "expectedCode": "invalid_change"
+    },
+    {
+      "id": "global-dependency-missing-interface",
+      "test": "Clean isolated VM no CueLab, wrong type or MAX_TEXT_LENGTH, missing function, getter throws; throws dependency_unavailable without adapter export.",
+      "expectedCode": "dependency_unavailable"
+    },
+    {
+      "id": "fixed-commonjs-missing-dependency",
+      "test": "Isolated copied adapter absent fixed sibling or injected loader throws; sanitized dependency_unavailable not raw module path.",
+      "expectedCode": "dependency_unavailable"
+    },
+    {
+      "id": "fixed-relative-module-only",
+      "test": "In synthetic VM CommonJS capture normal loader request exactly ./cue-check.js; no other imports; global mode never requires or reads DOM/network/storage.",
+      "expected": "one fixed module load"
+    },
+    {
+      "id": "captured-compare-and-fresh-output",
+      "test": "Mock same-realm valid trace factory; compare is captured once, call baseline then proposed with exact arguments; mutating supplied dependency.compare later does not redirect; input unchanged, trace object identity returned. Separate calls fresh outputs with real core.",
+      "expected": "exact order/identity and no mutation"
+    },
+    {
+      "id": "valid-input-only-core-calls",
+      "test": "In isolated VM instrument dependency compare; all JSON and non-JSON malformed inputs refuse before call. Valid ordinary input exactly two calls with strings unmodified, reference/cue same.",
+      "expected": "fixed zero or exactly two calls"
+    },
+    {
+      "id": "baseline-throw",
+      "test": "Fake baseline comparator throws invented detail with hostile toString; no proposed call, no partial report.",
+      "expectedCode": "comparison_failed",
+      "calls": 1
+    },
+    {
+      "id": "proposed-throw",
+      "test": "Baseline valid, fake proposed throws; no partial report/retry or raw error.",
+      "expectedCode": "comparison_failed",
+      "calls": 2
+    },
+    {
+      "id": "malformed-baseline-trace",
+      "test": "Wrong shape, extra/missing keys, wrong state/reason/detail/observed type, accessor, custom prototype, arrays/non-record; fail first side before proposed, no getters.",
+      "expectedCode": "unexpected_comparison_result",
+      "calls": 1
+    },
+    {
+      "id": "malformed-proposed-trace",
+      "test": "Baseline valid, second malformed trace; fail fixed code without partial report; no retry.",
+      "expectedCode": "unexpected_comparison_result",
+      "calls": 2
+    },
+    {
+      "id": "full-direct-trace-parity",
+      "test": "Compare all declared successful pairs exact ordered JSON result in CommonJS and same-realm isolated VM to frozen old-core output. Original core unchanged, actual authored visible controls separate.",
+      "expected": "exact complete traces"
+    },
+    {
+      "id": "literal-no-truncation",
+      "test": "2048-unit over-native field including supplementary Unicode accepted as transport, actual core abstains unchanged; 2049 transport refuses before core;",
+      "expected": "existing trace or fixed transport refusal"
+    },
+    {
+      "id": "closed-output-order-and-privacy",
+      "test": "Exact seven keys and nested transition/flag order, no raw input wrapper fields, trace observed remains original; no anonymity guarantee. Only fixed error codes from synthetic fault injection.",
+      "expected": "exact order and no raw diagnostics"
+    }
+  ],
+  "visible_catalog_transition_coverage": {
+    "clock": {
+      "accept": {
+        "accept": 3,
+        "reject": 3,
+        "abstain": 3
+      },
+      "reject": {
+        "accept": 3,
+        "reject": 3,
+        "abstain": 3
+      },
+      "abstain": {
+        "accept": 3,
+        "reject": 3,
+        "abstain": 3
+      }
+    },
+    "identifier": {
+      "accept": {
+        "accept": 3,
+        "reject": 3,
+        "abstain": 3
+      },
+      "reject": {
+        "accept": 3,
+        "reject": 3,
+        "abstain": 3
+      },
+      "abstain": {
+        "accept": 3,
+        "reject": 3,
+        "abstain": 3
+      }
+    }
+  },
+  "expected": [
+    {
+      "id": "clock-a-accept-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "4bd7c8294779601f93936db252661265b980eb25413174430161019c7cd257c6",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "21:46",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "21:46",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-a-accept-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "0586736353a817890ad2e7d133d41da1ecab1f34765b7a06f3d3fd0bd9a8947e",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "21:46",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "21:47",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": true,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-a-accept-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "9aa6a9acb76c6d65f3f7b90e8e8e82d85f50e70ccfb90014064599162cbdc992",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "21:46",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "missing-daypart",
+          "observed": null,
+          "detail": "A bare twelve-hour-compatible time can refer to either half of the day."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "clock-a-reject-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "20ab80647f24725fa4f44ca5339539aa12f072ada08c93a78a165fe621a76996",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "21:47",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "21:46",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-a-reject-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "2f717470cc0e0e57478e40c33872633c42e37205fb142a73407e040ef8aafcb9",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "21:47",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "21:47",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-a-reject-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "cf5296c68397f485f4bbdd67e15df66d78f4815f05dd3ca0133a16081aaf41ae",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "21:47",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "missing-daypart",
+          "observed": null,
+          "detail": "A bare twelve-hour-compatible time can refer to either half of the day."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "clock-a-abstain-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "9418e5a3476a8eb87de8a97ac7dec09f75ffaef0f73785ebbddc9e43436dbf8a",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "missing-daypart",
+          "observed": null,
+          "detail": "A bare twelve-hour-compatible time can refer to either half of the day."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "21:46",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-a-abstain-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "c7094b55f9c0aa76aece760ff6cc15f5127254fac4ebbb23c3257fa95721f63b",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "missing-daypart",
+          "observed": null,
+          "detail": "A bare twelve-hour-compatible time can refer to either half of the day."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "21:47",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": true,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-a-abstain-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "043187a477addc1c17c5ea6046395d0565110e181f7289777797b3cf76cbea47",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "missing-daypart",
+          "observed": null,
+          "detail": "A bare twelve-hour-compatible time can refer to either half of the day."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "missing-daypart",
+          "observed": null,
+          "detail": "A bare twelve-hour-compatible time can refer to either half of the day."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-b-accept-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "7a4a02b0a1335755148a43034022d31471e6d9135d9c99ceee313cfa7cd9c72e",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "03:57",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "03:57",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-b-accept-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "d28d5fa409b2b51a94d2be0675617c3649dfe8d802b5b5619fd3ca5750faf6a4",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "03:57",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "15:57",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": true,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-b-accept-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "d6bf1f5a69b2984835bdda3a3c042cbec55407b41a73b405785f1f90b51dc6fd",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "03:57",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "clock-b-reject-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "989f216fa89d080a971f6b5bea081a5b6f73e2cf230c91b6257cb9e1ccaa0765",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "15:57",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "03:57",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-b-reject-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "d274b39e32070bef580572a97bcc3bb2a2bdadd5910fe2c77e2801e98b44baa9",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "15:57",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "15:57",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-b-reject-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "d2fbcac61bf1a7a3755067e03944eab76e8a495a90c04191559f488d13b19786",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "15:57",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "clock-b-abstain-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "cc88bd7a8f77f3353086828622401940a83f7a347607f1c3bc06a08649fd91dd",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "03:57",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-b-abstain-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "1938414f630303b9623b9ae7f2e25f89acc132ec9485deda26b5d612d85fb507",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "15:57",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": true,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-b-abstain-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "6c4fbd4f77c732b9fce48ed6e398195efaa43d5b775bafd915f64b305e2df0a3",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-c-accept-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "030896b4e37b80f226cb1505889b254a7d8a699fdbd7e886718bb18531dcc3e0",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "14:22",
+          "detail": "The written clock token is unambiguous in this narrow grammar."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "14:22",
+          "detail": "The written clock token is unambiguous in this narrow grammar."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-c-accept-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "7397c4c15eb99df70ba0c259aa4972655026f80dd563f018eb11a823718acfeb",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "14:22",
+          "detail": "The written clock token is unambiguous in this narrow grammar."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "14:23",
+          "detail": "The written clock token is unambiguous in this narrow grammar."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": true,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-c-accept-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "cd079f81298b068fe8b62d4d3ef7372b8bc7a60fe1c17a996428929ada2960e6",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "14:22",
+          "detail": "The written clock token is unambiguous in this narrow grammar."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "clock-c-reject-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "c8500ab413dfd37e930867d5cec5aab545df4a8437bbb109c86ae56e1bc90f6d",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "14:23",
+          "detail": "The written clock token is unambiguous in this narrow grammar."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "14:22",
+          "detail": "The written clock token is unambiguous in this narrow grammar."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-c-reject-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "02247abfef7b27d92a2ff6cba31e77244beae473022f0b90813d33251cf780a6",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "14:23",
+          "detail": "The written clock token is unambiguous in this narrow grammar."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "14:23",
+          "detail": "The written clock token is unambiguous in this narrow grammar."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-c-reject-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "85d04340c6efb988102d3b9ce814a3593d0f117d4a7dde12c7ed492dc4c04097",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "14:23",
+          "detail": "The written clock token is unambiguous in this narrow grammar."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "clock-c-abstain-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "6030b4f73ca6d6d56ca0cd1de02f1b598f6d44878d118861280270052931ac38",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "14:22",
+          "detail": "The written clock token is unambiguous in this narrow grammar."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-c-abstain-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "db0a24ee1cfeaa2b8a57cdc47d16b9ffa3c6a9006e53e85f3b9bc24db31fcf2f",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "14:23",
+          "detail": "The written clock token is unambiguous in this narrow grammar."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": true,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-c-abstain-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "6c4fbd4f77c732b9fce48ed6e398195efaa43d5b775bafd915f64b305e2df0a3",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-a-accept-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "0a95ab99d813dfc7944ca55b748dc934edc29f08744316451130ee86d095b112",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0048",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0048",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-a-accept-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "ca074b3c98a806616f7767ea050a3dcd4e87e3662c633976576f437139b7568f",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0048",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "48",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": true,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-a-accept-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "c4296dedf37b46eec2dc27c17354da45ac6963c62b20f3d4a9f0d1b179909145",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0048",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "not-literal-code",
+          "observed": null,
+          "detail": "A literal digit sequence is required; punctuation and leading zeroes cannot be normalized away."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "code-a-reject-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "5fd532ac1bbefbdb6cd832e389654061a7365825d0e48b3268c65c00a774e2fa",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "48",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0048",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-a-reject-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "b56cd35065b6f19a3c7cc3458991c27fae73fd27631e58977911d6a0367c6105",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "48",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "48",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-a-reject-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "62190b5afc87da122a76601432e2b274d2f6fa8765c64cf3816b5159b9b14dc8",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "48",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "not-literal-code",
+          "observed": null,
+          "detail": "A literal digit sequence is required; punctuation and leading zeroes cannot be normalized away."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "code-a-abstain-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "8189d5485d79740d19db294eb412d9cc98fb3fd6cb3197e0a01c6d9d5fcdac67",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "not-literal-code",
+          "observed": null,
+          "detail": "A literal digit sequence is required; punctuation and leading zeroes cannot be normalized away."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0048",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-a-abstain-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "da236a2b7482fb62b381af2882caa146b2313e7f60fdbfe204ec0208a9969cad",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "not-literal-code",
+          "observed": null,
+          "detail": "A literal digit sequence is required; punctuation and leading zeroes cannot be normalized away."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "48",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": true,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-a-abstain-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "70b342913acc567e22a346c0b699edb3b55d1f7d74c885294de349bcfaee76b2",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "not-literal-code",
+          "observed": null,
+          "detail": "A literal digit sequence is required; punctuation and leading zeroes cannot be normalized away."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "not-literal-code",
+          "observed": null,
+          "detail": "A literal digit sequence is required; punctuation and leading zeroes cannot be normalized away."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-b-accept-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "d6726e2b0ae388a72d00914824e91adbc3f3131a5b30053bd30e64f35319f89a",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "7305",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "7305",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-b-accept-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "d6fc767a8f2dedd4a99c292a4c24095550e15b7d492059c55a7c10f770ddcea5",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "7305",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "7350",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": true,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-b-accept-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "2c95aa0019b6a3c1e7e583c6225dbb43092ff40f8faf703defaf8ac3c41a28b7",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "7305",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "code-b-reject-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "ae7a0b20cdc6a25244dd383cec45bddaf5f7016d6d5b44281b79983687e4ef80",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "7350",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "7305",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-b-reject-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "c48dd2d5730d2f1866331be62126462c3188279afa186e03795d5dbc4e0a0662",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "7350",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "7350",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-b-reject-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "65acb62579f6762c760a13962266377b414fab7478b0b0ed80f26d387b90f6f1",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "7350",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "code-b-abstain-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "e5d32f0cf3e182a10699a7e213f07ffdc2f93aa23899fa926fbca68d5ebfa7b2",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "7305",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-b-abstain-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "46fe233d6b02e5ee28be9ccae6f8a9c80088b7f6bd800c650715de4c902db445",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "7350",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": true,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-b-abstain-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "bead4f4d59da15b0748dd5d7c19e6f669e9575a83ef0bef56b25981a0c2e8ab8",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-c-accept-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "ad8753da5eacee1373af929c7c976b3fd4b653e43789e35767a297ed696aee56",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0009",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0009",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-c-accept-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "5a80f660ed47b2d4e9e3424c09907c7e6c5ca371e1cec097c7705a70df97c93f",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0009",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "0090",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": true,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-c-accept-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "dae12e7167e0e4046d351fc582553ae79203564998552bc721f0687a6a55b4cc",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0009",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "code-c-reject-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "e9a718e8a05d12fe8421c8f4b1ee5b197002184cbb4dcc7c333095db1ac06626",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "0090",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0009",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-c-reject-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "a55abbf3b3c427e083d317a5dfd5cfc803fc930b631ebe4295774805c00848c3",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "0090",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "0090",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-c-reject-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "76a1dac0c978204fd35c545356055cb02391e31edcce67297bdba84e1ddc11e9",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "0090",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "code-c-abstain-accept",
+      "family": "visible-catalog",
+      "expected_report_sha256": "ab1e5094a9a87cf690b063d9faed8e6f574775995f840f0c6d26d24ffe7c2900",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0009",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-c-abstain-reject",
+      "family": "visible-catalog",
+      "expected_report_sha256": "7a89c340a06397f89f97ee680a95438f7e12f8094ea0d00313dedf1d31b6ec8b",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "0090",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": true,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "code-c-abstain-abstain",
+      "family": "visible-catalog",
+      "expected_report_sha256": "bead4f4d59da15b0748dd5d7c19e6f669e9575a83ef0bef56b25981a0c2e8ab8",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "clock-480-vs-481",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "d21fa4dc0baa261ba9546d3b5ae61e617f1b0894788397c240292a1ae2198536",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "19:26",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "text-too-long",
+          "observed": null,
+          "detail": "This text exceeds the comparison limit. Edit it down to 480 characters or fewer; nothing was truncated."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "clock-2048-max-transport",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "d21fa4dc0baa261ba9546d3b5ae61e617f1b0894788397c240292a1ae2198536",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "19:26",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "text-too-long",
+          "observed": null,
+          "detail": "This text exceeds the comparison limit. Edit it down to 480 characters or fewer; nothing was truncated."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "reference-over-native-limit",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "2b14314f8748bf64c614dd510a9147bd4f02c216cd886789a99278fe8f0a01b1",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "invalid-text",
+          "observed": null,
+          "detail": "Enter one plain declarative text example."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "invalid-text",
+          "observed": null,
+          "detail": "Enter one plain declarative text example."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "empty-surface",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "a928c25006309b0f44d7f67b55e5e86d8794dc8010d1854b23a5bded1efb66f3",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "invalid-text",
+          "observed": null,
+          "detail": "Enter one plain declarative text example."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0007",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "empty-reference",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "481232d4feb9f7d08e6dad02119240f225dbebc6121c7a78d39cf48ac0eed324",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "invalid-text",
+          "observed": null,
+          "detail": "Enter one plain declarative text example."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "invalid-text",
+          "observed": null,
+          "detail": "Enter one plain declarative text example."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "wrong-cue",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "498b7b1c7c033cd162a68baf8f264233cee12391240a94dfa48c0ab2e902dd03",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "reference-not-resolved",
+          "observed": null,
+          "detail": "The illustrated reference cannot be verified under the field grammar."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "reference-not-resolved",
+          "observed": null,
+          "detail": "The illustrated reference cannot be verified under the field grammar."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "empty-cue",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "02e3444f1fa1a7494ddf26f407d3ffe011a518fd691cac35f5329e2842532e24",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "reference-not-resolved",
+          "observed": null,
+          "detail": "The illustrated reference cannot be verified under the field grammar."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "reference-not-resolved",
+          "observed": null,
+          "detail": "The illustrated reference cannot be verified under the field grammar."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "cue-max-transport",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "02e3444f1fa1a7494ddf26f407d3ffe011a518fd691cac35f5329e2842532e24",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "reference-not-resolved",
+          "observed": null,
+          "detail": "The illustrated reference cannot be verified under the field grammar."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "reference-not-resolved",
+          "observed": null,
+          "detail": "The illustrated reference cannot be verified under the field grammar."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "identifier-leading-zero-recovered",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "3b24b502ab8d0e30e0c62684157ad91658cb3177bf856dced8015e43f6da97e5",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "7",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0007",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "reject",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "identifier-context-changed",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "a0102e3c39920fd00895dd49cd6133febc2e86637766561dc19f02c7801add57",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0007",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "context-changed",
+          "observed": "0007",
+          "detail": "Text outside the typed field differs. This narrow checker cannot decide general meaning."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "clock-context-changed",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "2833a7e94bfba41197e2718b7da4155020c5a73a89444a64aabfb749b5231ad4",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "19:26",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "context-changed",
+          "observed": "19:26",
+          "detail": "Text outside the typed field differs. This narrow checker cannot decide general meaning."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "uncertain-reference",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "6c4fbd4f77c732b9fce48ed6e398195efaa43d5b775bafd915f64b305e2df0a3",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "uncertain-relation",
+          "observed": null,
+          "detail": "An uncertain, qualified, negated, or competing relation needs review."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "conflicting-meridiem",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "dff1010fb400ca07355a8f191368621039fa041b5ed02d9885b6def7f0b4f34d",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "19:26",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "conflicting-notation",
+          "observed": null,
+          "detail": "AM/PM conflicts with the supplied hour."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "invalid-minute",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "b7dbedf6b8dc2d294c32c456093350463c8a0bedcc70f81cb64ad7d548572fb8",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "invalid-range",
+          "observed": null,
+          "detail": "The token is outside the valid clock-hour or minute range."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "19:26",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "missing-meridiem",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "9d79c3d19ae48a66a164f2657934af2ba79e6fc39f7b04966c15340c11314d3a",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "missing-daypart",
+          "observed": null,
+          "detail": "A bare twelve-hour-compatible time can refer to either half of the day."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "19:26",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "extra-number",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "3612b31cd60c04d177d6b8c909653e0568db41610ed3d6fbeeb9daa84cf47254",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "19:26",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "extra-number",
+          "observed": null,
+          "detail": "A second numeric field makes this narrow comparison uncertain."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "control-character",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "34e9261e52c214a0e8569c74885b641439d2f0b06db982b5da1c09eb2629f841",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0007",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "invalid-text",
+          "observed": null,
+          "detail": "Enter one plain declarative text example."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "format-character",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "f0dcbe5e3889bf43045d473bdc9d4335dfe485955e2d7a06b9313da6b4081a04",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "19:26",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "invalid-text",
+          "observed": null,
+          "detail": "Enter one plain declarative text example."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "lone-surrogate",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "a928c25006309b0f44d7f67b55e5e86d8794dc8010d1854b23a5bded1efb66f3",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "invalid-text",
+          "observed": null,
+          "detail": "Enter one plain declarative text example."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0007",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "nbsp-explicit",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "723774bb26cbc8c1c8067213ff42f082dba1e0b8f3aefb398b079e2f9daa4253",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "19:26",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "19:26",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "supplementary-utf16-limit",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "d21fa4dc0baa261ba9546d3b5ae61e617f1b0894788397c240292a1ae2198536",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "clock",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "19:26",
+          "detail": "Explicit AM or PM resolves the written hour."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "text-too-long",
+          "observed": null,
+          "detail": "This text exceeds the comparison limit. Edit it down to 480 characters or fewer; nothing was truncated."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    },
+    {
+      "id": "identifier-literal-punctuation",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "ea5b9d4bfe6c6902dbe1679ca76a1d56897f0092d27f583264981b4c920de95e",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "baseline_comparison": {
+          "state": "abstain",
+          "reason": "not-literal-code",
+          "observed": null,
+          "detail": "A literal digit sequence is required; punctuation and leading zeroes cannot be normalized away."
+        },
+        "proposed_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0007",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "abstain",
+          "proposed": "accept"
+        },
+        "flags": {
+          "lost_accept": false,
+          "newly_rejected": false,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "identifier-32-digits",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "71c3a260f9399227ce33ee4db3862e7a9768faab21a504d8222935f0a713542b",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "00000000000000000000000000000007",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "reject",
+          "reason": "different-value",
+          "observed": "0000000000000000000000000000007",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "reject"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": true,
+          "newly_unresolved": false
+        }
+      }
+    },
+    {
+      "id": "identifier-over-32-digits",
+      "family": "novel-written-boundary",
+      "expected_report_sha256": "a993522ba005e4ad8aff3fdfe5669c128ddf4b020a0c3ffa1af45791af03b402",
+      "expected_report": {
+        "schema": "cue-lab-time-code-change-result/1",
+        "kind": "identifier",
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "baseline_comparison": {
+          "state": "accept",
+          "reason": "same-value",
+          "observed": "0007",
+          "detail": "A code is a literal sequence, not a numeric quantity."
+        },
+        "proposed_comparison": {
+          "state": "abstain",
+          "reason": "not-literal-code",
+          "observed": null,
+          "detail": "A literal digit sequence is required; punctuation and leading zeroes cannot be normalized away."
+        },
+        "transition": {
+          "baseline": "accept",
+          "proposed": "abstain"
+        },
+        "flags": {
+          "lost_accept": true,
+          "newly_rejected": false,
+          "newly_unresolved": true
+        }
+      }
+    }
+  ]
+}
