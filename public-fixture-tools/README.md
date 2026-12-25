@@ -36,16 +36,17 @@ The authored variant label is not a newly computed local score. Open the corresp
 
 Consult the public [REST speech synthesis guide](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api) for current public model, voice and language choices. Set SYNTHESIS_MODEL and SYNTHESIS_VOICE to compatible documented identifiers. These authored references are English, so en-IN is the appropriate example language. The caller chooses the language from the documented set.
 
-Choose an existing owner-controlled, writable and searchable local directory that is not symlinked or group/world-writable, and a **new**, unused WAV filename. Do not use a trailing directory separator or terminal dot component. This operation needs POSIX directory descriptor and hardlink support (the client fails safely on unsupported systems/filesystems). Preview locally: no key is read, no request is sent, and no file is created; only the pinned fixture and current output path identity, access permissions and target-absence preflight are checked. This does not create a write-test file or guarantee that later storage and hardlink operations will succeed:
+Run the clean [release verifier](../docs/RELEASE_VERIFICATION.md) from the repository root before generating local outputs, then return to `public-fixture-tools/`. The examples below create a fresh owner-private directory outside the verified checkout. If directory creation or the dry preview fails, stop and resolve the error before proceeding. Keep the same shell and external path for the handoff, or use that directory’s explicit absolute path. Choose an existing owner-controlled, writable and searchable local directory that is not symlinked or group/world-writable, and a **new**, unused WAV filename. Do not use a trailing directory separator or terminal dot component. This operation needs POSIX directory descriptor and hardlink support (the client fails safely on unsupported systems/filesystems). Preview locally: no key is read, no request is sent, and no file is created; only the pinned fixture and current output path identity, access permissions and target-absence preflight are checked. This does not create a write-test file or guarantee that later storage and hardlink operations will succeed:
 
 ~~~sh
-python synthesize.py --fixture clock-a --model "$SYNTHESIS_MODEL" --voice "$SYNTHESIS_VOICE" --language en-IN --output ./new-example.wav
+handoff_dir=$(mktemp -d /tmp/cuelab-wav.XXXXXX) && \
+  python synthesize.py --fixture clock-a --model "$SYNTHESIS_MODEL" --voice "$SYNTHESIS_VOICE" --language en-IN --output "$handoff_dir/new-example.wav"
 ~~~
 
 Only if you authorize the request and creation of that one new file, use your documented SARVAM_API_KEY environment variable and the full flag:
 
 ~~~sh
-python synthesize.py --fixture clock-a --model "$SYNTHESIS_MODEL" --voice "$SYNTHESIS_VOICE" --language en-IN --output ./new-example.wav --send
+python synthesize.py --fixture clock-a --model "$SYNTHESIS_MODEL" --voice "$SYNTHESIS_VOICE" --language en-IN --output "$handoff_dir/new-example.wav" --send
 ~~~
 
 The request contains the fixed authored reference, the caller's explicit model/voice/language, and a WAV/16 kHz output request. The client validates one bounded base64 response and accepts only canonical mono PCM16 WAV at 16 kHz, 30 seconds or less (a local subset, not a promise of the service output). It writes complete validated bytes to a private temporary name, then atomically creates the selected new filename using an exclusive hardlink. Existing paths, symlinks, observed identity changes and unsupported filesystems fail safely; no overwrite or conversion. A concurrent OS/directory failure can leave a temporary name or a complete output, so inspect the directory before explicitly retrying. The client does not play, convert, repair, or automatically upload the output.
@@ -53,11 +54,11 @@ The request contains the fixed authored reference, the caller's explicit model/v
 If you obtained that file and authorize a separate transcription request, choose a publicly documented transcription model as described in the [public transcription helper](../public-transcription/README.md). For optional exact-byte lineage, manually copy the SHA-256 reported by the earlier synthesis result into EXPECTED_WAV_SHA256; do not substitute a new hash of a later selected file. First validate locally, then explicitly send if authorized. Run from this same directory using your chosen public transcription model:
 
 ~~~sh
-python ../public-transcription/transcribe.py ./new-example.wav --model "$TRANSCRIPTION_MODEL" --language en-IN --expected-wav-sha256 "$EXPECTED_WAV_SHA256"
-python ../public-transcription/transcribe.py ./new-example.wav --model "$TRANSCRIPTION_MODEL" --language en-IN --expected-wav-sha256 "$EXPECTED_WAV_SHA256" --send
+python ../public-transcription/transcribe.py "$handoff_dir/new-example.wav" --model "$TRANSCRIPTION_MODEL" --language en-IN --expected-wav-sha256 "$EXPECTED_WAV_SHA256"
+python ../public-transcription/transcribe.py "$handoff_dir/new-example.wav" --model "$TRANSCRIPTION_MODEL" --language en-IN --expected-wav-sha256 "$EXPECTED_WAV_SHA256" --send
 ~~~
 
-The optional digest pin checks the exact validated captured bytes before credential access and refuses a mismatch; omitting it retains the original selected-file behavior. It is not automatic chaining, a proof of earlier authenticity, or a new send authorization. Manually compare the returned written text to clock-a in the browser lab. This is not an automated evaluation or a claim that the synthesized audio or recognition preserved meaning. The advisory tool above is limited to existing authored candidate variants, not an automatic judge of the returned transcript. Neither helper changes the public UI, local fixture labels, or source files. No playback or generated audio is distributed with this source.
+The optional digest pin checks the exact validated captured bytes before credential access and refuses a mismatch; omitting it retains the original selected-file behavior. It is not automatic chaining, a proof of earlier authenticity, or a new send authorization. Keep the WAV outside the verified source if you retain it. Manually compare the returned written text to clock-a in the browser lab. This is not an automated evaluation or a claim that the synthesized audio or recognition preserved meaning. The advisory tool above is limited to existing authored candidate variants, not an automatic judge of the returned transcript. Neither helper changes the public UI, local fixture labels, or source files. No playback or generated audio is distributed with this source.
 
 ## Safeguards and testing
 
@@ -72,4 +73,4 @@ The optional digest pin checks the exact validated captured bytes before credent
 python -m unittest discover -s tests -v
 ~~~
 
-The historical QA.json retains its earlier README digest and original fixture-tool receipt; this documentation update only describes the transcription client’s separate optional pin. Current source verification uses the exact current manifests. This source is a fixed synthetic workflow illustration, not measured speech or model performance evidence. No live request, private model configuration, audio playback, or automatic adjudication result is bundled.
+The historical QA.json retains its earlier README digest and original fixture-tool receipt; the current documentation describes the external output location and the transcription client’s separate optional pin. Current source verification uses the exact current manifests. This source is a fixed synthetic workflow illustration, not measured speech or model performance evidence. No live request, private model configuration, audio playback, or automatic adjudication result is bundled.
