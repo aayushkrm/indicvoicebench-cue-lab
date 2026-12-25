@@ -33,6 +33,16 @@ ac13879cf9bc59796457eb3c7443f7b41b754734e68296ca49496cb89bb50929  currency-lab/r
 c2febb3ccd6958b1643c32e2df1f3aed6dc3278fdb89f864d6489d17c539a97a  currency-lab/test_inr_comparator.py
 5b729a136e3515630b680abacad659e9f9a29260c7235bf0dfca38fe731df816  currency-lab/test_local_io.py
 64c9557d1b3046a7ca43caccc01ee3f905bd09487e689c017488c0a167c0e4fd  currency-lab/test_reviewer_regression.py
+ce2858593bddcb5951c9c22ab99807b7dfd733d96e6d75d785c422c064553ba3  currency-words/MANIFEST.sha256
+908d02850248043772d8e2e3a011bcad9a439d49f940bdfc08997bf00553a9fc  currency-words/POLICY.md
+39ef1fe451f503ae0dbd5a54237c6c170f0b7ab7e294d6361c6b3836a8e95734  currency-words/QA.json
+970e49178751587bbcb3bb5f863c35bfab71852cf60b3f0a0db5fd422cbabc1c  currency-words/README.md
+b9728699740a40df121c0b50b15e305ea5bd2c16c2c7a9323be3e93f110de629  currency-words/development-controls.json
+6cfba7405fd7b28591ad92d89cef265e2af68a6f5f5fba5716cb4c5290f391b8  currency-words/evaluate_words.py
+6466f7608b2d525183c965fbf6db21d764e09932a19919ceaa3a3dc49fceab5b  currency-words/inr_words.py
+270385a1a870a0bc56d2018a4baee4fe14e8633bf8a38c852ba4c42a9884b733  currency-words/reference/inr_comparator.py
+d1bc9b89b417b81c0982de4058f9a5c985ffd9754e14cbee4060541f6ce16989  currency-words/reviewer-controls.json
+64a1882d81da3eaa9c8250541d5f2f5e782fa76f8eb4b7efd4c49dfbac98fe45  currency-words/test_words.py
 03258460739c45763039a79f8a4af22259a16589aa35047f7be818d2d89714fe  data/examples.json
 67173765d3212e0884b7348c11dee1d835ad07d73bca6730f5e305048d652e5b  docs/METHODOLOGY.md
 651eeffecdf86e9e9bf363cd7961903941c6b5385e88faaadfb793b6491f899c  index.html
@@ -69,9 +79,9 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = 'b833ee86b02e45837611304c6ecb9a292023369648d0f8a0255f3aae3f236a22'
+PINNED['tests/test_verify_release.py'] = '14138c027263041262bbac1134c55a37369df80d259f0f04f304f37ca3a4db71'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
-NESTED = ('currency-lab', 'listener-audit', 'public-fixture-tools', 'public-transcription')
+NESTED = ('currency-lab', 'currency-words', 'listener-audit', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
 MANIFESTS = frozenset({ROOT_MANIFEST, *(p + '/' + ROOT_MANIFEST for p in NESTED)})
 SHA_RE = re.compile(r'[0-9a-f]{64}', re.ASCII)
@@ -91,6 +101,7 @@ SUITES = (
     ('typed-field-properties', 'node', '.', ('tests/test_properties.cjs',), 'properties', 66920, 'generated time/code state cases'),
     ('build-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_build.py', '-q'), 'unittest', 3, 'local build and CSP regression methods'),
     ('inr-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-lab', '-p', 'test_*.py', '-q'), 'unittest', 54, 'constructed INR policy and local-I/O methods'),
+    ('inr-word-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-words', '-p', 'test_*.py', '-q'), 'unittest', 12, 'constructed INR word grammar and visible regression methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 28, 'mock transcription and local-input methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 38, 'mock fixture helpers and local-output methods'),
     ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 19, 'unfilled template and artificial structure methods'),

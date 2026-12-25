@@ -21,7 +21,7 @@ From a trusted copy of this exact source on a POSIX system with Python 3.10+ and
 python -I -S -B tools/verify_release.py
 ~~~
 
-The [release verifier](docs/RELEASE_VERIFICATION.md) checks the explicitly curated file inventory, root and four nested checksums, reviewed payload pins and deterministic build. It runs the fixed offline suites in a private temporary copy, reports separate constructed/test-method scopes, and does not run browser checks or live API calls. Its consistency checks are not a signature, security audit, model evaluation or proof of publication approval.
+The [release verifier](docs/RELEASE_VERIFICATION.md) checks the explicitly curated file inventory, root and five nested checksums, reviewed payload pins and deterministic build. It runs the fixed offline suites in a private temporary copy, reports separate constructed/test-method scopes, and does not run browser checks or live API calls. Its consistency checks are not a signature, security audit, model evaluation or proof of publication approval.
 
 ## Method and limitations
 
@@ -58,3 +58,8 @@ The browser’s Workflow navigation presents a local, interactive walkthrough wi
 ## Optional typed INR written-field lab
 
 The separate [currency lab](currency-lab/README.md) extends the written-field idea with a narrow, exact Indian-rupee comparator in three fixed invented contexts. It compares integer paise from supported explicit currency notation, grouping and digit scripts, or abstains when the written form or context falls outside the policy. It includes local constructed arithmetic and fictional policy-control regression tests; no financial advice, exchange-rate calculations, speech/model results, credentials or external requests. The browser demo is unchanged.
+
+
+## Optional INR number-word lab
+
+The separate [number-word lab](currency-words/README.md) compares supported fully spelled Indian-rupee amounts, including lakh/crore and exact paise, under the same fixed invented contexts. Select a word/word comparison or an explicit numeric-reference/word bridge to the unchanged numeric parser. Unsupported notation stays unresolved; never guess a partial amount or switch modes. Its constructed development and separately authored visible reviewer regression sets are written-field policy checks, not speech, model or language-coverage results. No provider call or browser change.

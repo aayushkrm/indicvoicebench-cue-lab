@@ -1,0 +1,726 @@
+{
+  "schema": "ivb-inr-word-constructed-controls/1",
+  "status": "VISIBLE_CONSTRUCTED_REVIEWER_REGRESSION",
+  "controls": [
+    {
+      "id": "R001",
+      "family": "hyphen alternation",
+      "mode": "words",
+      "reference": "The ticket price is sixty-four Indian rupees and thirty-two paise.",
+      "candidate": "The ticket price is sixty four Indian rupees and thirty two paise.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 6432,
+      "expected_candidate_paise": 6432
+    },
+    {
+      "id": "R002",
+      "family": "hundred conjunction and explicit zero",
+      "mode": "words",
+      "reference": "The deposit amount is eight hundred and sixty-five Indian rupees.",
+      "candidate": "The deposit amount is eight hundred sixty five Indian rupees and zero paise.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 86500,
+      "expected_candidate_paise": 86500
+    },
+    {
+      "id": "R003",
+      "family": "conjunction after higher scale",
+      "mode": "words",
+      "reference": "The booking fee is four thousand and thirteen Indian rupees.",
+      "candidate": "The booking fee is four thousand thirteen Indian rupees.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 401300,
+      "expected_candidate_paise": 401300
+    },
+    {
+      "id": "R004",
+      "family": "terminal plural crore",
+      "mode": "words",
+      "reference": "The ticket price is thirty-seven crores Indian rupees.",
+      "candidate": "The ticket price is thirty seven crore Indian rupees.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 37000000000,
+      "expected_candidate_paise": 37000000000
+    },
+    {
+      "id": "R005",
+      "family": "terminal plural after crore",
+      "mode": "words",
+      "reference": "The deposit amount is six crore seventy-eight lakhs Indian rupees.",
+      "candidate": "The deposit amount is six crore seventy eight lakh Indian rupees.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 6780000000,
+      "expected_candidate_paise": 6780000000
+    },
+    {
+      "id": "R006",
+      "family": "zero whole singular minor",
+      "mode": "words",
+      "reference": "The booking fee is zero Indian rupees and one paisa.",
+      "candidate": "The booking fee is zero Indian rupees and one paisa.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 1,
+      "expected_candidate_paise": 1
+    },
+    {
+      "id": "R007",
+      "family": "singular whole explicit zero",
+      "mode": "words",
+      "reference": "The ticket price is one Indian rupee and zero paise.",
+      "candidate": "The ticket price is one Indian rupee.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 100,
+      "expected_candidate_paise": 100
+    },
+    {
+      "id": "R008",
+      "family": "all Indian place groups",
+      "mode": "words",
+      "reference": "The deposit amount is twenty-three crore forty-five lakh sixty-seven thousand eight hundred and ninety-nine Indian rupees and seven paise.",
+      "candidate": "The deposit amount is twenty three crore forty five lakh sixty seven thousand eight hundred ninety nine Indian rupees and seven paise.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 23456789907,
+      "expected_candidate_paise": 23456789907
+    },
+    {
+      "id": "R009",
+      "family": "sparse groups and round tens",
+      "mode": "words",
+      "reference": "The booking fee is two lakh nine thousand and ninety Indian rupees and twelve paise.",
+      "candidate": "The booking fee is two lakh nine thousand ninety Indian rupees and twelve paise.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 20909012,
+      "expected_candidate_paise": 20909012
+    },
+    {
+      "id": "R010",
+      "family": "Devanagari numeric reference",
+      "mode": "numeric_reference_to_words",
+      "reference": "The ticket price is \u20b9\u096d\u096e.\u096c.",
+      "candidate": "The ticket price is seventy-eight Indian rupees and sixty paise.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 7860,
+      "expected_candidate_paise": 7860
+    },
+    {
+      "id": "R011",
+      "family": "Indian grouping and narrow NBSP",
+      "mode": "numeric_reference_to_words",
+      "reference": "The deposit amount is INR\u202f4,25,601.09.",
+      "candidate": "The deposit amount is four lakh twenty-five thousand six hundred and one Indian rupees and nine paise.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 42560109,
+      "expected_candidate_paise": 42560109
+    },
+    {
+      "id": "R012",
+      "family": "Western grouped reference",
+      "mode": "numeric_reference_to_words",
+      "reference": "The booking fee is 12,345,678.04 INR.",
+      "candidate": "The booking fee is one crore twenty-three lakh forty-five thousand six hundred seventy-eight Indian rupees and four paise.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 1234567804,
+      "expected_candidate_paise": 1234567804
+    },
+    {
+      "id": "R013",
+      "family": "old numeric agreement deliberately unchanged",
+      "mode": "numeric_reference_to_words",
+      "reference": "The ticket price is 0 Indian rupee and 01 paise.",
+      "candidate": "The ticket price is zero Indian rupees and one paisa.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 1,
+      "expected_candidate_paise": 1
+    },
+    {
+      "id": "R014",
+      "family": "NBSP numeric reference",
+      "mode": "numeric_reference_to_words",
+      "reference": "The deposit amount is \u20b9\u00a01.00.",
+      "candidate": "The deposit amount is one Indian rupee and zero paise.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 100,
+      "expected_candidate_paise": 100
+    },
+    {
+      "id": "R015",
+      "family": "largest bounded whole and minor",
+      "mode": "numeric_reference_to_words",
+      "reference": "The booking fee is 999999999.99 INR.",
+      "candidate": "The booking fee is ninety-nine crore ninety-nine lakh ninety-nine thousand nine hundred ninety-nine Indian rupees and ninety-nine paise.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 99999999999,
+      "expected_candidate_paise": 99999999999
+    },
+    {
+      "id": "R016",
+      "family": "exact zero",
+      "mode": "numeric_reference_to_words",
+      "reference": "The ticket price is \u20b90.",
+      "candidate": "The ticket price is zero Indian rupees.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 0,
+      "expected_candidate_paise": 0
+    },
+    {
+      "id": "R017",
+      "family": "one-digit fractional reference",
+      "mode": "numeric_reference_to_words",
+      "reference": "The deposit amount is \u20b9 500007.2.",
+      "candidate": "The deposit amount is five lakh and seven Indian rupees and twenty paise.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 50000720,
+      "expected_candidate_paise": 50000720
+    },
+    {
+      "id": "R018",
+      "family": "Devanagari components and old agreement",
+      "mode": "numeric_reference_to_words",
+      "reference": "The booking fee is \u0967\u096d Indian rupees and \u0966\u096e paisa.",
+      "candidate": "The booking fee is seventeen Indian rupees and eight paise.",
+      "expected": "ACCEPT",
+      "expected_reference_paise": 1708,
+      "expected_candidate_paise": 1708
+    },
+    {
+      "id": "R019",
+      "family": "minor digit magnitude",
+      "mode": "words",
+      "reference": "The ticket price is seventy-three Indian rupees and six paise.",
+      "candidate": "The ticket price is seventy-three Indian rupees and sixteen paise.",
+      "expected": "REJECT",
+      "expected_reference_paise": 7306,
+      "expected_candidate_paise": 7316
+    },
+    {
+      "id": "R020",
+      "family": "no rounding across units",
+      "mode": "words",
+      "reference": "The deposit amount is one Indian rupee and ninety-nine paise.",
+      "candidate": "The deposit amount is two Indian rupees.",
+      "expected": "REJECT",
+      "expected_reference_paise": 199,
+      "expected_candidate_paise": 200
+    },
+    {
+      "id": "R021",
+      "family": "tens reversal",
+      "mode": "words",
+      "reference": "The booking fee is twenty-one Indian rupees.",
+      "candidate": "The booking fee is twelve Indian rupees.",
+      "expected": "REJECT",
+      "expected_reference_paise": 2100,
+      "expected_candidate_paise": 1200
+    },
+    {
+      "id": "R022",
+      "family": "lakh crore magnitude",
+      "mode": "words",
+      "reference": "The ticket price is seven lakh Indian rupees.",
+      "candidate": "The ticket price is seven crore Indian rupees.",
+      "expected": "REJECT",
+      "expected_reference_paise": 70000000,
+      "expected_candidate_paise": 7000000000
+    },
+    {
+      "id": "R023",
+      "family": "hundred versus tens",
+      "mode": "words",
+      "reference": "The deposit amount is eighty-five thousand nine hundred Indian rupees.",
+      "candidate": "The deposit amount is eighty-five thousand ninety Indian rupees.",
+      "expected": "REJECT",
+      "expected_reference_paise": 8590000,
+      "expected_candidate_paise": 8509000
+    },
+    {
+      "id": "R024",
+      "family": "terminal plural still exact",
+      "mode": "words",
+      "reference": "The booking fee is nine crores Indian rupees.",
+      "candidate": "The booking fee is nine lakh Indian rupees.",
+      "expected": "REJECT",
+      "expected_reference_paise": 9000000000,
+      "expected_candidate_paise": 90000000
+    },
+    {
+      "id": "R025",
+      "family": "zero and nonzero minor",
+      "mode": "words",
+      "reference": "The ticket price is zero Indian rupees.",
+      "candidate": "The ticket price is zero Indian rupees and ninety-eight paise.",
+      "expected": "REJECT",
+      "expected_reference_paise": 0,
+      "expected_candidate_paise": 98
+    },
+    {
+      "id": "R026",
+      "family": "teens versus round tens",
+      "mode": "words",
+      "reference": "The deposit amount is three thousand and nineteen Indian rupees and one paisa.",
+      "candidate": "The deposit amount is three thousand and ninety Indian rupees and one paisa.",
+      "expected": "REJECT",
+      "expected_reference_paise": 301901,
+      "expected_candidate_paise": 309001
+    },
+    {
+      "id": "R027",
+      "family": "units in full scale amount",
+      "mode": "words",
+      "reference": "The booking fee is four crore five lakh six thousand seven hundred and eight Indian rupees.",
+      "candidate": "The booking fee is four crore five lakh six thousand seven hundred and nine Indian rupees.",
+      "expected": "REJECT",
+      "expected_reference_paise": 4050670800,
+      "expected_candidate_paise": 4050670900
+    },
+    {
+      "id": "R028",
+      "family": "minor transposition",
+      "mode": "numeric_reference_to_words",
+      "reference": "The ticket price is INR 601.25.",
+      "candidate": "The ticket price is six hundred and one Indian rupees and fifty-two paise.",
+      "expected": "REJECT",
+      "expected_reference_paise": 60125,
+      "expected_candidate_paise": 60152
+    },
+    {
+      "id": "R029",
+      "family": "Devanagari leading minor zero",
+      "mode": "numeric_reference_to_words",
+      "reference": "The deposit amount is \u20b9\u096f\u096f\u096f.\u0966\u0967.",
+      "candidate": "The deposit amount is nine hundred and ninety-nine Indian rupees and ten paise.",
+      "expected": "REJECT",
+      "expected_reference_paise": 99901,
+      "expected_candidate_paise": 99910
+    },
+    {
+      "id": "R030",
+      "family": "tens versus units minor",
+      "mode": "numeric_reference_to_words",
+      "reference": "The booking fee is 78,90,123.40 INR.",
+      "candidate": "The booking fee is seventy-eight lakh ninety thousand one hundred twenty-three Indian rupees and four paise.",
+      "expected": "REJECT",
+      "expected_reference_paise": 789012340,
+      "expected_candidate_paise": 789012304
+    },
+    {
+      "id": "R031",
+      "family": "old numeric agreement unchanged",
+      "mode": "numeric_reference_to_words",
+      "reference": "The ticket price is 18 Indian rupee and 0 paisa.",
+      "candidate": "The ticket price is eighty Indian rupees.",
+      "expected": "REJECT",
+      "expected_reference_paise": 1800,
+      "expected_candidate_paise": 8000
+    },
+    {
+      "id": "R032",
+      "family": "minor boundary",
+      "mode": "numeric_reference_to_words",
+      "reference": "The deposit amount is \u20b9 0.99.",
+      "candidate": "The deposit amount is one Indian rupee.",
+      "expected": "REJECT",
+      "expected_reference_paise": 99,
+      "expected_candidate_paise": 100
+    },
+    {
+      "id": "R033",
+      "family": "higher scale magnitude",
+      "mode": "numeric_reference_to_words",
+      "reference": "The booking fee is INR\u00a010000000.",
+      "candidate": "The booking fee is one lakh Indian rupees.",
+      "expected": "REJECT",
+      "expected_reference_paise": 1000000000,
+      "expected_candidate_paise": 10000000
+    },
+    {
+      "id": "R034",
+      "family": "minor value difference",
+      "mode": "numeric_reference_to_words",
+      "reference": "The ticket price is \u20b9 41,002.03.",
+      "candidate": "The ticket price is forty-one thousand and two Indian rupees and thirty paise.",
+      "expected": "REJECT",
+      "expected_reference_paise": 4100203,
+      "expected_candidate_paise": 4100230
+    },
+    {
+      "id": "R035",
+      "family": "grouped amount same whole different minor",
+      "mode": "numeric_reference_to_words",
+      "reference": "The deposit amount is \u20b9 1,23,45,678.90.",
+      "candidate": "The deposit amount is one crore twenty-three lakh forty-five thousand six hundred seventy-eight Indian rupees and nine paise.",
+      "expected": "REJECT",
+      "expected_reference_paise": 1234567890,
+      "expected_candidate_paise": 1234567809
+    },
+    {
+      "id": "R036",
+      "family": "maximum adjacent minor",
+      "mode": "numeric_reference_to_words",
+      "reference": "The booking fee is \u20b9 999999999.98.",
+      "candidate": "The booking fee is ninety-nine crore ninety-nine lakh ninety-nine thousand nine hundred and ninety-nine Indian rupees and ninety-nine paise.",
+      "expected": "REJECT",
+      "expected_reference_paise": 99999999998,
+      "expected_candidate_paise": 99999999999
+    },
+    {
+      "id": "R037",
+      "family": "missing Indian marker",
+      "mode": "words",
+      "reference": "The ticket price is forty-two Indian rupees.",
+      "candidate": "The ticket price is forty-two rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 4200,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R038",
+      "family": "wrong singular whole",
+      "mode": "words",
+      "reference": "The deposit amount is one Indian rupee.",
+      "candidate": "The deposit amount is one Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 100,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R039",
+      "family": "wrong singular minor",
+      "mode": "words",
+      "reference": "The booking fee is zero Indian rupees and one paisa.",
+      "candidate": "The booking fee is zero Indian rupees and one paise.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 1,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R040",
+      "family": "zero plural whole",
+      "mode": "words",
+      "reference": "The ticket price is zero Indian rupees.",
+      "candidate": "The ticket price is zero Indian rupee.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 0,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R041",
+      "family": "zero plural minor",
+      "mode": "words",
+      "reference": "The deposit amount is five Indian rupees.",
+      "candidate": "The deposit amount is five Indian rupees and zero paisa.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 500,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R042",
+      "family": "minor no carry",
+      "mode": "words",
+      "reference": "The booking fee is six Indian rupees and ninety-nine paise.",
+      "candidate": "The booking fee is six Indian rupees and one hundred paise.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 699,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R043",
+      "family": "decimal words excluded",
+      "mode": "words",
+      "reference": "The ticket price is thirty Indian rupees and fifty paise.",
+      "candidate": "The ticket price is thirty point five Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 3050,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R044",
+      "family": "approximation",
+      "mode": "words",
+      "reference": "The deposit amount is fourteen Indian rupees.",
+      "candidate": "The deposit amount is about fourteen Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 1400,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R045",
+      "family": "zero residual forbidden",
+      "mode": "words",
+      "reference": "The booking fee is one hundred and seven Indian rupees.",
+      "candidate": "The booking fee is one hundred and zero Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 10700,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R046",
+      "family": "noncanonical coefficient",
+      "mode": "words",
+      "reference": "The ticket price is one lakh Indian rupees.",
+      "candidate": "The ticket price is one hundred thousand Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 10000000,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R047",
+      "family": "nonterminal plural scale",
+      "mode": "words",
+      "reference": "The deposit amount is four crore three lakh Indian rupees.",
+      "candidate": "The deposit amount is four crores three lakh Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 4030000000,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R048",
+      "family": "nonterminal plural lakh",
+      "mode": "words",
+      "reference": "The booking fee is two lakh six thousand Indian rupees.",
+      "candidate": "The booking fee is two lakhs six thousand Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 20600000,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R049",
+      "family": "single coefficient plural scale",
+      "mode": "words",
+      "reference": "The ticket price is one crore Indian rupees.",
+      "candidate": "The ticket price is one crores Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 1000000000,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R050",
+      "family": "thousands plural forbidden",
+      "mode": "words",
+      "reference": "The deposit amount is five thousand Indian rupees.",
+      "candidate": "The deposit amount is five thousands Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 500000,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R051",
+      "family": "ascending scale",
+      "mode": "words",
+      "reference": "The booking fee is six lakh one thousand Indian rupees.",
+      "candidate": "The booking fee is one thousand six lakh Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 60100000,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R052",
+      "family": "and before scale",
+      "mode": "words",
+      "reference": "The ticket price is five crore and ten Indian rupees.",
+      "candidate": "The ticket price is five crore and ten lakh Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 5000001000,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R053",
+      "family": "scale and hundred forbidden",
+      "mode": "words",
+      "reference": "The deposit amount is twenty thousand one hundred Indian rupees.",
+      "candidate": "The deposit amount is twenty thousand and one hundred Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 2010000,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R054",
+      "family": "scale zero residual",
+      "mode": "words",
+      "reference": "The booking fee is one lakh and three Indian rupees.",
+      "candidate": "The booking fee is one lakh and zero Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 10000300,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R055",
+      "family": "double hyphen",
+      "mode": "words",
+      "reference": "The ticket price is ninety-one Indian rupees.",
+      "candidate": "The ticket price is ninety--one Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 9100,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R056",
+      "family": "Unicode dash",
+      "mode": "words",
+      "reference": "The deposit amount is eighty-six Indian rupees.",
+      "candidate": "The deposit amount is eighty\u2013six Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 8600,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R057",
+      "family": "nonstandard spelling",
+      "mode": "words",
+      "reference": "The booking fee is forty-nine Indian rupees.",
+      "candidate": "The booking fee is fourty-nine Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 4900,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R058",
+      "family": "NBSP word side",
+      "mode": "words",
+      "reference": "The ticket price is twenty-four Indian rupees.",
+      "candidate": "The ticket price is twenty four\u00a0Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 2400,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R059",
+      "family": "exact word case",
+      "mode": "words",
+      "reference": "The deposit amount is seven Indian rupees.",
+      "candidate": "The deposit amount is Seven Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 700,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R060",
+      "family": "case of named currency",
+      "mode": "words",
+      "reference": "The booking fee is fifteen Indian rupees.",
+      "candidate": "The booking fee is fifteen indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 1500,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R061",
+      "family": "different fixed contexts",
+      "mode": "words",
+      "reference": "The ticket price is thirteen Indian rupees.",
+      "candidate": "The deposit amount is thirteen Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 1300,
+      "expected_candidate_paise": 1300
+    },
+    {
+      "id": "R062",
+      "family": "unsupported reference not repaired",
+      "mode": "words",
+      "reference": "The deposit amount is minus one Indian rupee.",
+      "candidate": "The deposit amount is one Indian rupee.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": null,
+      "expected_candidate_paise": 100
+    },
+    {
+      "id": "R063",
+      "family": "negated context",
+      "mode": "words",
+      "reference": "The booking fee is eighty-five Indian rupees.",
+      "candidate": "The booking fee is not eighty-five Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 8500,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R064",
+      "family": "mixed numeric candidate",
+      "mode": "numeric_reference_to_words",
+      "reference": "The ticket price is \u20b9 765.21.",
+      "candidate": "The ticket price is seven hundred sixty-five Indian rupees and 21 paise.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 76521,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R065",
+      "family": "numeric candidate no fallback",
+      "mode": "numeric_reference_to_words",
+      "reference": "The deposit amount is \u20b9 2,34,567.",
+      "candidate": "The deposit amount is \u20b9 2,34,567.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 23456700,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R066",
+      "family": "numeric reference marker invalid",
+      "mode": "numeric_reference_to_words",
+      "reference": "The booking fee is Rs. 29.",
+      "candidate": "The booking fee is twenty-nine Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": null,
+      "expected_candidate_paise": 2900
+    },
+    {
+      "id": "R067",
+      "family": "malformed reference grouping",
+      "mode": "numeric_reference_to_words",
+      "reference": "The ticket price is \u20b9 1,234,56.",
+      "candidate": "The ticket price is one lakh twenty-three thousand four hundred fifty-six Indian rupees.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": null,
+      "expected_candidate_paise": 12345600
+    },
+    {
+      "id": "R068",
+      "family": "mixed reference digits",
+      "mode": "numeric_reference_to_words",
+      "reference": "The deposit amount is \u20b9 \u0967\u0968.3.",
+      "candidate": "The deposit amount is twelve Indian rupees and thirty paise.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": null,
+      "expected_candidate_paise": 1230
+    },
+    {
+      "id": "R069",
+      "family": "leading-zero numeric reference",
+      "mode": "numeric_reference_to_words",
+      "reference": "The booking fee is \u20b9 01.00.",
+      "candidate": "The booking fee is one Indian rupee.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": null,
+      "expected_candidate_paise": 100
+    },
+    {
+      "id": "R070",
+      "family": "no paise-only candidate",
+      "mode": "numeric_reference_to_words",
+      "reference": "The ticket price is \u20b9 0.34.",
+      "candidate": "The ticket price is thirty-four paise.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 34,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R071",
+      "family": "overlong candidate no truncation",
+      "mode": "numeric_reference_to_words",
+      "reference": "The deposit amount is \u20b9 50.75.",
+      "candidate": "The deposit amount is fifty Indian rupees and seventy-five paise                                                                                                                                                                .",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 5075,
+      "expected_candidate_paise": null
+    },
+    {
+      "id": "R072",
+      "family": "exact fixed context capitalization",
+      "mode": "numeric_reference_to_words",
+      "reference": "The booking fee is \u20b9 13.4.",
+      "candidate": "the booking fee is thirteen Indian rupees and forty paise.",
+      "expected": "ABSTAIN",
+      "expected_reference_paise": 1340,
+      "expected_candidate_paise": null
+    }
+  ]
+}

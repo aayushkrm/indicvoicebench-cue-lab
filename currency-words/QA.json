@@ -1,0 +1,55 @@
+{
+  "actual_model_or_audio_data": false,
+  "browser_demo_changed": false,
+  "development": {
+    "abstain": 70,
+    "accept": 30,
+    "decision_labels_matched": 130,
+    "decisive": 60,
+    "discordances": 0,
+    "fixture_sha256": "b9728699740a40df121c0b50b15e305ea5bd2c16c2c7a9323be3e93f110de629",
+    "observed_incorrect_decisive": 0,
+    "pairs": 130,
+    "reject": 30,
+    "side_labels": 260,
+    "side_labels_matched": 260
+  },
+  "generated_grammar_scope": {
+    "both_formats_or_cap_and_paired_decisions_checked": true,
+    "final_component_format_cases": 4000,
+    "minor_component_format_cases": 200,
+    "scale_coefficient_format_residual_cases": 1485,
+    "seeded_composed_amount_pairs": 3000
+  },
+  "human_observations": 0,
+  "live_api_tested": false,
+  "numeric_source_sha256": "270385a1a870a0bc56d2018a4baee4fe14e8633bf8a38c852ba4c42a9884b733",
+  "python": "3.12.16",
+  "reviewer_visible_regression": {
+    "abstain": 36,
+    "accept": 18,
+    "decision_labels_matched": 72,
+    "decisive": 36,
+    "discordances": 0,
+    "fixture_sha256": "d1bc9b89b417b81c0982de4058f9a5c985ffd9754e14cbee4060541f6ce16989",
+    "fresh_blind_holdout": false,
+    "numeric_reference_words": {
+      "decisive": 18,
+      "pairs": 27
+    },
+    "observed_incorrect_decisive": 0,
+    "pairs": 72,
+    "reject": 18,
+    "side_labels": 144,
+    "side_labels_matched": 144,
+    "supported_word_trace_checks": 86,
+    "unsupported_word_null_trace_checks": 31,
+    "word_word": {
+      "decisive": 18,
+      "pairs": 45
+    }
+  },
+  "schema": "ivb-inr-word-constructed-qa/1",
+  "scope": "invented written policy controls and generated grammar/arithmetic regressions only; not measured speech, language coverage or model quality",
+  "unit_test_methods_passed": 12
+}
