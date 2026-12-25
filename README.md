@@ -93,12 +93,13 @@ Keep the output directory outside the verified source tree; without this setting
 
 ## Optional public API workflow
 
-The local browser Workflow illustrates, but does not invoke, these separate CLI tools:
+The local browser Workflow illustrates, but does not invoke, three separate opt-in CLI integrations with Sarvam's documented public APIs:
 
-- [Fixed-fixture tools](public-fixture-tools/README.md): list the six invented examples, explicitly opt in to synthesize one authored reference into a new local WAV, or ask the documented Decisions API for a **separate review-only advisory** on a fixed pair.
-- [Public transcription client](public-transcription/README.md): with separate explicit upload authorization, transcribe one authorized WAV meeting the narrow local input checks; manually compare returned written text with a fixed example.
+- **[Bulbul text-to-speech (TTS)](https://docs.sarvam.ai/api/api-guides-tutorials/models/bulbul)**: the [fixed-fixture synthesis tool](public-fixture-tools/README.md) can request one authored reference as a new local WAV using the public [TTS REST API](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api).
+- **[Saaras speech-to-text (STT)](https://docs.sarvam.ai/api/api-guides-tutorials/models/saaras)**: with separate explicit upload authorization, the [transcription client](public-transcription/README.md) sends one authorized WAV meeting the narrow local checks to the public [STT REST API](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/rest-api). Compare the returned written text manually with a fixed example.
+- **[Sarvam Prism Decisions](https://docs.sarvam.ai/api/token-factory/models/sarvam-prism)**: the [fixed-fixture advisory tool](public-fixture-tools/README.md) requests a separate review-only advisory on one authored written pair through the public [Decisions API](https://docs.sarvam.ai/api/token-factory/decisions-api). It cannot override a deterministic decision.
 
-The advisory cannot override a deterministic decision. These integrations have mock-only request/response tests and local checks, not demonstrated live-service success. No fetched/synthesized model result is embedded; the browser itself requests no credentials or API access. An actual transcription remains recognition output, not proof of what was spoken or heard.
+Each optional CLI requires a caller-supplied public model identifier and explicit `--send` consent for a request. These integrations have mock-only request/response tests and local checks, not demonstrated live-service success. No model defaults or fetched/synthesized result are embedded, and the browser uses none of these APIs live or requests credentials. An actual transcription remains recognition output, not proof of what was spoken or heard.
 
 ## Method and future evidence
 
