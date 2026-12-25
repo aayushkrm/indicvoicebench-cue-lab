@@ -43,6 +43,10 @@ class ReleaseVerifierTests(unittest.TestCase):
 
     @staticmethod
     def fake_summary(suite):
+        if suite == 'python-identity':
+            return b'3.12.16 final 0 15.0.0\n'
+        if suite == 'node-identity':
+            return b'24.24.0 17.0\n'
         kind, count = v.SUITE_MAP[suite][4:6]
         if kind == 'build':
             return b'Standalone build verified.\n'
@@ -194,6 +198,13 @@ class ReleaseVerifierTests(unittest.TestCase):
     def test_fixed_commands_and_workdirs(self):
         runtimes={'python':'/example/local/python','node':'/example/local/node'}
         self.assertEqual(len(v.SUITES),11)
+        self.assertEqual(v.RUNTIME_PROBES,(
+            ('python-identity','python','.',('-I','-c',v.PY_IDENTITY)),
+            ('node-identity','node','.',('-p',v.NODE_IDENTITY))))
+        for probe,runtime,cwd,args in v.RUNTIME_PROBES:
+            cmd,p=v._fixed_command(probe,self.root,runtimes)
+            self.assertEqual(cmd,[runtimes[runtime],*(v.PY_FLAGS if runtime=='python' else ()),*args])
+            self.assertEqual(p,self.root/cwd)
         for task,runtime,cwd,args,_,_,_ in v.SUITES:
             cmd,p=v._fixed_command(task,self.root,runtimes)
             self.assertEqual(cmd,[runtimes[runtime],*(v.PY_FLAGS if runtime=='python' else ()),*args]); self.assertEqual(p,self.root/cwd)
@@ -217,15 +228,83 @@ class ReleaseVerifierTests(unittest.TestCase):
             return self.fake_summary(task)
         with patch.object(v,'_runtime_paths',return_value=runtime),patch.object(v,'_capture',side_effect=capture):
             report=v.verify_release(self.root,self.sha)
-        self.assertEqual(report['status'],'PASS');self.assertEqual([s[0] for s in seen],[s[0] for s in v.SUITES]);self.assertEqual(len(report['checks']),11)
+        self.assertEqual(report['status'],'PASS')
+        self.assertEqual([s[0] for s in seen],[p[0] for p in v.RUNTIME_PROBES]+[s[0] for s in v.SUITES])
+        self.assertEqual(len(report['checks']),11)
+        self.assertEqual(report['schema'],'cue-lab-offline-release-check/2')
+        self.assertEqual(report['runtime_identity'],{
+            'python':{'version':'3.12.16','releaselevel':'final','serial':0,'unicode':'15.0.0'},
+            'node':{'version':'24.24.0','unicode':'17.0'}})
         self.assertEqual(report['browser_runtime'],'NOT_TESTED');self.assertEqual(report['live_api'],'NOT_TESTED');self.assertTrue(report['external_manifest_digest_checked'])
         self.assertTrue(all(not p.exists() for _,p in seen))
 
     def test_unexpected_summary_stops_and_withholds_output(self):
         secret=b'FICTIONAL_SECRET_DO_NOT_ECHO'
-        with patch.object(v,'_runtime_paths',return_value={'python':'/example/python','node':'/example/node'}),patch.object(v,'_capture',return_value=secret) as capture:
+        with patch.object(v,'_runtime_paths',return_value={'python':'/example/python','node':'/example/node'}),patch.object(v,'_capture',side_effect=[self.fake_summary(p[0]) for p in v.RUNTIME_PROBES]+[secret]) as capture:
             report=v.verify_release(self.root)
-        self.assertEqual(capture.call_count,1); self.assertEqual(report['status'],'FAIL');self.assertEqual(report['failed_stage'],'standalone-build');self.assertNotIn(secret.decode(),json.dumps(report));self.assertEqual(report['checks'],[])
+        self.assertEqual(capture.call_count,3); self.assertEqual(report['status'],'FAIL');self.assertEqual(report['failed_stage'],'standalone-build');self.assertNotIn(secret.decode(),json.dumps(report));self.assertEqual(report['checks'],[])
+
+    def test_exact_runtime_identity_formats(self):
+        self.assertEqual(v._interpret_identity('python-identity',b'3.13.5 final 0 15.1.0\n'),
+                         {'version':'3.13.5','releaselevel':'final','serial':0,'unicode':'15.1.0'})
+        self.assertEqual(v._interpret_identity('python-identity',b'3.15.0 candidate 2 17.0.0\n'),
+                         {'version':'3.15.0','releaselevel':'candidate','serial':2,'unicode':'17.0.0'})
+        for raw,u in [(b'24.24.0 17.0\n','17.0'),(b'24.24.0 17.0.1\n','17.0.1')]:
+            self.assertEqual(v._interpret_identity('node-identity',raw),{'version':'24.24.0','unicode':u})
+
+    def test_runtime_identity_refuses_extra_raw_or_malformed_output(self):
+        py=b'3.12.16 final 0 15.0.0\n'; node=b'24.24.0 17.0\n'
+        for probe,valid in [('python-identity',py),('node-identity',node)]:
+            invalid=[b'',valid[:-1],valid+b'FICTIONAL_SECRET\n',b' '+valid,valid.replace(b'\n',b'\r\n'),
+                     valid.replace(b'.',b'..',1),valid.replace(b' ',b'  ',1),b'\xff'+valid,
+                     b'x'*(v.PROBE_OUTPUT_LIMIT+1),valid.decode(),bytearray(valid),
+                     b'/fictional/local/executable\n',valid.replace(b'0',b'00',1),
+                     valid.replace(b'.',b'.9999.',1)]
+            for raw in invalid:
+                with self.subTest(probe=probe,typ=type(raw)):
+                    self.refuse('unexpected-runtime-identity',v._interpret_identity,probe,raw)
+        for bad in (b'3.12.16 final 1 15.0.0\n',b'3.12.16 development 0 15.0.0\n',node):
+            self.refuse('unexpected-runtime-identity',v._interpret_identity,'python-identity',bad)
+        for bad in (b'24.24.0 undefined\n',b'24.24.0-pre 17.0\n',py):
+            self.refuse('unexpected-runtime-identity',v._interpret_identity,'node-identity',bad)
+        self.refuse('unapproved-suite',v._interpret_identity,'fictional-probe',py)
+
+    def test_malformed_identity_stops_before_suites_and_withholds_output(self):
+        bad=b'FICTIONAL_SECRET_AND_PATH'
+        runtime={'python':'/example/python','node':'/example/node'}
+        for stage,outputs,expected in [
+            ('python-identity',[bad],{'python':None,'node':None}),
+            ('node-identity',[self.fake_summary('python-identity'),bad],
+             {'python':{'version':'3.12.16','releaselevel':'final','serial':0,'unicode':'15.0.0'},'node':None})]:
+            with self.subTest(stage=stage),patch.object(v,'_runtime_paths',return_value=runtime),patch.object(v,'_capture',side_effect=outputs) as cap:
+                report=v.verify_release(self.root)
+            self.assertEqual((report['status'],report['failed_stage'],report['reason']),('FAIL',stage,'unexpected-runtime-identity'))
+            self.assertEqual(report['runtime_identity'],expected)
+            self.assertEqual(report['checks'],[])
+            self.assertEqual(cap.call_count,len(outputs));self.assertNotIn(bad.decode(),json.dumps(report))
+
+    def test_identity_probe_capture_uses_fixed_command_and_small_limits(self):
+        runtimes={'python':'/example/python','node':'/example/node'}
+        env={'HOME':'/example/home'};proc=Mock();proc.stdout.fileno.return_value=17;proc.wait.return_value=0
+        with patch.object(v.subprocess,'Popen',return_value=proc) as launch,patch.object(v.select,'select',return_value=([17],[],[])) as poll,patch.object(v.os,'read',side_effect=[self.fake_summary('python-identity'),b'']) as read,patch.object(v.time,'monotonic',return_value=100):
+            got=v._capture('python-identity',self.root,runtimes,env)
+        self.assertEqual(got,self.fake_summary('python-identity'))
+        launch.assert_called_once_with([runtimes['python'],*v.PY_FLAGS,'-I','-c',v.PY_IDENTITY],cwd=self.root,env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True,close_fds=True,shell=False)
+        self.assertEqual(v.PROBE_TIMEOUT_SECONDS,10);self.assertEqual(v.PROBE_OUTPUT_LIMIT,1024)
+        self.assertTrue(all(call.args[3]==10 for call in poll.call_args_list))
+        self.assertEqual(read.call_args_list[0].args,(17,1025))
+        proc.wait.assert_called_once_with(timeout=10)
+        proc.stdout.close.assert_called_once()
+
+    def test_identity_probe_timeout_and_output_cap_cleanup(self):
+        runtimes={'python':'/example/python','node':'/example/node'}
+        proc=Mock();proc.stdout.fileno.return_value=17
+        with patch.object(v.subprocess,'Popen',return_value=proc),patch.object(v.select,'select',return_value=([],[],[])),patch.object(v,'_kill_group') as kill:
+            self.refuse('process-timeout',v._capture,'node-identity',self.root,runtimes,{})
+            kill.assert_called_once_with(proc)
+        with patch.object(v.subprocess,'Popen',return_value=proc),patch.object(v.select,'select',return_value=([17],[],[])),patch.object(v.os,'read',return_value=b'x'*1025),patch.object(v,'_kill_group') as kill:
+            self.refuse('process-output-limit',v._capture,'node-identity',self.root,runtimes,{})
+            kill.assert_called_once_with(proc)
 
     def test_summary_cannot_pass_zero_skips_duplicate_or_noninteger(self):
         self.refuse('unexpected-suite-summary',v._interpret,'build-tests',b'Ran 0 tests in 0s\n\nOK\n')

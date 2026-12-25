@@ -15,13 +15,13 @@ You can also open **index.html** directly from a trusted local copy. All six bro
 
 ## Verify the release in one offline command
 
-From a trusted copy of this exact source on a POSIX system with Python 3.10+ and Node available, run:
+From a trusted copy of this exact source on a POSIX system with Python 3.10+ (syntax baseline) and a trusted installed stable Node, run:
 
 ~~~sh
 python -I -S -B tools/verify_release.py
 ~~~
 
-The [release verifier](docs/RELEASE_VERIFICATION.md) checks the explicitly curated file inventory, root and six nested checksums, reviewed payload pins and deterministic build. It runs the fixed offline suites in a private temporary copy, reports separate constructed/test-method scopes, and does not run browser checks or live API calls. Its consistency checks are not a signature, security audit, model evaluation or proof of publication approval.
+The [release verifier](docs/RELEASE_VERIFICATION.md) checks the explicitly curated file inventory, root and six nested checksums, reviewed payload pins and deterministic build. It runs the fixed offline suites in a private temporary copy, records runtime-reported Python/Node and Unicode database versions, reports separate constructed/test-method scopes, and does not run browser checks or live API calls. Numeric INR unsupported-side diagnostic traces can depend on the Python Unicode database; see the compatibility note in the verifier documentation. Its consistency checks are not a signature, security audit, model evaluation or proof of publication approval.
 
 ## Method and limitations
 

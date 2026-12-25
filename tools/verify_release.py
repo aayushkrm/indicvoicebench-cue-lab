@@ -88,7 +88,7 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = '636603e16bfbd46bbb565579b43f0ccbd1b6c5063f913dafce2a9abe3bada082'
+PINNED['tests/test_verify_release.py'] = '49a0280354c74c8b7e38843741c21929cd8fb9d0e83b6c4bbc61f85b3504a9c2'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('currency-lab', 'currency-words', 'hindi-clock', 'listener-audit', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -100,10 +100,28 @@ MAX_MANIFEST = 64 * 1024
 MAX_TOTAL = 8 * 1024 * 1024
 OUTPUT_LIMIT = 64 * 1024
 TIMEOUT_SECONDS = 90
+PROBE_TIMEOUT_SECONDS = 10
+PROBE_OUTPUT_LIMIT = 1024
 
 # No arguments, paths, executable names, model identifiers, or shell strings
 # supplied by a caller are admitted into this fixed execution plan.
 PY_FLAGS = ('-S', '-B', '-E', '-X', 'utf8')
+# Fixed, bounded identity probes use the same resolved interpreters and private
+# child environment as the checked suites. No caller code/flags or raw output.
+PY_IDENTITY = ("import sys,unicodedata; v=sys.version_info; "
+               "print(f'{v.major}.{v.minor}.{v.micro} {v.releaselevel} {v.serial} {unicodedata.unidata_version}')")
+NODE_IDENTITY = "process.versions.node + ' ' + process.versions.unicode"
+RUNTIME_PROBES = (
+    ('python-identity', 'python', '.', ('-I', '-c', PY_IDENTITY)),
+    ('node-identity', 'node', '.', ('-p', NODE_IDENTITY)),
+)
+PROBE_MAP = {row[0]: row for row in RUNTIME_PROBES}
+# Strict stable dotted Node version; Python prerelease level/serial are
+# separate fields. Accept numeric UCD versions only, no paths or free text.
+_VERSION = rb'(?:0|[1-9][0-9]{0,2})'
+_DOTTED3 = _VERSION + rb'\.' + _VERSION + rb'\.' + _VERSION
+_PY_ID_RE = re.compile(rb'(' + _DOTTED3 + rb') (alpha|beta|candidate|final) (' + _VERSION + rb') (' + _DOTTED3 + rb')\n')
+_NODE_ID_RE = re.compile(rb'(' + _DOTTED3 + rb') (' + _VERSION + rb'\.' + _VERSION + rb'(?:\.' + _VERSION + rb')?)\n')
 SUITES = (
     ('standalone-build', 'python', '.', ('tools/build.py', '--check'), 'build', 1, 'deterministic HTML byte equality'),
     ('typed-field-controls', 'node', '.', ('tests/test_demo.cjs',), 'demo', 40, 'authored state and parser-boundary checks'),
@@ -115,7 +133,7 @@ SUITES = (
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 28, 'mock transcription and local-input methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 38, 'mock fixture helpers and local-output methods'),
     ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 19, 'unfilled template and artificial structure methods'),
-    ('release-verifier-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_verify_release.py', '-q'), 'unittest', 37, 'local integrity and subprocess-boundary methods'),
+    ('release-verifier-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_verify_release.py', '-q'), 'unittest', 42, 'local integrity, runtime identity and subprocess-boundary methods'),
 )
 SUITE_MAP = {row[0]:row for row in SUITES}
 
@@ -373,9 +391,12 @@ def _kill_group(proc):
 
 
 def _fixed_command(suite_id: str, snapshot: Path, runtimes: dict[str, str]):
-    if suite_id not in SUITE_MAP:
+    if suite_id in PROBE_MAP:
+        _, runtime, cwd, args = PROBE_MAP[suite_id]
+    elif suite_id in SUITE_MAP:
+        _, runtime, cwd, args, _, _, _ = SUITE_MAP[suite_id]
+    else:
         raise Refusal('unapproved-suite')
-    _, runtime, cwd, args, _, _, _ = SUITE_MAP[suite_id]
     command = [runtimes[runtime], *(PY_FLAGS if runtime=='python' else ()), *args]
     return command, snapshot / cwd
 
@@ -388,7 +409,9 @@ def _capture(suite_id: str, snapshot: Path, runtimes: dict[str, str], env: dict[
                                 start_new_session=True, close_fds=True, shell=False)
     except OSError:
         raise Refusal('process-launch-failed') from None
-    deadline = time.monotonic() + TIMEOUT_SECONDS
+    probe = suite_id in PROBE_MAP
+    deadline = time.monotonic() + (PROBE_TIMEOUT_SECONDS if probe else TIMEOUT_SECONDS)
+    output_limit = PROBE_OUTPUT_LIMIT if probe else OUTPUT_LIMIT
     output = bytearray()
     try:
         if proc.stdout is None:
@@ -401,11 +424,11 @@ def _capture(suite_id: str, snapshot: Path, runtimes: dict[str, str], env: dict[
             readable, _, _ = select.select([fd], [], [], remaining)
             if not readable:
                 raise Refusal('process-timeout')
-            block = os.read(fd, min(8192, OUTPUT_LIMIT + 1 - len(output)))
+            block = os.read(fd, min(8192, output_limit + 1 - len(output)))
             if not block:
                 break
             output.extend(block)
-            if len(output) > OUTPUT_LIMIT:
+            if len(output) > output_limit:
                 raise Refusal('process-output-limit')
         remaining = deadline - time.monotonic()
         if remaining <= 0:
@@ -426,6 +449,28 @@ def _capture(suite_id: str, snapshot: Path, runtimes: dict[str, str], env: dict[
     finally:
         if proc.stdout is not None:
             proc.stdout.close()
+
+
+def _interpret_identity(probe_id: str, raw: bytes) -> dict:
+    # Do not emit child stdout, paths, arbitrary fields or untrusted strings.
+    # A report is runtime-reported identity, not executable authentication.
+    if probe_id not in PROBE_MAP:
+        raise Refusal('unapproved-suite')
+    if type(raw) is not bytes or len(raw) > PROBE_OUTPUT_LIMIT:
+        raise Refusal('unexpected-runtime-identity')
+    if probe_id == 'python-identity':
+        match = _PY_ID_RE.fullmatch(raw)
+        if match:
+            version, level, serial, ucd = (x.decode('ascii') for x in match.groups())
+            if level == 'final' and serial != '0':
+                raise Refusal('unexpected-runtime-identity')
+            return {'version':version, 'releaselevel':level, 'serial':int(serial), 'unicode':ucd}
+    elif probe_id == 'node-identity':
+        match = _NODE_ID_RE.fullmatch(raw)
+        if match:
+            version, ucd = (x.decode('ascii') for x in match.groups())
+            return {'version':version, 'unicode':ucd}
+    raise Refusal('unexpected-runtime-identity')
 
 
 def _interpret(suite_id: str, raw: bytes) -> dict:
@@ -470,8 +515,9 @@ def _interpret(suite_id: str, raw: bytes) -> dict:
 def verify_release(root: Path, expected_manifest: str | None = None) -> dict:
     stage = 'source-integrity'
     checks = []
-    report = {'schema':'cue-lab-offline-release-check/1','status':'FAIL','source_members':None,'manifests':None,
-              'manifest_sha256':None,'external_manifest_digest_checked':False,'checks':checks,
+    report = {'schema':'cue-lab-offline-release-check/2','status':'FAIL','source_members':None,'manifests':None,
+              'manifest_sha256':None,'external_manifest_digest_checked':False,
+              'runtime_identity':{'python':None, 'node':None},'checks':checks,
               'browser_runtime':'NOT_TESTED','live_api':'NOT_TESTED','human_observations':'NOT_TESTED',
               'scope':'offline source consistency and separate constructed checks; no publisher authentication, model/speech quality, security certification or disclosure approval'}
     try:
@@ -492,6 +538,10 @@ def verify_release(root: Path, expected_manifest: str | None = None) -> dict:
             if copied != files:
                 raise Refusal('snapshot-byte-mismatch')
             env = _child_env(work, runtimes)
+            for probe_id, runtime, _, _ in RUNTIME_PROBES:
+                stage = probe_id
+                report['runtime_identity'][runtime] = _interpret_identity(
+                    probe_id, _capture(probe_id, snapshot, runtimes, env))
             for suite in SUITES:
                 stage = suite[0]
                 checks.append(_interpret(stage, _capture(stage, snapshot, runtimes, env)))

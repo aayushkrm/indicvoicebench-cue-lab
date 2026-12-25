@@ -4,7 +4,7 @@ Use the exact source you intend to demonstrate from a trusted checkout or review
 
 ## Run
 
-From the repository root on a POSIX system with Python 3.10+ and Node installed and trusted, and a writable local temporary directory:
+From the repository root on a POSIX system with trusted installed Python 3.10+ (syntax baseline), a stable Node executable, and a writable local temporary directory:
 
 ```sh
 python -I -S -B tools/verify_release.py
@@ -24,7 +24,7 @@ The digest option checks the root manifest's exact bytes. An untrusted manifest 
 
 1. **Closed source inventory:** exactly 74 regular, single-link source files, with seven manifests including the root. Known directories are opened relative to pinned descriptors; files use no-follow/nonblocking reads, pre/post identity and size checks, a 1 MiB per-file cap (64 KiB per manifest), and an 8 MiB aggregate cap. Unexpected files/directories, omitted files, special types, links, duplicate/invalid/traversal manifest paths, missing manifest entries and any checksum discrepancy fail closed. No arbitrary filename or raw source contents are printed. The root `.git` name and `.gitignore` cache names (`__pycache__`, `*.pyc`, `.DS_Store`) are ignored by name at the permitted levels, without opening, reading, following links or copying them. Other unlisted entries, including local result files and `node_modules`, require a clean release checkout instead of scanning unrelated contents.
 2. **Root and nested checksums:** the root manifest lists all members except itself. Each nested manifest must list exactly its own subtree except itself, and each entry must match the bytes already checked by the root. The exact reviewed payload (70 files, including executable tests, both standalone HTTP-body helpers, nested manifests and the verifier regression file) is pinned in the verifier, preventing its replacement even if a root manifest is regenerated. The new root README/doc and the verifier itself are checked for consistency with the root manifest, not independently authenticated by their own code. For a new release, intentionally update and review the inventory, pins, manifests and suite contracts together rather than editing hashes to suppress unexpected failures.
-3. **Private temporary copy:** copy only those verified bytes into a new owner-only temporary checkout. Recheck exact bytes before launching tests. The original checkout is not the subprocess working directory; existing ignored caches and `.git` are not copied. The runner constructs a minimal environment from the selected executable directories and private temporary HOME/cache/TMP locations, rather than inheriting caller variables such as credentials, proxies, `PYTHONPATH`, `NODE_OPTIONS` or model settings. No shell, arbitrary command, interactive stdin, browser runner or optional live client command is used. The existing mock tests and local constructed tests run in their documented working directories. Each subprocess has a 90-second deadline, a 64 KiB combined capture limit, suppressed raw output and fixed expected summary; nonzero exit, missing/skipped test evidence, timeout and unexpected counts fail closed. Active failed process groups receive cleanup. The copy and original source are checked again after successful suites; the temporary directory is removed on normal completion or handled failure.
+3. **Private temporary copy:** copy only those verified bytes into a new owner-only temporary checkout. Recheck exact bytes before launching tests. The original checkout is not the subprocess working directory; existing ignored caches and `.git` are not copied. The runner constructs a minimal environment from the selected executable directories and private temporary HOME/cache/TMP locations, rather than inheriting caller variables such as credentials, proxies, `PYTHONPATH`, `NODE_OPTIONS` or model settings. No shell, arbitrary command, interactive stdin, browser runner or optional live client command is used. The existing mock tests and local constructed tests run in their documented working directories. Each fixed test/build subprocess has a 90-second deadline, a 64 KiB combined capture limit, suppressed raw output and fixed expected summary; nonzero exit, missing/skipped test evidence, timeout and unexpected counts fail closed. Before suites run, two fixed interpreter identity probes use the same resolved executables, private working directory and child environment, each with a 10-second capture deadline and 1 KiB output cap. Unexpected identity text fails closed before tests. Only the constrained version fields are returned; raw output, executable paths and arbitrary environment values are not emitted. Active failed process groups receive cleanup. The copy and original source are checked again after successful suites; the temporary directory is removed on normal completion or handled failure.
 
 ## Separate reported scopes
 
@@ -42,9 +42,33 @@ The JSON output preserves different units rather than pooling them into a score:
 | transcription-tests | 28 | Mock transport/input-boundary test methods |
 | fixture-tool-tests | 38 | Mock transport/output-boundary test methods |
 | listener-template-tests | 19 | Unfilled listener-template/artificial record structure methods |
-| release-verifier-tests | 37 | Invented local source/manifest and mocked subprocess boundary test methods |
+| release-verifier-tests | 42 | Invented local source/manifest, runtime identity and mocked subprocess boundary test methods |
 
 A PASS means all listed local steps returned the expected summaries and checksums matched. It does not mean every possible failure was tested. The verifier does not run the optional browser QA, live API clients or human observations: those remain `NOT_TESTED`. The existing browser report refers to its recorded HTML bytes, not a new browser session. The output includes a root manifest digest for comparison and whether an independent supplied digest was checked. It prints no raw child output or arbitrary paths; on failure, it returns nonzero with the fixed stage and reason. A source failure launches no suite. For a failing test, inspect the respective documented offline test from a trusted source manually; this gate intentionally does not echo unreviewed subprocess logs.
+
+## Runtime identity and diagnostic compatibility
+
+Receipt schema `cue-lab-offline-release-check/2` adds `runtime_identity` to the existing eleven distinct suite results. Python reports its numeric version, release level/serial and `unicodedata.unidata_version`; Node reports its numeric dotted version and `process.versions.unicode`. The probe accepts only constrained numeric versions and the enumerated Python release-level tokens (nonstandard or prerelease Node version strings are refused). An early failure can leave an identity null; a successful run includes both. Identity probes are not additional test counts or interpreter authentication.
+
+Locally checked combinations for this release were Python 3.12.16 (UCD 15.0.0) and Python 3.13.5 (UCD 15.1.0), each with Node 24.24.0 (Unicode 17.0). The 3.10+ syntax baseline and stable Node requirement are not a claim of testing every later runtime, platform or Unicode version. Retain the receipt when comparing runs.
+
+The unchanged numeric INR comparator uses its interpreter's `unicodedata.category` in the early C-category (disallowed code points) and N-category (unsupported numeric script) guards. A separate local synthetic comparison of all 1,114,112 Python code-point values, including surrogate values, found 627 C-membership changes between those two Unicode databases (622 Cn→Lo and 5 Cn→So) and no N-membership changes. In 56,430 constructed comparisons (all 627 changed code points × five valid authored notation types × six insertion locations × reference/candidate/both placements), both runtimes abstained; supported flags and minor-unit values matched. All full traces changed: the unsupported side's early `disallowed_codepoint` reason became `context_syntax` or `amount_notation_syntax`, with context/digit-script metadata also differing where known. Fifteen separate fixed controls had identical full traces. The result applies only to these tested constructions, not all strings or future databases. The old comparator, labels and policy are unchanged. A port using pinned Unicode 15.0 categories cannot infer full-trace equality against a newer database merely from matching decisions.
+
+To inspect one synthetic boundary locally, from the repository root run under each trusted installed Python version:
+
+~~~sh
+python -B - <<'PY'
+import sys, unicodedata
+sys.path.insert(0, "currency-lab")
+from inr_comparator import compare
+reference = "The ticket price is INR 42.01."
+candidate = "The ticket price is INR " + chr(0x2FFC) + "42.01."
+result = compare(reference, candidate)
+print(unicodedata.unidata_version, result["decision"], result["candidate"])
+PY
+~~~
+
+The example abstains on both of the tested versions but exposes the distinct unsupported trace. It is a written-field boundary illustration, not linguistic or speech evidence. The regular verifier records runtime identity and runs the existing constructed tests; it does not enumerate or compare multiple installed runtime databases automatically.
 
 ## Trust and limitations
 
