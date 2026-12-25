@@ -1,0 +1,71 @@
+{
+  "absent": "backup_code",
+  "page_dimensions_pt": [
+    595.2755737304688,
+    841.8897705078125
+  ],
+  "pdf_sha256": "812cfeb0bd62cd09d6eb43a7a7b044353e2b21f7cb7625f629c6fba9924a59ea",
+  "regions": {
+    "collection_date": {
+      "exact_value_text_box": [
+        0.47037,
+        0.371557,
+        0.616417,
+        0.399362
+      ],
+      "page_num": 1,
+      "predeclared_padded_value_region": [
+        0.450212,
+        0.357303,
+        0.636576,
+        0.413616
+      ]
+    },
+    "collection_time": {
+      "exact_value_text_box": [
+        0.47037,
+        0.444013,
+        0.543394,
+        0.471818
+      ],
+      "page_num": 1,
+      "predeclared_padded_value_region": [
+        0.450212,
+        0.429759,
+        0.563552,
+        0.486072
+      ]
+    },
+    "pickup_code": {
+      "exact_value_text_box": [
+        0.47037,
+        0.299101,
+        0.533884,
+        0.326906
+      ],
+      "page_num": 1,
+      "predeclared_padded_value_region": [
+        0.450212,
+        0.284847,
+        0.554043,
+        0.34116
+      ]
+    },
+    "service_fee": {
+      "exact_value_text_box": [
+        0.47037,
+        0.516469,
+        0.598939,
+        0.544274
+      ],
+      "page_num": 1,
+      "predeclared_padded_value_region": [
+        0.450212,
+        0.502215,
+        0.619098,
+        0.558528
+      ]
+    }
+  },
+  "scope": "pre-output independent source text layer locations, normalized top-left PDF page coordinates, 12pt padding for provider box variation; source boxes are not authoritative proof of text meaning. Use center/overlap with predeclared region according to prospective evaluator; not tuned to actual response."
+}

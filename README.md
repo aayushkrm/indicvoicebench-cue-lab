@@ -81,6 +81,8 @@ The first row resolves to 4,201 paise (**ACCEPT**). The second lacks the require
 
 These are narrow written contracts, not general-language, financial or speech validators. Unsupported notation/changed context abstains; no guessed mode, partial amount, conversion or automatic fallback. The batch interface is in memory, without arbitrary file paths, expected labels, credentials or network requests. See each module's policy and bounded-input rules.
 
+For a separate document-to-voice source boundary, [review one frozen synthetic pickup slip](document-source-review/README.md) before relying on structured Extract fields. It compares independently stipulated written values and source metadata with the original typed routes, refuses missing or uncertain evidence, and keeps caller-visible-only record review in a mandatory hold. It is an offline constructed tool, not a document extraction API integration or a verified provider result.
+
 ## Verify the release in one offline command
 
 From the repository root on a trusted POSIX system with Python 3.10+ (syntax baseline), a trusted installed stable Node and a writable local temporary directory:
@@ -123,6 +125,8 @@ The local browser Workflow illustrates, but does not invoke, three separate opt-
 - **[Sarvam Prism Decisions](https://docs.sarvam.ai/api/token-factory/models/sarvam-prism)**: the [fixed-fixture advisory tool](public-fixture-tools/README.md) requests a separate review-only advisory on one authored written pair through the public [Decisions API](https://docs.sarvam.ai/api/token-factory/decisions-api). It cannot override a deterministic decision.
 
 Outside that unchanged browser workflow, the [fixed Mayura translation preview](public-fixture-tools/TRANSLATION.md) lets a caller inspect one existing invented English identifier fixture with explicitly requested Hindi native or international numerals, optionally request a translation using exact public `mayura:v1`, and independently review one stipulated complete token using the local comparator. This is a separate opt-in CLI, not an observed provider result or working-language coverage.
+
+Also outside the unchanged browser workflow, the [optional Document AI Extract transport](public-fixture-tools/DOCUMENT-EXTRACT.md) supports independently authorized one-shot capture for one fixed invented document, with separately explicit status and result requests. Local hash and transport checks only; every captured result remains pending independent review. Mock-tested, not demonstrated live.
 
 The three browser-illustrated API CLIs require a caller-supplied public model identifier. Each sending CLI requires explicit `--send` consent for a single request. These integrations have mock-only request/response tests and local checks, not demonstrated live-service success. No model defaults or fetched/synthesized result are embedded, and the browser uses none of these APIs live or requests credentials. An actual transcription remains recognition output, not proof of what was spoken or heard.
 

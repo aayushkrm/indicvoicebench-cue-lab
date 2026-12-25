@@ -1,0 +1,103 @@
+{
+  "type": "extract",
+  "status": "completed",
+  "job_id": "constructed-mock-job",
+  "version": 1,
+  "usage": {
+    "pages_total": 1,
+    "pages_processed": 1,
+    "pages_succeeded": 1,
+    "pages_failed": 0
+  },
+  "result": {
+    "pickup_code": "0017",
+    "collection_date": "2027-01-08",
+    "collection_time": "21:46",
+    "service_fee": "INR 42.01",
+    "backup_code": null
+  },
+  "annotations": {
+    "collection_date": {
+      "confidence": 0.97,
+      "sources": [
+        {
+          "page_num": 1,
+          "document_id": "constructed-doc",
+          "filename": "synthetic-pickup-order.pdf",
+          "bbox_norm": [
+            0.47037,
+            0.371557,
+            0.616417,
+            0.399362
+          ]
+        }
+      ]
+    },
+    "collection_time": {
+      "confidence": 0.97,
+      "sources": [
+        {
+          "page_num": 1,
+          "document_id": "constructed-doc",
+          "filename": "synthetic-pickup-order.pdf",
+          "bbox_norm": [
+            0.47037,
+            0.444013,
+            0.543394,
+            0.471818
+          ]
+        }
+      ]
+    },
+    "pickup_code": {
+      "confidence": 0.97,
+      "sources": [
+        {
+          "page_num": 1,
+          "document_id": "constructed-doc",
+          "filename": "synthetic-pickup-order.pdf",
+          "bbox_norm": [
+            0.47037,
+            0.299101,
+            0.533884,
+            0.326906
+          ]
+        }
+      ]
+    },
+    "service_fee": {
+      "confidence": 0.97,
+      "sources": [
+        {
+          "page_num": 1,
+          "document_id": "constructed-doc",
+          "filename": "synthetic-pickup-order.pdf",
+          "bbox_norm": [
+            0.47037,
+            0.516469,
+            0.598939,
+            0.544274
+          ]
+        }
+      ]
+    },
+    "backup_code": {
+      "confidence": 0,
+      "sources": []
+    }
+  },
+  "documents": [
+    {
+      "filename": "synthetic-pickup-order.pdf",
+      "page_count": 1,
+      "status": "completed",
+      "language": "en-IN"
+    }
+  ],
+  "source_map": {
+    "constructed-doc:1": {
+      "document_id": "constructed-doc",
+      "filename": "synthetic-pickup-order.pdf"
+    }
+  }
+}

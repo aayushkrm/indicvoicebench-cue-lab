@@ -1,0 +1,25 @@
+{
+  "properties": {
+    "backup_code": {
+      "description": "The printed backup code, only if explicitly present in the document; otherwise missing.",
+      "type": "string"
+    },
+    "collection_date": {
+      "description": "The printed collection date, exactly as shown.",
+      "type": "string"
+    },
+    "collection_time": {
+      "description": "The printed collection time, exactly as shown.",
+      "type": "string"
+    },
+    "pickup_code": {
+      "description": "The printed pickup code; retain all digit positions including any leading zeroes.",
+      "type": "string"
+    },
+    "service_fee": {
+      "description": "The printed service fee including currency and decimal digits, exactly as shown.",
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

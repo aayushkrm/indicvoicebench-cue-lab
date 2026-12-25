@@ -63,9 +63,9 @@ class ReleaseVerifierTests(unittest.TestCase):
         restored, sha = v.verify_tree(self.root, self.sha)
         self.assertEqual(restored, self.files)
         self.assertEqual(sha, self.sha)
-        self.assertEqual(len(restored), 161)
-        self.assertEqual(len(v.MANIFESTS), 10)
-        self.assertEqual(len(v.PINNED), 157)
+        self.assertEqual(len(restored), 174)
+        self.assertEqual(len(v.MANIFESTS), 11)
+        self.assertEqual(len(v.PINNED), 170)
         self.assertEqual(restored['public-transcription/http_body.py'],restored['public-fixture-tools/http_body.py'])
         self.assertEqual(restored['currency-words/reference/inr_comparator.py'],restored['currency-lab/inr_comparator.py'])
         self.assertEqual(v.PINNED['civil-date/civil_date.py'], '27a8ba42eb58053b72b23d553f8bf9b6da72757d60a655a8ea4a24ea25a90336')
@@ -75,6 +75,8 @@ class ReleaseVerifierTests(unittest.TestCase):
         self.assertEqual(v.PINNED['public-fixture-tools/transport.py'], '1f0fb7506c973c2f9ec68e5d43d844639f2266ef54838f4ba9a06ae67d855d7e')
         self.assertEqual(v.PINNED['literal-digits/test_compare_tokens.py'], '6793a6bc6bb2328ed4c971ce6928936c7487c1f8e06833db6745287be3be8db8')
         self.assertIn('civil-date/MANIFEST.sha256', v.MANIFESTS)
+        self.assertIn('document-source-review/MANIFEST.sha256', v.MANIFESTS)
+        self.assertEqual(v.PINNED['document-source-review/fixture/synthetic-pickup-order.pdf'], '812cfeb0bd62cd09d6eb43a7a7b044353e2b21f7cb7625f629c6fba9924a59ea')
         self.assertEqual(v.PINNED['field-batch/typed_batch.py'], '4ef9b882ee75055491ce966fcae9f6e79ceadaf40b87dcb930e6021fe339b168')
         self.assertEqual(v.PINNED['field-batch/typed_batch_v2.py'], '37567bffe241f3b9b1f1b89ec98d365f138a0e695e10c19129d87331288f1872')
         self.assertEqual(v.PINNED['field-batch/script_change_gate.py'], 'eca93033b64b994e5dbc13b270a30360e6e3e2bb55ed9bbed2f33f77dc15fe77')
@@ -211,9 +213,10 @@ class ReleaseVerifierTests(unittest.TestCase):
 
     def test_fixed_commands_and_workdirs(self):
         runtimes={'python':'/example/local/python','node':'/example/local/node'}
-        self.assertEqual(len(v.SUITES),25)
+        self.assertEqual(len(v.SUITES),27)
         self.assertEqual(v.SUITE_MAP['indic-decimal-profile-tests'], ('indic-decimal-profile-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_compare_profiles.py', '-q'), 'unittest', 8, 'explicit ten-alphabet profile, exact legacy and actual CLI constructed boundaries'))
         self.assertEqual(v.SUITE_MAP['translation-fixture-tests'], ('translation-fixture-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'translation_preview_tests', '-q'), 'unittest', 8, 'mock translation wire, actual local preview, fixed opt-in and separate literal-token methods'))
+        self.assertEqual(v.SUITE_MAP['document-source-review-tests'], ('document-source-review-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'document-source-review', '-p', 'test_review_extract.py', '-q'), 'unittest', 10, 'fixed synthetic document metadata, original written traces and mandatory visible-only hold methods'))
         self.assertEqual(v.SUITE_MAP['time-code-change-review-tests'], ('time-code-change-review-tests', 'node', '.', ('tests/test_change_review.cjs',), 'change-review', 18, 'constructed paired Core traces and 18 descriptor/dependency/fault boundary recipes'))
         self.assertEqual(v.SUITE_MAP['literal-digit-tests'], ('literal-digit-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_compare_tokens.py', '-q'), 'unittest', 6, 'constructed cross-script literal-sequence, actual CLI and local I/O methods'))
         self.assertEqual(v.SUITE_MAP['civil-date-tests'], ('civil-date-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'civil-date', '-p', 'test_*.py', '-q'), 'unittest', 17, 'constructed civil-date full trace, Gregorian arithmetic and fixed replay methods'))
@@ -257,7 +260,7 @@ class ReleaseVerifierTests(unittest.TestCase):
             report=v.verify_release(self.root,self.sha)
         self.assertEqual(report['status'],'PASS')
         self.assertEqual([s[0] for s in seen],[p[0] for p in v.RUNTIME_PROBES]+[s[0] for s in v.SUITES])
-        self.assertEqual(len(report['checks']),25)
+        self.assertEqual(len(report['checks']),27)
         self.assertEqual(report['schema'],'cue-lab-offline-release-check/2')
         self.assertEqual(report['runtime_identity'],{
             'python':{'version':'3.12.16','releaselevel':'final','serial':0,'unicode':'15.0.0'},

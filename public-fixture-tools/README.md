@@ -79,3 +79,5 @@ python -S -B -E -m unittest discover -s translation_preview_tests -q
 ~~~
 
 The historical QA.json retains its earlier source digests and original 42-method fixture-tool receipt. The current 44-method suite adds exact Decision numeric-literal range and direct/default decoding compatibility checks; the current documentation also describes the external output location and the transcription client’s separate optional pin. Current source verification uses the exact current manifests. This source is a fixed synthetic workflow illustration, not measured speech or model performance evidence. No live request, private model configuration, audio playback, or automatic adjudication result is bundled.
+
+For a separate fixed-document transport with no arbitrary input documents or automatic polling, see [Document AI Extract](DOCUMENT-EXTRACT.md). It is mock-tested only and captures private source metadata for later independent review, not a field verifier.
