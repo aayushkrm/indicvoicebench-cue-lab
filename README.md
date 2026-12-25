@@ -41,9 +41,9 @@ python -I -S -B document-source-review/source_walkthrough.py
 
 Five invented cases call the actual local document reviewer. A matching visible code still holds without annotations; the correct code in a wrong declared region holds; losing leading zeros rejects when source metadata is eligible. No provider, document authenticity, speech result or action claim. This path is separate from the voice recipe.
 
-![Browser: six invented time/code examples with a local typed result. Offline Python: five explicit INR, tagged-clock and date routes for baseline/proposed written review. Optional CLI tools: separately authorized Bulbul synthesis and Saaras transcription, manual text comparison, separate fixed-pair Prism advisory. All public clients are mock-tested only.](docs/evidence-flow.svg)
+![Four independent scopes: browser-local six invented time/code cues with a decision and reason; offline written change gate and separate literal digit/token review with mandatory span context review; offline Saaras receipt, document source metadata and Dictate raw/finished evidence checks with holds; optional public Bulbul, Saaras, Prism, Mayura, Document AI and Dictate CLI helpers, each separately opted in and mock-tested only. No connected live pipeline, browser requests, hearing or model-quality evidence.](docs/evidence-flow.svg)
 
-These are separate local paths, not a connected live model pipeline. The Python change review and bound-script option are not browser features. Each public CLI request needs independent opt-in; Prism reviews a fixed authored pair, not an actual ASR transcript, and cannot override the written decision.
+These are independent scopes, not a connected live model pipeline. The offline typed, receipt, document-source and raw/finished review paths are not browser features; declared source metadata is not evidence of pixels or document authenticity. Each public CLI request needs independent opt-in. Prism reviews a fixed authored pair, not an actual ASR transcript, and cannot override the written decision.
 
 **Review a local clock/code change in JavaScript:** the separate [single-field change review](docs/CHANGE_REVIEW.md) gives two exact original browser-comparator traces against one stipulated intent, plus transition flags and proposed written-check status. No deployed browser feature or new grammar.
 
