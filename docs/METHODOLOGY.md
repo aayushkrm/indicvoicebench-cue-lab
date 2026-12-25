@@ -19,6 +19,8 @@ Recent public research gives four complementary reasons for separating the evide
 
 These sources investigate different tasks, populations, and study designs. Their numerical findings should not be combined or treated as expectations for another service.
 
+Task-sensitive ASR evaluation found ordinary WER was less closely associated with downstream named-entity detection performance than a task-specific metric in its ETAPE setting ([Ben Jannet et al., 2015](https://www.isca-archive.org/interspeech_2015/jannet15_interspeech.html)), motivating explicit checks of the intended written field. The selective-prediction distinction between deciding and abstaining motivates reporting decisive coverage separately from wrong decisions on fixed written controls ([Geifman and El-Yaniv, 2017](https://papers.nips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html)); these deterministic rules carry no calibrated risk guarantee. Research on Indic normalization errors and orthography-informed variants ([Manohar and Pillai, 2024](https://aclanthology.org/2024.emnlp-main.607/); [Bhogale et al., 2026](https://arxiv.org/abs/2603.00941v1)) motivates independently reviewed, predeclared permissible forms without erasing meaning-critical characters; the present invented Hindi written fields have not received independent fluent linguistic review and are not a speech benchmark or a validated Hindi-language evaluator.
+
 ## Proposed evidence ladder (not executed by this note)
 
 1. **Lock the intended information.** Choose scenarios before evaluating. Specify field type, value, relation, surrounding event and permitted notation. Keep written-equivalence controls separate from acoustic items.
