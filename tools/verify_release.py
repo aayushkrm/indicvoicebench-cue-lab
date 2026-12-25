@@ -57,14 +57,15 @@ d1bc9b89b417b81c0982de4058f9a5c985ffd9754e14cbee4060541f6ce16989  currency-words
 117ad348416f674000e92b4e0c2d1632b48abdc896b6de16b8dc1018ecbd3cd3  docs/CHANGE_REVIEW_POLICY.md
 032eb38e4b5771971c5824f813e5cb233108dfad252e7912c93f8e7bca9ad612  docs/METHODOLOGY.md
 82170cc649b967f73103fb8f28ab6aa3050a9823b017a4e31399fa56e60444e1  docs/evidence-flow.svg
-e7cdb8ea37c076ce01224e6f6a67170b377934a8592ccce8b3fa83cd52be5869  field-batch/MANIFEST.sha256
+f9dd7aa818918500a458d8b681d4d2158b920710c92ee914e9bdad044bba06d7  field-batch/MANIFEST.sha256
 92fc1af775d4d44a94e92a291cf2e6c542b53f8ed2a1081cf0c8f34b2d8dbea9  field-batch/POLICY-GATE-STDIN.md
 895c26d7eb3905b03682056e996a9cb9a55b694bbcaceb43323c285baed25110  field-batch/POLICY-GATE.md
 187abb164dfd3a40083895c2fdbeec94664b65479ad391a2bb7abe67c192cdb0  field-batch/POLICY-V2.md
 a9be88b1df9e434c0828694ad877df85a5dc569ff8ed8760addcf75ab17c7128  field-batch/POLICY.md
-4d66b86caf934a833232dee4abdac11c3b92723aa835a61ae3717d60f8bb2dc5  field-batch/README-GATE-STDIN.md
+d4b1c005c8be8161c015d6188705cc37c0bb4b56e342c926d5655905cc2c8ceb  field-batch/README-GATE-STDIN.md
 3de63401a6f6019d2bd0eac469de11cb6bdff953420f130114f8378f9541608c  field-batch/README-GATE.md
 8264cfca318deca2d9cb9b28b220278f21fe4e33c07d23849a45eff5e1d1be0e  field-batch/README-V2.md
+7fab81a17c122803744a489a367da9fae66842aaf205159eb1b5a8c26f105a26  field-batch/README-VOICE-PIPELINE.md
 a0f03d767960d77d09047d59fc02548b6797fc2f8574fbce97b7df66aa3cede2  field-batch/README.md
 ffda55543cafd937c5f05d925846d7ad83abc174dcb22ab1b2338bf045e8285a  field-batch/gate-stdin-controls.json
 a4ae97786b53f5788b25049cbd397a08fa222c444a406232cdfb598c40e36cd8  field-batch/gate_stdin.py
@@ -72,11 +73,14 @@ da4a79e22f83d1502fbed843e576be0b0706d019b81c5402887fd1cbbbd1cae0  field-batch/sc
 dcfd929a7d26b139b84b8d4da1ef5f9554f21e3ed1d2313858ed66cc0551e81f  field-batch/script-change-development.json
 eca93033b64b994e5dbc13b270a30360e6e3e2bb55ed9bbed2f33f77dc15fe77  field-batch/script_change_gate.py
 2fa889e4c21444383e4df9c9671813552be3fdbc5fc03a94a8215c751758dd5d  field-batch/test_gate_stdin.py
+a94c52f7865fa343639192af00e3b231eade7bad6a4afe73ce905f6a5cf556e9  field-batch/test_gate_stdin_recipe.py
 8a5d618c0c4c6b1b391ece443c202a76df345cc6896ec15c594a39e2126607d8  field-batch/test_script_change_gate.py
 5585ad3c1e8ed40e16eac5056ae49e63059037cda48ce5a7396bd9c1817a1c2b  field-batch/test_typed_batch.py
 41ee3c0349b0698bd8ce3dfb4b16e733b7062e0ac6e251a39480ee82a3c853bc  field-batch/test_typed_batch_v2.py
 4ef9b882ee75055491ce966fcae9f6e79ceadaf40b87dcb930e6021fe339b168  field-batch/typed_batch.py
 37567bffe241f3b9b1f1b89ec98d365f138a0e695e10c19129d87331288f1872  field-batch/typed_batch_v2.py
+028d4cd2f08308c280f40b6408caa96f620aabc1362823cca26743075524f1c1  field-batch/voice-pipeline-examples.json
+2a723a4a343b81103c9d8edfae8424c5de99af7668f9bff2f13d63f304d9669d  field-batch/voice_pipeline_recipe.py
 bd3db2aba54bf86d85f939dd79bebc29c85d93625c2b66233cd1360626d9fec5  hindi-clock/MANIFEST.sha256
 e63ee229f6a7ddc7ee5d5fcb3432acac353e2cb0a28b1fb3eda32d407fcf2e3e  hindi-clock/POLICY.md
 2e3b08978661983bf4d38903a23c87034ac1b8946b5fc7f5b8fdc1228269b594  hindi-clock/QA.json
@@ -146,7 +150,7 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = 'f68a1f4b9349842ed8a92a3a0b8d64c1967401a6bbe0604030eaca662032b72a'
+PINNED['tests/test_verify_release.py'] = '26461bfbc59e42f9a2b7b6c53c496d4ded3a29ad0f7faa3f96f9715e8689328b'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'field-batch', 'hindi-clock', 'listener-audit', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -193,7 +197,7 @@ SUITES = (
     ('field-batch-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch.py', '-q'), 'unittest', 15, 'explicit in-memory route, direct-trace and fixed-source boundary methods'),
     ('field-batch-v2-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch_v2.py', '-q'), 'unittest', 16, 'explicit v2 route, v1 compatibility, direct-trace and fixed-source boundary methods'),
     ('script-change-gate-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_script_change_gate.py', '-q'), 'unittest', 14, 'constructed paired script-change transitions, exact v2 traces and boundary methods'),
-    ('gate-stdin-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_gate_stdin.py', '-q'), 'unittest', 19, 'constructed raw JSON/FD, exact gate report and fixed-source transport methods'),
+    ('gate-stdin-tests', 'python', 'field-batch', ('-m', 'unittest', 'test_gate_stdin', 'test_gate_stdin_recipe', '-q'), 'unittest', 20, 'constructed raw JSON/FD, exact gate report, fixed-source transport and fixed invented voice-workflow recipe methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 35, 'mock transcription, local-input and optional captured-WAV digest methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 42, 'mock fixture helpers and local-output methods'),
     ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 20, 'unfilled template and artificial structure methods'),

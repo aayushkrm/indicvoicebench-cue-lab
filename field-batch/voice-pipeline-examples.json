@@ -1,0 +1,270 @@
+{
+  "description": "Fixed invented written examples for this recipe only; not a user-input format, simulated provider output, audio or model result. Guard cases are illustrative app-side metadata, not actual final transcripts.",
+  "cases": [
+    {
+      "id": "all-retained",
+      "stage": "WRITTEN_PREFLIGHT",
+      "required_ids": [
+        "fee",
+        "clock",
+        "date"
+      ],
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "fee",
+            "route": "inr_numeric_to_words",
+            "reference": "The booking fee is INR 86.07.",
+            "baseline": "The booking fee is eighty-six Indian rupees and seven paise.",
+            "proposed": "The booking fee is eighty six Indian rupees and seven paise."
+          },
+          {
+            "id": "clock",
+            "route": "hindi_tagged_clock",
+            "reference": "कार्यशाला का आरंभ समय [h23]: १७:४२।",
+            "baseline": "कार्यशाला का आरंभ समय [h23]: 17:42।",
+            "proposed": "कार्यशाला का आरंभ समय [h12]: 5:42 pm।",
+            "stipulated_minute": 1062
+          },
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [YMD]: 2032-09-06.",
+            "baseline": "Workshop enrollment date [YMD]: 2032-09-06.",
+            "proposed": "Workshop enrollment date [DMY]: 06/09/2032.",
+            "stipulated_date": [
+              2032,
+              9,
+              6
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "gate_exit": 0,
+        "proposal_status": "ALL_WRITTEN_CHECKS_ACCEPTED",
+        "decisions": [
+          "ACCEPT",
+          "ACCEPT",
+          "ACCEPT"
+        ],
+        "comparison_reasons": [
+          "equal_minor_units",
+          "equal_minute_of_day",
+          "equal_civil_date"
+        ],
+        "candidate_values": [
+          8607,
+          1062,
+          [
+            2032,
+            9,
+            6
+          ]
+        ],
+        "stdin_sha256": "83cdd74470ff6ff9a5cacdd12ef6665ce76eae5d2b6eb3b7c01172ab3a49e8cc",
+        "stdout_sha256": "52b57d8faf8c974e7b3fbb8ba572af66d178f8fd69a5cc0b6654d95c185400d7",
+        "stdout_bytes": 5478
+      }
+    },
+    {
+      "id": "changed-and-unresolved",
+      "stage": "WRITTEN_PREFLIGHT",
+      "required_ids": [
+        "fee",
+        "clock",
+        "date"
+      ],
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "fee",
+            "route": "inr_numeric_to_words",
+            "reference": "The booking fee is INR 84.06.",
+            "baseline": "The booking fee is eighty-four Indian rupees and six paise.",
+            "proposed": "The booking fee is eighty-four Indian rupees and seven paise."
+          },
+          {
+            "id": "clock",
+            "route": "hindi_tagged_clock",
+            "reference": "कार्यशाला का आरंभ समय [h23]: १९:२८।",
+            "baseline": "कार्यशाला का आरंभ समय [h12]: 7:28 pm।",
+            "proposed": "कार्यशाला का आरंभ समय [h12]: 7:28।",
+            "stipulated_minute": 1168
+          },
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [DMY]: 08/03/2034.",
+            "baseline": "Workshop enrollment date [DMY]: 08/03/2034.",
+            "proposed": "Workshop enrollment date [MDY]: 03/08/2034.",
+            "stipulated_date": [
+              2034,
+              3,
+              8
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "gate_exit": 10,
+        "proposal_status": "BLOCK_PROPOSED_REJECT",
+        "decisions": [
+          "REJECT",
+          "ABSTAIN",
+          "ACCEPT"
+        ],
+        "comparison_reasons": [
+          "different_minor_units",
+          "candidate_unsupported",
+          "equal_civil_date"
+        ],
+        "candidate_values": [
+          8407,
+          null,
+          [
+            2034,
+            3,
+            8
+          ]
+        ],
+        "stdin_sha256": "5c102b67ddfe1c58f227c22944526e0b3f8b10d19434d0b5615b6e525cab7ae8",
+        "stdout_sha256": "6afeffdecce003708db407fd1d2b56890d13a1108395b63e9c00b3ba3fc44711",
+        "stdout_bytes": 5464
+      }
+    },
+    {
+      "id": "unresolved-only",
+      "stage": "WRITTEN_PREFLIGHT",
+      "required_ids": [
+        "fee",
+        "clock",
+        "date"
+      ],
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "fee",
+            "route": "inr_numeric_to_words",
+            "reference": "The booking fee is INR 51.09.",
+            "baseline": "The booking fee is fifty-one Indian rupees and nine paise.",
+            "proposed": "The booking fee is fifty one Indian rupees and nine paise."
+          },
+          {
+            "id": "clock",
+            "route": "hindi_tagged_clock",
+            "reference": "कार्यशाला का आरंभ समय [h23]: ०८:१७।",
+            "baseline": "कार्यशाला का आरंभ समय [h12]: 8:17 am।",
+            "proposed": "कार्यशाला का आरंभ समय [h12]: 8:17।",
+            "stipulated_minute": 497
+          },
+          {
+            "id": "date",
+            "route": "civil_date",
+            "reference": "Workshop enrollment date [YMD]: 2036-02-29.",
+            "baseline": "Workshop enrollment date [YMD]: 2036-02-29.",
+            "proposed": "Workshop enrollment date [DMY]: 29/02/2036.",
+            "stipulated_date": [
+              2036,
+              2,
+              29
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "gate_exit": 11,
+        "proposal_status": "REVIEW_PROPOSED_ABSTAIN",
+        "decisions": [
+          "ACCEPT",
+          "ABSTAIN",
+          "ACCEPT"
+        ],
+        "comparison_reasons": [
+          "equal_minor_units",
+          "candidate_unsupported",
+          "equal_civil_date"
+        ],
+        "candidate_values": [
+          5109,
+          null,
+          [
+            2036,
+            2,
+            29
+          ]
+        ],
+        "stdin_sha256": "ca52c245bf6e2b592ca49e382114c42ec96c55da9ae78b2403a24161214f4cc3",
+        "stdout_sha256": "a6d3d8c67ca5ce900be0e0b920c3e35c42e9302f0ff469290315ef9cfb032e3e",
+        "stdout_bytes": 5463
+      }
+    },
+    {
+      "id": "missing-required-date",
+      "stage": "WRITTEN_PREFLIGHT",
+      "required_ids": [
+        "fee",
+        "clock",
+        "date"
+      ],
+      "input": {
+        "schema": "cue-lab-script-change-gate-input/1",
+        "rows": [
+          {
+            "id": "fee",
+            "route": "inr_numeric_to_words",
+            "reference": "The booking fee is INR 86.07.",
+            "baseline": "The booking fee is eighty-six Indian rupees and seven paise.",
+            "proposed": "The booking fee is eighty six Indian rupees and seven paise."
+          },
+          {
+            "id": "clock",
+            "route": "hindi_tagged_clock",
+            "reference": "कार्यशाला का आरंभ समय [h23]: १७:४२।",
+            "baseline": "कार्यशाला का आरंभ समय [h23]: 17:42।",
+            "proposed": "कार्यशाला का आरंभ समय [h12]: 5:42 pm।",
+            "stipulated_minute": 1062
+          }
+        ]
+      },
+      "expected": {
+        "gate_exit": null,
+        "proposal_status": null,
+        "hold": "REQUIRED_FIELDS_INCOMPLETE"
+      }
+    },
+    {
+      "id": "final-unavailable",
+      "stage": "RECOGNITION_FINAL_UNAVAILABLE",
+      "required_ids": [
+        "fee",
+        "clock",
+        "date"
+      ],
+      "input": null,
+      "expected": {
+        "gate_exit": null,
+        "proposal_status": null,
+        "hold": "NO_BOUND_FINAL"
+      }
+    },
+    {
+      "id": "final-unbound",
+      "stage": "RECOGNITION_FINAL_UNBOUND",
+      "required_ids": [
+        "fee",
+        "clock",
+        "date"
+      ],
+      "input": null,
+      "expected": {
+        "gate_exit": null,
+        "proposal_status": null,
+        "hold": "NO_BOUND_FINAL"
+      }
+    }
+  ]
+}
