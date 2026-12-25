@@ -47,7 +47,7 @@ The JSON output preserves different units rather than pooling them into a score:
 | bound-script-review-tests | 10 | Constructed exact snapshot/complete-line span binding, original gate report parity, refusal and source/capture boundary methods |
 | gate-stdin-tests | 20 | Nineteen constructed raw JSON/FD, exact gate report and fixed-source transport methods plus one fixed invented voice-workflow recipe method |
 | transcription-tests | 35 | Mock transport/input-boundary methods including TLS debug-environment refusal and optional captured-WAV SHA pin |
-| transcript-review-tests | 10 | Constructed declared-intent/receipt exact original Core and mock transcription stdout handoff, bounded input/source/worker/FD methods |
+| transcript-review-tests | 16 | Constructed declared-intent/receipt exact original Core and mock transcription stdout handoff, bounded input/source/worker/FD and explicit paired-file capture methods |
 | bound-receipt-tests | 8 | Constructed local bound receipt mock handoff, exact old client/v1 parity, stale-digest and original Core v2 review, capture/transport refusals |
 | fixture-tool-tests | 42 | Mock transport/output-boundary test methods including TLS debug-environment refusal |
 | listener-template-tests | 20 | Unfilled listener-template/artificial record structure methods |

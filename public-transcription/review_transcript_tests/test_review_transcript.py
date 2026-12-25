@@ -364,5 +364,165 @@ class ReviewTranscriptTests(unittest.TestCase):
             self.assertEqual(self.capture_main(data),(3,[(2,b"output_serialization\n")]))
 
 
+class PairedFileReviewTests(unittest.TestCase):
+    """The documented two-file CLI closes concatenation/reader ambiguity."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.intent = self.root / "intent file.json"
+        self.receipt = self.root / "receipt file.json"
+        self.command = [sys.executable, "-I", "-S", "-B", str(SCRIPT)]
+        self.env = {"PATH": os.environ.get("PATH", os.defpath)}
+        self.write_pair(intention(), receipt())
+
+    def write_pair(self, first, second):
+        self.intent.write_bytes(first)
+        self.receipt.write_bytes(second)
+
+    def args(self, first=None, second=None):
+        return ["--intent-file", str(self.intent if first is None else first),
+                "--receipt-file", str(self.receipt if second is None else second)]
+
+    def run_file(self, args=None, data=b""):
+        return subprocess.run(self.command + (self.args() if args is None else args),
+                              input=data, capture_output=True, env=self.env, timeout=20)
+
+    def refusal(self, code, exit_code=2, args=None):
+        result = self.run_file(args)
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (exit_code, b"", (code + "\n").encode("ascii")))
+
+    def assert_case(self, case, data):
+        first, second = review._split(data)
+        self.write_pair(first, second)
+        result = self.run_file()
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (case["expected_exit"], case["expected_stdout_ascii"].encode("ascii"), b""))
+        self.assertEqual(sha(result.stdout), case["expected_stdout_sha256"])
+        self.assertEqual((self.intent.read_bytes(), self.receipt.read_bytes()), (first, second))
+
+    def test_exact_frozen_v1_v2_complete_report_parity(self):
+        paths = ((CONTROL_PATH, CONTROL_SHA, 52),
+                 (MODULE / "bound-receipt-controls.json",
+                  "660e65002354f7bbb3685f4ad8de1f17bbdd99490bd3d7fad80fe3ac52309881", 43))
+        for path, digest, count in paths:
+            data = path.read_bytes()
+            self.assertEqual(sha(data), digest)
+            cases = json.loads(data)["successful"]
+            self.assertEqual(len(cases), count)
+            for case in cases:
+                with self.subTest(path=path.name, id=case["id"]):
+                    self.assert_case(case, raw(case))
+
+    def test_pipe_failure_boundary_and_stdin_is_not_consulted(self):
+        first, second = intention(), receipt()
+        normal = self.run_file(data=b"not an intent or receipt")
+        old_stream = subprocess.run(self.command, input=first + second, capture_output=True,
+                                    env=self.env, timeout=20)
+        self.assertEqual((normal.returncode, normal.stdout, normal.stderr),
+                         (old_stream.returncode, old_stream.stdout, old_stream.stderr))
+        self.assertEqual(normal.returncode, 0)
+        # The old concatenating shell can pass a complete prior two-record
+        # stream despite a missing second path; in file mode each role is checked.
+        self.intent.write_bytes(first + second)
+        self.receipt.unlink()
+        self.refusal("intent_file_framing")
+        self.intent.write_bytes(first)
+        self.refusal("receipt_file_io", 3)
+        self.receipt.write_bytes(first + second)
+        self.refusal("receipt_file_framing")
+
+    def test_exact_file_arguments_and_directory_indicating_operand(self):
+        i, r = str(self.intent), str(self.receipt)
+        for args in (["--intent-file", i], ["--receipt-file", r, "--intent-file", i],
+                     ["--intent", i, "--receipt-file", r],
+                     ["--intent-file=" + i, "--receipt-file", r],
+                     [*self.args(), "--help"]):
+            with self.subTest(args=args):
+                self.refusal("invalid_arguments", args=args)
+        for first in ("", "-option", i + "/", i + "/.", i + "/.."):
+            with self.subTest(first=first):
+                self.refusal("intent_file_path", args=self.args(first=first))
+        for second in ("", "--intent-file", r + "/", r + "/.", r + "/.."):
+            with self.subTest(second=second):
+                self.refusal("receipt_file_path", args=self.args(second=second))
+
+    def test_actual_special_alias_missing_file_boundaries(self):
+        directory = self.root / "directory"
+        directory.mkdir()
+        symlink = self.root / "link.json"
+        symlink.symlink_to(self.intent)
+        fifo = self.root / "fifo"
+        os.mkfifo(fifo)
+        for path in (directory, symlink, fifo):
+            with self.subTest(path=path.name):
+                self.refusal("intent_file_type", args=self.args(first=path))
+                self.refusal("receipt_file_type", args=self.args(second=path))
+        self.refusal("intent_file_io", 3, self.args(first=self.root / "absent"))
+        self.refusal("receipt_file_io", 3, self.args(second=self.root / "absent"))
+        self.refusal("same_input_file", args=self.args(second=self.intent))
+        alias = self.root / "hard-link.json"
+        os.link(self.intent, alias)
+        self.refusal("intent_file_type", args=self.args(first=alias))
+        alias.unlink()
+        os.link(self.receipt, alias)
+        self.refusal("receipt_file_type", args=self.args(second=alias))
+
+    def test_independent_record_framing_caps_and_original_parser_refusal(self):
+        first, second = intention(), receipt()
+        for role, one in (("intent", first), ("receipt", second)):
+            for bad in (b"", b"\n", one[:-1], one + b"\n", one[:-1] + b"\r\n"):
+                with self.subTest(role=role, size=len(bad)):
+                    self.write_pair(bad if role == "intent" else first,
+                                    bad if role == "receipt" else second)
+                    self.refusal(role + "_file_framing")
+        controls = json.loads(CONTROL_PATH.read_bytes())["wire_recipes"]
+        case = next(c for c in controls if c["id"] == "both-at-byte-cap")
+        self.assert_case(case, wire_recipe(case["id"]))
+        self.write_pair(b"x" * (review.INTENT_MAX + 1), second)
+        self.refusal("intent_limit")
+        self.write_pair(first, b"x" * (review.RECEIPT_MAX + 1))
+        self.refusal("receipt_limit")
+        self.write_pair(first, b'{"transcript":"x","transcript":"y"}\n')
+        self.refusal("duplicate_key")
+        self.write_pair(second, first)
+        self.refusal("invalid_intent")
+        bound = json.loads((MODULE / "bound-receipt-controls.json").read_bytes())["refusals"]
+        mismatch = next(c for c in bound if c["expected_stderr_ascii"] == "wav_digest_mismatch\n")
+        self.write_pair(*review._split(raw(mismatch)))
+        self.refusal("wav_digest_mismatch")
+
+    def test_observed_post_capture_change_and_io_before_core(self):
+        first, second = intention(), receipt()
+        original = review._read_record_file
+        for changed in ("intent", "receipt"):
+            self.write_pair(first, second)
+            writes = []
+            def read_then_replace(path, role, cap):
+                data, identity = original(path, role, cap)
+                if role == "receipt":
+                    # Even a same-byte replacement changes the observed identity.
+                    target = self.intent if changed == "intent" else self.receipt
+                    replacement = self.root / "replacement"
+                    replacement.write_bytes(target.read_bytes())
+                    os.replace(replacement, target)
+                return data, identity
+            with patch.object(review, "_read_record_file", side_effect=read_then_replace), \
+                 patch.object(review, "_read_stdin", side_effect=AssertionError("stdin entered")), \
+                 patch.object(review, "_load_core", side_effect=AssertionError("Core entered")), \
+                 patch.object(review.os, "write", side_effect=lambda fd,b:(writes.append((fd,b)),len(b))[1]):
+                self.assertEqual(review.main(self.args()), 3)
+            self.assertEqual(writes, [(2, (changed + "_file_changed\n").encode("ascii"))])
+        self.write_pair(first, second)
+        writes = []
+        with patch.object(review.os, "read", side_effect=OSError("invented-private-path")), \
+             patch.object(review, "_load_core", side_effect=AssertionError("Core entered")), \
+             patch.object(review.os, "write", side_effect=lambda fd,b:(writes.append((fd,b)),len(b))[1]):
+            self.assertEqual(review.main(self.args()), 3)
+        self.assertEqual(writes, [(2, b"intent_file_io\n")])
+
+
 if __name__ == "__main__":
     unittest.main()

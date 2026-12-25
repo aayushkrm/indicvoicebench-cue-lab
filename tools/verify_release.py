@@ -133,17 +133,17 @@ eaaa44f192e93c4eb7db8ad7bfe755e3205eecf39ad6ae9e614ed4a3d9166b87  public-fixture
 239e21e478ce01758d3ac5bde4b77d8c6cc04951a5b9ddbcd9ebbb546d510cf0  public-fixture-tools/synthesize.py
 ccac5b4719295ef336e1453e8d08edbf93080bce58d4f4d6a5e03089a2601421  public-fixture-tools/tests/test_public_fixture_tools.py
 1efa931cc978b04ffbb3e4bfd304e24f0285b1fa26a2e9647b502ad5c670e9cc  public-fixture-tools/transport.py
-23e79d29d151c3372ab6b109d784d47c6b2a9ead739e6efc4d598b99666ab364  public-transcription/BOUND-RECEIPT.md
-7a00ab64eb4cf61e9311aa013e9ef1e2c96a2e0abce04a45358024bec9eca020  public-transcription/MANIFEST.sha256
+f68a1f84330796cb53ab493fb82aad20ddaff100b8da3c9aa30391c84d584e17  public-transcription/BOUND-RECEIPT.md
+c1c891661e8b8f62d3f108fed0e37259b804bac8bf56a0dc33e3d0f92ca1e4fb  public-transcription/MANIFEST.sha256
 505c4d702552fe8ae856cb7ecc371632e9205de8b2d3855ef756a6ebd3f39b8d  public-transcription/QA.json
 f1861a062680dd04881e390bad778a717f92317c4a9ba45aaa1b448d182477f0  public-transcription/README.md
-5fb941b6bb515f485322386a0850b1a2c8edbc8c712c8596b507467b6d62ec97  public-transcription/REVIEW-TRANSCRIPT.md
+be3408eb4da7637bf459220dc1849de8004630fcbe2ae2a3f38c801b49c57112  public-transcription/REVIEW-TRANSCRIPT.md
 660e65002354f7bbb3685f4ad8de1f17bbdd99490bd3d7fad80fe3ac52309881  public-transcription/bound-receipt-controls.json
 0c0be9a3bb03b6a9555b336841fbecc91b0d1f6a5589b5fbe889d37628354797  public-transcription/bound_receipt_tests/test_bound_receipt.py
 eaaa44f192e93c4eb7db8ad7bfe755e3205eecf39ad6ae9e614ed4a3d9166b87  public-transcription/http_body.py
 49520649c11b530c9f283f178a5453498d00da7befd86407b9727b5558fcd456  public-transcription/review-transcript-controls.json
-34f2f1a2ebfbd339c58cd3f694e72ac757337fc8627e2cdb23df43648e67423a  public-transcription/review_transcript.py
-6f49c37d8fd693f5baa982cef21e79631d60af36a136b8ce0025c6103b828385  public-transcription/review_transcript_tests/test_review_transcript.py
+8d46242ba8314afb20488fa1416747cf43c3b7c5dd76027d85aa4e7539bb75c5  public-transcription/review_transcript.py
+55d376290bec66f305599871d16a07ccc3e9a108d96fb5b7be4aa2f8bc40985c  public-transcription/review_transcript_tests/test_review_transcript.py
 0149c047b214ccef980600e2754f14086e4475dd529ff1e91e2972432d385e14  public-transcription/tests/expected-wav-sha-controls.json
 1250d993074569eb66c8e1daee0783b993e95c65181ece8a9bb4c91fb0056431  public-transcription/tests/test_expected_wav_sha256.py
 0835754a195a388531e618c0766999071d33cce4ac1cde9f75ed6e298e9b16ac  public-transcription/tests/test_transcribe.py
@@ -212,7 +212,7 @@ SUITES = (
     ('bound-script-review-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_bound_script_review.py', '-q'), 'unittest', 10, 'constructed exact bound snapshot/span, original gate report and capture/source/fault methods'),
     ('gate-stdin-tests', 'python', 'field-batch', ('-m', 'unittest', 'test_gate_stdin', 'test_gate_stdin_recipe', '-q'), 'unittest', 20, 'constructed raw JSON/FD, exact gate report, fixed-source transport and fixed invented voice-workflow recipe methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 35, 'mock transcription, local-input and optional captured-WAV digest methods'),
-    ('transcript-review-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'review_transcript_tests', '-q'), 'unittest', 10, 'constructed declared intent and receipt Core traces, mock stdout handoff and bounded source, worker and FD methods'),
+    ('transcript-review-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'review_transcript_tests', '-q'), 'unittest', 16, 'constructed declared intent and receipt Core traces, mock stdout handoff and bounded source, worker, FD and explicit paired-file capture methods'),
     ('bound-receipt-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'bound_receipt_tests', '-q'), 'unittest', 8, 'constructed local captured-WAV receipt mock handoff, old parity, v2 Core and digest refusal methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 42, 'mock fixture helpers and local-output methods'),
     ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 20, 'unfilled template and artificial structure methods'),

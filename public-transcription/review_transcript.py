@@ -225,6 +225,85 @@ def _identity(info):
             info.st_mtime_ns, info.st_ctime_ns)
 
 
+
+def _record_path(path, role):
+    # CLI options are exact; a dash-leading filename can use ./-name.
+    if (type(path) is not str or not path or path.startswith("-")
+            or "\x00" in path or path.rsplit(os.sep, 1)[-1] in ("", ".", "..")):
+        raise Refusal(role + "_file_path")
+    return path
+
+
+def _read_record_file(path, role, cap):
+    # Trusted checkout and caller-selected private directory ancestors. Refuse
+    # special/direct symlink/hard-linked files, bound reads and detect observed
+    # changes. Retain the captured bytes; do not reopen for parsing.
+    try:
+        selected = os.lstat(path)
+        if (not stat.S_ISREG(selected.st_mode) or selected.st_nlink != 1
+                or selected.st_ino == 0):
+            raise Refusal(role + "_file_type")
+        if selected.st_size > cap:
+            raise Refusal(role + "_limit")
+        identity = _identity(selected)
+        flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
+        fd = os.open(path, flags)
+        try:
+            if _identity(os.fstat(fd)) != identity:
+                raise Refusal(role + "_file_changed", 3)
+            data = bytearray()
+            while len(data) <= cap:
+                block = os.read(fd, min(8192, cap + 1 - len(data)))
+                if not block:
+                    break
+                data.extend(block)
+            if (len(data) != selected.st_size or len(data) > cap
+                    or _identity(os.fstat(fd)) != identity
+                    or _identity(os.lstat(path)) != identity):
+                raise Refusal(role + "_file_changed", 3)
+        finally:
+            os.close(fd)
+        raw = bytes(data)
+        if len(raw) < 2 or raw.count(b"\n") != 1 or not raw.endswith(b"\n") or b"\r" in raw:
+            raise Refusal(role + "_file_framing")
+        return raw, identity
+    except Refusal:
+        raise
+    except Exception:
+        raise Refusal(role + "_file_io", 3) from None
+
+
+def _recheck_record_file(path, role, identity):
+    try:
+        unchanged = _identity(os.lstat(path)) == identity
+    except Exception:
+        raise Refusal(role + "_file_changed", 3) from None
+    if not unchanged:
+        raise Refusal(role + "_file_changed", 3)
+
+
+def _read_inputs(argv):
+    if not argv:
+        return _read_stdin()
+    if (type(argv) not in (list, tuple) or len(argv) != 4
+            or any(type(arg) is not str for arg in argv)
+            or argv[0] != "--intent-file" or argv[2] != "--receipt-file"):
+        raise Refusal("invalid_arguments")
+    # The two roles are separately captured and independently framed before
+    # the original parser/worker. Stdin is not consulted in this explicit mode.
+    intent = _record_path(argv[1], "intent")
+    receipt = _record_path(argv[3], "receipt")
+    first, first_identity = _read_record_file(intent, "intent", INTENT_MAX)
+    second, second_identity = _read_record_file(receipt, "receipt", RECEIPT_MAX)
+    if first_identity[:2] == second_identity[:2]:
+        raise Refusal("same_input_file")
+    # Check each selected path once more before passing captured data on. This
+    # is not an atomic two-file snapshot or a guarantee against hostile actors.
+    _recheck_record_file(intent, "intent", first_identity)
+    _recheck_record_file(receipt, "receipt", second_identity)
+    return first + second
+
+
 def _load_core():
     # This fixed terminal path is relative to trusted checkout ancestors.
     # Bound and capture exact bytes once, refuse special/direct symlink and
@@ -346,9 +425,7 @@ def _report(kind, reference, transcript, cue, intent_hash, receipt_hash, wav_has
 
 def main(argv=None):
     try:
-        if (sys.argv[1:] if argv is None else argv):
-            raise Refusal("invalid_arguments")
-        raw, exit_code = _report(*_parse(_read_stdin()))
+        raw, exit_code = _report(*_parse(_read_inputs(sys.argv[1:] if argv is None else argv)))
         try:
             if os.write(1, raw) != len(raw):
                 raise Refusal("stdout_io", 3)
