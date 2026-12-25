@@ -8,6 +8,8 @@ Scope: public literature and a proposed evaluation design. The interactive lab c
 
 A transcript can differ in spelling while retaining a clock time, yet changing an access code by one digit can invalidate the information. This motivates a typed, selective written-field comparator, with explicit uncertainty rather than a forced binary result. It is a narrow illustration of a larger speech-evaluation problem, not an acoustic measurement.
 
+Sarvam’s [7 February 2026 Bulbul V3 report](https://www.sarvam.ai/blogs/bulbul-v3) describes a [robustness prompt benchmark](https://huggingface.co/datasets/sarvamai/tts-robustness-benchmark/blob/c61f8aaa61f59d401a5306a08f369bd25a1d7025/README.md) with minimum character error rate across alternative spoken forms and transcription candidates, alongside separate human assessment of missing words, mispronunciations and extra content. Cue Lab complements these assessments at a different boundary: it compares explicitly declared written values, abstains on unsupported forms, and can bind a comparison to exact selected source lines. These local checks neither reproduce Sarvam’s speech evaluation nor establish what a listener heard.
+
 Recent public research gives four complementary reasons for separating the evidence:
 
 | Source | What it establishes in its own setting | Implication for a future Cue Lab study |
