@@ -133,10 +133,14 @@ eaaa44f192e93c4eb7db8ad7bfe755e3205eecf39ad6ae9e614ed4a3d9166b87  public-fixture
 239e21e478ce01758d3ac5bde4b77d8c6cc04951a5b9ddbcd9ebbb546d510cf0  public-fixture-tools/synthesize.py
 ccac5b4719295ef336e1453e8d08edbf93080bce58d4f4d6a5e03089a2601421  public-fixture-tools/tests/test_public_fixture_tools.py
 1efa931cc978b04ffbb3e4bfd304e24f0285b1fa26a2e9647b502ad5c670e9cc  public-fixture-tools/transport.py
-ade8956e630a7cae314c320c4408bcae8763fe1c34add0d2eac7cd54859e1e37  public-transcription/MANIFEST.sha256
+2a52b790f981f6493e0c564ceedc5006adb5be56aef08f375056a05acf6d6e52  public-transcription/MANIFEST.sha256
 505c4d702552fe8ae856cb7ecc371632e9205de8b2d3855ef756a6ebd3f39b8d  public-transcription/QA.json
-f91d9abce673db8d73b89fceb3aede9af7c72e8df3a9ca06d05b1f4407ae0151  public-transcription/README.md
+fc2c9e6051cab3c761404981e21052d815850f0c97e127344fe6b2160641d885  public-transcription/README.md
+81b319b5a532fa5b300cb90d8da1b20380e17912210b344ce4745297edcb8f4d  public-transcription/REVIEW-TRANSCRIPT.md
 eaaa44f192e93c4eb7db8ad7bfe755e3205eecf39ad6ae9e614ed4a3d9166b87  public-transcription/http_body.py
+49520649c11b530c9f283f178a5453498d00da7befd86407b9727b5558fcd456  public-transcription/review-transcript-controls.json
+2b2e7a4e51b6305f9347bbebe993ac58a38c9e205daa633ca20e1794c54e4468  public-transcription/review_transcript.py
+6f49c37d8fd693f5baa982cef21e79631d60af36a136b8ce0025c6103b828385  public-transcription/review_transcript_tests/test_review_transcript.py
 0149c047b214ccef980600e2754f14086e4475dd529ff1e91e2972432d385e14  public-transcription/tests/expected-wav-sha-controls.json
 1250d993074569eb66c8e1daee0783b993e95c65181ece8a9bb4c91fb0056431  public-transcription/tests/test_expected_wav_sha256.py
 0835754a195a388531e618c0766999071d33cce4ac1cde9f75ed6e298e9b16ac  public-transcription/tests/test_transcribe.py
@@ -155,7 +159,7 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = '71e482ebdf695bb1c24e442d13370a2ca2fe323f7724ed36f4752b22f2d04c51'
+PINNED['tests/test_verify_release.py'] = '86cec76585b54dfbfa422f295624573711056bcb88df17ee6d21a59d94c2377f'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'field-batch', 'hindi-clock', 'listener-audit', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -205,6 +209,7 @@ SUITES = (
     ('bound-script-review-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_bound_script_review.py', '-q'), 'unittest', 10, 'constructed exact bound snapshot/span, original gate report and capture/source/fault methods'),
     ('gate-stdin-tests', 'python', 'field-batch', ('-m', 'unittest', 'test_gate_stdin', 'test_gate_stdin_recipe', '-q'), 'unittest', 20, 'constructed raw JSON/FD, exact gate report, fixed-source transport and fixed invented voice-workflow recipe methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 35, 'mock transcription, local-input and optional captured-WAV digest methods'),
+    ('transcript-review-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'review_transcript_tests', '-q'), 'unittest', 10, 'constructed declared intent and receipt Core traces, mock stdout handoff and bounded source, worker and FD methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 42, 'mock fixture helpers and local-output methods'),
     ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 20, 'unfilled template and artificial structure methods'),
     ('listener-concordance-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'concordance_tests', '-q'), 'unittest', 18, 'invented paired-report literal count, binding, refusal and CLI methods'),
