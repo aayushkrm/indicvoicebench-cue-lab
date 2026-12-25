@@ -33,6 +33,14 @@ The recipe also demonstrates three holds **before** any gate call: missing requi
 
 **Next: [bind the exact script and selected lines](field-batch/README-BOUND-REVIEW.md).** The runnable example checks full UTF-8 snapshot and complete-line byte-span digests before one unchanged gate call, then demonstrates refusal of a stale span pin. It does not extract arbitrary fields, establish whole-script meaning or verify omitted requirements.
 
+**Document source before written review.** From the same trusted root, run the [fixed pickup-slip walkthrough](document-source-review/README.md#five-case-offline-walkthrough):
+
+~~~sh
+python -I -S -B document-source-review/source_walkthrough.py
+~~~
+
+Five invented cases call the actual local document reviewer. A matching visible code still holds without annotations; the correct code in a wrong declared region holds; losing leading zeros rejects when source metadata is eligible. No provider, document authenticity, speech result or action claim. This path is separate from the voice recipe.
+
 ![Browser: six invented time/code examples with a local typed result. Offline Python: five explicit INR, tagged-clock and date routes for baseline/proposed written review. Optional CLI tools: separately authorized Bulbul synthesis and Saaras transcription, manual text comparison, separate fixed-pair Prism advisory. All public clients are mock-tested only.](docs/evidence-flow.svg)
 
 These are separate local paths, not a connected live model pipeline. The Python change review and bound-script option are not browser features. Each public CLI request needs independent opt-in; Prism reviews a fixed authored pair, not an actual ASR transcript, and cannot override the written decision.

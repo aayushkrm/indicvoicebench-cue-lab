@@ -2,6 +2,28 @@
 
 An extraction can look correct while the service's reported source location is missing or points somewhere else. Cue Lab's existing deterministic field review needs an independently stipulated reference, not a reference copied from OCR. This optional **offline, fixed-fixture reviewer** checks one synthetic one-page document before any written voice review. It does not call Document AI, process arbitrary documents, recover text from source boxes, synthesize or recognize speech, or automatically generate a script or authorize an action.
 
+## Five-case offline walkthrough
+
+From the trusted repository root with installed Python and stable Node:
+
+~~~sh
+python -I -S -B document-source-review/source_walkthrough.py
+~~~
+
+The recipe executes the existing reviewer five times against the exact bundled invented pickup slip. It uses no arguments, custom document, credentials, provider request or automatic downstream synthesis. The declared confidence of 0.97 and authored threshold of 0.90 are constructed metadata, not calibration or an actual observed provider score.
+
+| Constructed case | A / R / U row checks | Underlying reviewer exit / outcome |
+|---|---:|---|
+| Complete matching declared metadata and values | 5 / 0 / 0 | 0 / all written source checks accepted |
+| Full result with annotations removed | 0 / 0 / 5 | 11 / unresolved source evidence; no typed comparisons |
+| Caller-visible exact fields only | 5 / 0 / 0 | 11 / missing annotations despite matching typed rows |
+| Correct code, wrong declared region | 4 / 0 / 1 | 11 / unresolved source; no pickup-code typed comparison |
+| Code changed from `0017` to `17`, same eligible annotated metadata | 4 / 1 / 0 | 10 / block written mismatch |
+
+These are five designed alternatives, not a document benchmark, provider responses, independent observations or accuracy estimates. The printed report shows row decisions, pickup-code literal and source status, whether a typed comparison ran, underlying exit, and exact constructed input/report hashes. The outer recipe exits 0 only if all five fixed local report byte fingerprints and expected checks match; it intentionally demonstrates underlying refusal-to-proceed exits 10 and 11. Invalid recipe arguments exit 2, local/integrity/child/output failure exits 3 with a fixed diagnostic; disregard incomplete output. All original comparator/reviewer rules remain unchanged. High declared confidence cannot override a decisive mismatch **after** eligibility; unsupported or insufficient metadata may instead hold. Never supply invented annotations to a real response.
+
+The recipe pins the small fixed fixture and reviewer bytes before invocation, uses only the fixed local CLI and absolute trusted PATH entries, with a timeout and post-capture size/fingerprint check. It requires a trusted checkout/runtimes and unchanged source, not a sandbox, streaming cap or authenticity attestation. No results are persisted by the recipe. A matching constructed check is not permission to synthesize, send or act.
+
 ## Frozen synthetic source
 
 - [Invented pickup order PDF](fixture/synthetic-pickup-order.pdf), one A4 page. The distractor reservation reference `R-712` is not the pickup code.

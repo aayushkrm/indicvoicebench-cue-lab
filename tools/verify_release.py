@@ -57,14 +57,17 @@ d1bc9b89b417b81c0982de4058f9a5c985ffd9754e14cbee4060541f6ce16989  currency-words
 117ad348416f674000e92b4e0c2d1632b48abdc896b6de16b8dc1018ecbd3cd3  docs/CHANGE_REVIEW_POLICY.md
 e41869796597a68fdeadfe04b612e5b36f2ce35b3e8d9c19287efad00defd99c  docs/METHODOLOGY.md
 c74dbe4c6f12a277c43e92f831479a76ecb272a5eeb1d7bedd58ce30a9b7ddd7  docs/evidence-flow.svg
-3b33168767f5518770e2082244b38261a97f14df57e82b305ed27bfb1e4aff24  document-source-review/MANIFEST.sha256
-ccf741c1d139201696f1ba44ef1eedafb2979b4be617a1b049c1b874c8cf551f  document-source-review/README.md
+45fc10e8f7bfcd210f3e6f8d1b4435d7d084dc767ecf84952543460af8b6810e  document-source-review/MANIFEST.sha256
+662a11b43c67bb2ba3a11e1a7b6a2304e9c84dad2e356f0754176018d6f3a932  document-source-review/README.md
 7c8fdcca968304455a6c5a237652022d30ff814aa5275495b7efb7196c7fc4cf  document-source-review/fixture/constructed-mock-extract.json
 b80f4f33e30438fdf3d6a922b48798222b41f71048e432c5c2c9661071b7bc0c  document-source-review/fixture/expected-regions.json
 726196e6ad3ed72cc191131c39bea43dd62d030775e763b83ed1b1d45a84cfa5  document-source-review/fixture/schema.json
 812cfeb0bd62cd09d6eb43a7a7b044353e2b21f7cb7625f629c6fba9924a59ea  document-source-review/fixture/synthetic-pickup-order.pdf
 0ec409ee4226a4c663118ec9b362a3fc6dab9f7ab7aa794c2d8dbe0cfdc8260d  document-source-review/review_extract.py
+33bb1dfcb2b8883a045693c71fd25db52d24b3f0abea3ecbf4ce8265acbf62cb  document-source-review/source-walkthrough-controls.json
+7633330a2594d60ce6f36bafe37a51ed710d95f133b9770a21b4e13420bccd2d  document-source-review/source_walkthrough.py
 e2e3bcf97836840d1a213d3a0a09edbda3e2cd40056ea33280f6ed67931214a2  document-source-review/test_review_extract.py
+8469f94d9c68e1619dd1c45f92a7fc226c335e9f699952269b5b3d7f02ce057e  document-source-review/test_source_walkthrough.py
 1b5b09117a188acaf1303b446a5fcd266e136b01dfa385a1a3aff1b1504183e5  field-batch/MANIFEST.sha256
 376f0bcf9a5a8574c8f781776d2663c7eb7e699d38edf892f0c6a77453a17c68  field-batch/POLICY-BOUND-REVIEW.md
 92fc1af775d4d44a94e92a291cf2e6c542b53f8ed2a1081cf0c8f34b2d8dbea9  field-batch/POLICY-GATE-STDIN.md
@@ -188,7 +191,7 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = 'b6914decab000fbbaeab2c4b5d0719476096c697fff89e2a184300d3a7580ad0'
+PINNED['tests/test_verify_release.py'] = 'adb2b0146efaca9199f5035e82e23aa1bfa581977df900822c6d9eebb7a58455'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'document-source-review', 'field-batch', 'hindi-clock', 'listener-audit', 'literal-digits', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -240,6 +243,7 @@ SUITES = (
     ('script-change-gate-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_script_change_gate.py', '-q'), 'unittest', 14, 'constructed paired script-change transitions, exact v2 traces and boundary methods'),
     ('bound-script-review-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_bound_script_review.py', '-q'), 'unittest', 10, 'constructed exact bound snapshot/span, original gate report and capture/source/fault methods'),
     ('document-source-review-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'document-source-review', '-p', 'test_review_extract.py', '-q'), 'unittest', 10, 'fixed synthetic document metadata, original written traces and mandatory visible-only hold methods'),
+    ('document-source-walkthrough-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'document-source-review', '-p', 'test_source_walkthrough.py', '-q'), 'unittest', 5, 'fixed invented document source-gate walkthrough and exact local failure controls'),
     ('gate-stdin-tests', 'python', 'field-batch', ('-m', 'unittest', 'test_gate_stdin', 'test_gate_stdin_recipe', '-q'), 'unittest', 20, 'constructed raw JSON/FD, exact gate report, fixed-source transport and fixed invented voice-workflow recipe methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 35, 'mock transcription, local-input and optional captured-WAV digest methods'),
     ('transcript-review-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'review_transcript_tests', '-q'), 'unittest', 16, 'constructed declared intent and receipt Core traces, mock stdout handoff and bounded source, worker, FD and explicit paired-file capture methods'),

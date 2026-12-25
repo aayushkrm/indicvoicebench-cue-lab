@@ -1,0 +1,107 @@
+{
+  "scope": "Prospectively fixed original written source review only; no provider output",
+  "pins": {
+    "review_extract.py": "0ec409ee4226a4c663118ec9b362a3fc6dab9f7ab7aa794c2d8dbe0cfdc8260d",
+    "fixture/constructed-mock-extract.json": "7c8fdcca968304455a6c5a237652022d30ff814aa5275495b7efb7196c7fc4cf",
+    "fixture/schema.json": "726196e6ad3ed72cc191131c39bea43dd62d030775e763b83ed1b1d45a84cfa5",
+    "fixture/synthetic-pickup-order.pdf": "812cfeb0bd62cd09d6eb43a7a7b044353e2b21f7cb7625f629c6fba9924a59ea",
+    "fixture/expected-regions.json": "b80f4f33e30438fdf3d6a922b48798222b41f71048e432c5c2c9661071b7bc0c"
+  },
+  "cases": [
+    {
+      "case": "coherent-full",
+      "input_sha256": "dc32f7703606121303fef8f6945c4a8c07c382d16aa84ef899752512fbe7cba9",
+      "inner_sha256": "7c8fdcca968304455a6c5a237652022d30ff814aa5275495b7efb7196c7fc4cf",
+      "exit": 0,
+      "stdout_bytes": 2729,
+      "stdout_sha256": "6f3467598f10ec517bef1776be802a100c1df7b3d10bc62979d299deb8986a56",
+      "status": "ALL_WRITTEN_SOURCE_CHECKS_ACCEPTED",
+      "counts": [
+        5,
+        0,
+        0
+      ],
+      "pickup_literal_match": true,
+      "pickup_source": "declared_bbox_within_region_and_covers_center",
+      "pickup_typed": "ACCEPT",
+      "pickup_reason": "typed_written_check",
+      "pickup_decision": "ACCEPT"
+    },
+    {
+      "case": "full-missing-annotations",
+      "input_sha256": "a34c8190f014b08ce9f0f3319fa80838ee343182f43539d762b015b30bdfa64f",
+      "inner_sha256": "424a83d352c448c1c6eaa0790a4451e3aa988db2290c7d3e71bf7310863c4ec3",
+      "exit": 11,
+      "stdout_bytes": 1368,
+      "stdout_sha256": "2d373323002643af0aaef90deeeee5418787938980890d47d73207b2c266995b",
+      "status": "HOLD_UNRESOLVED_SOURCE_REVIEW",
+      "counts": [
+        0,
+        0,
+        5
+      ],
+      "pickup_literal_match": true,
+      "pickup_source": "unverified",
+      "pickup_typed": null,
+      "pickup_reason": "missing_annotations",
+      "pickup_decision": "ABSTAIN"
+    },
+    {
+      "case": "caller-visible-only",
+      "input_sha256": "6c571010de722333a0c30a28e67e0130ea74e41a39bcc64a9b8c78a5d6968655",
+      "inner_sha256": "5fdf228509ef69af5a7222245c5d802c654d54d1749cb71ec7064fb0447083d4",
+      "exit": 11,
+      "stdout_bytes": 2500,
+      "stdout_sha256": "1847bd44ea099e9c155f34ccc5c03742d7d581ea4780a4eb85e594b6e55c0d90",
+      "status": "HOLD_MISSING_ANNOTATIONS",
+      "counts": [
+        5,
+        0,
+        0
+      ],
+      "pickup_literal_match": true,
+      "pickup_source": "annotations_not_supplied",
+      "pickup_typed": "ACCEPT",
+      "pickup_reason": "typed_written_check",
+      "pickup_decision": "ACCEPT"
+    },
+    {
+      "case": "correct-code-wrong-region",
+      "input_sha256": "78be5e0f840d484a1118e68f7018a587f2ac5bb06de076b6fb2497e38010e8e8",
+      "inner_sha256": "9f01f8d8612fbe8673c954e89fda0f93b448132b06e90c460e2557ba9056da8c",
+      "exit": 11,
+      "stdout_bytes": 2578,
+      "stdout_sha256": "43c8d2b542821902c56f4d7e26df2c3fcf05b9579570cf8ad28a88a9546fb6c7",
+      "status": "HOLD_UNRESOLVED_SOURCE_REVIEW",
+      "counts": [
+        4,
+        0,
+        1
+      ],
+      "pickup_literal_match": true,
+      "pickup_source": "unverified",
+      "pickup_typed": null,
+      "pickup_reason": "source_bbox_outside_region",
+      "pickup_decision": "ABSTAIN"
+    },
+    {
+      "case": "width-loss-high-confidence",
+      "input_sha256": "083af35221c4e3e4b2333a01c79d59e60d5aeb06608e84e42da827081c7723d0",
+      "inner_sha256": "046afef6098b2a85823ec3be3d8407120ef7bfbd9ece9811dcd4c5c86881817d",
+      "exit": 10,
+      "stdout_bytes": 2726,
+      "stdout_sha256": "50b790320fc5577be3f9f67cc72ee9b7105bcbaf952357344555f0ba480bab03",
+      "status": "BLOCK_DOCUMENT_FIELD_REJECT",
+      "counts": [
+        4,
+        1,
+        0
+      ],
+      "pickup_literal_match": false,
+      "pickup_source": "declared_bbox_within_region_and_covers_center",
+      "pickup_typed": "REJECT",
+      "pickup_reason": "typed_written_check",
+      "pickup_decision": "REJECT"
+    }
+  ]
+}
