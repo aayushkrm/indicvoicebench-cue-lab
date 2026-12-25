@@ -2,6 +2,8 @@
 
 The separate `review_transcript.py` consumer joins an explicit, independently prepared **written intent** to one captured JSON transcription receipt. It runs exactly one unchanged time/code Core comparison; no API request, credential access, audio, listener judgment, inferred field, normalization or rewrite. The original transcription client and browser are unchanged. This is a local written-field check, not a speech or downstream-action authorization.
 
+This page describes unbound intent/receipt version1. The same stdin tool also has an explicit [bound local receipt review version2](BOUND-RECEIPT.md) for the optional local captured-WAV digest; it never upgrades an old receipt automatically or authenticates a provider response. Version1 report and exits remain exactly as described below.
+
 ## Try a constructed example
 
 From the trusted repository root, with installed Python and Node on POSIX:

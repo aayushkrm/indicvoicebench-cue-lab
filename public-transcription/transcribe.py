@@ -240,6 +240,14 @@ class _ExpectedWavSha256Once(argparse.Action):
         setattr(namespace, self.dest, values)
 
 
+class _ReceiptOnce(argparse.Action):
+    """Reject duplicate explicit local receipt opt-in only."""
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest, False):
+            parser.error("Duplicate receipt option.")
+        setattr(namespace, self.dest, True)
+
+
 def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=None):
     out = sys.stdout if out is None else out
     err = sys.stderr if err is None else err
@@ -251,6 +259,8 @@ def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=N
                         help="Optional exact lowercase SHA-256 of the intended WAV bytes.")
     parser.add_argument("--send", action="store_true",
                         help="Authorize one upload of the selected audio to the public service.")
+    parser.add_argument("--receipt", action=_ReceiptOnce, nargs=0, default=False,
+                        help="Opt in to a local captured-WAV receipt; requires --send and --expected-wav-sha256.")
     args = parser.parse_args(argv)
     try:
         validate_options(args.model, args.language)
@@ -258,10 +268,14 @@ def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=N
         if expected is not None:
             require(bool(WAV_SHA256_PATTERN.fullmatch(expected)),
                     "Provide an exact lowercase SHA-256 for the selected WAV.")
+        require(not args.receipt or (args.send and expected is not None),
+                "Use --receipt only with --send and --expected-wav-sha256.")
         raw = read_owned_wav(args.wav)
+        captured_sha = None
         if expected is not None:
             # Bind the exact captured bytes, never a second pathname read.
-            require(hashlib.sha256(raw).hexdigest() == expected,
+            captured_sha = hashlib.sha256(raw).hexdigest()
+            require(captured_sha == expected,
                     "Selected WAV bytes do not match the expected SHA-256.")
         if not args.send:
             print("Validated locally. No request sent. Use --send only if you authorize this clip upload.", file=out)
@@ -270,6 +284,15 @@ def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=N
         reader = key_reader or os.environ.get
         result = transcribe_once(raw, args.model, args.language, reader(KEY_ENV),
                                  connection_factory=connection_factory)
+        if args.receipt:
+            # Local envelope only: the matching digest came from the captured
+            # input bytes already passed to transcribe_once, not the response
+            # or a second pathname read. No provider-attested provenance.
+            local = {"schema": "cue-lab-local-transcription-receipt/1",
+                     "wav_sha256": captured_sha, "transcript": result["transcript"]}
+            if "language_code" in result:
+                local["language_code"] = result["language_code"]
+            result = local
         # Reversible ASCII JSON escapes terminal controls; no automatic file output.
         print(json.dumps(result, ensure_ascii=True), file=out)
         return 0

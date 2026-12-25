@@ -27,6 +27,10 @@ CORE_PATH = ROOT / "src" / "cue-check.js"
 LANG_PATTERN = re.compile(r"(?:[A-Za-z]{2,3}(?:-[A-Za-z]{2})?|unknown)", re.ASCII)
 INTENT_SCHEMA = "cue-lab-written-intent/1"
 RESULT_SCHEMA = "cue-lab-written-transcript-review/1"
+BOUND_INTENT_SCHEMA = "cue-lab-written-intent/2"
+BOUND_RECEIPT_SCHEMA = "cue-lab-local-transcription-receipt/1"
+BOUND_RESULT_SCHEMA = "cue-lab-written-transcript-review/2"
+WAV_SHA256_PATTERN = re.compile(r"[0-9a-f]{64}", re.ASCII)
 STATUS_EXIT = {"accept": 0, "reject": 10, "abstain": 11}
 TRACE_FIELDS = ("state", "reason", "observed", "detail")
 
@@ -160,9 +164,41 @@ def _parse_record(raw):
     return value
 
 
+def _parse_bound(first, second, intent):
+    if (set(intent) != {"schema", "kind", "reference", "stipulatedCue", "expected_wav_sha256"}
+            or any(type(value) is not str for value in intent.values())
+            or intent["kind"] not in ("clock", "identifier")):
+        raise Refusal("invalid_bound_intent")
+    if any(len(intent[k].encode("utf-16-le")) // 2 > INTENT_UNITS
+           for k in ("reference", "stipulatedCue")):
+        raise Refusal("intent_text_limit")
+    expected = intent["expected_wav_sha256"]
+    if not WAV_SHA256_PATTERN.fullmatch(expected):
+        raise Refusal("invalid_expected_wav_sha256")
+    receipt = _parse_record(second)
+    keys = {"schema", "wav_sha256", "transcript"}
+    if (type(receipt) is not dict or set(receipt) not in (keys, keys | {"language_code"})
+            or receipt["schema"] != BOUND_RECEIPT_SCHEMA
+            or type(receipt["wav_sha256"]) is not str
+            or type(receipt["transcript"]) is not str):
+        raise Refusal("invalid_bound_receipt")
+    language = receipt.get("language_code")
+    if language is not None and (type(language) is not str or not LANG_PATTERN.fullmatch(language)):
+        raise Refusal("invalid_bound_receipt")
+    wav_hash = receipt["wav_sha256"]
+    if not WAV_SHA256_PATTERN.fullmatch(wav_hash):
+        raise Refusal("invalid_receipt_wav_sha256")
+    if wav_hash != expected:
+        raise Refusal("wav_digest_mismatch")
+    return (intent["kind"], intent["reference"], receipt["transcript"],
+            intent["stipulatedCue"], digest(first), digest(second), wav_hash)
+
+
 def _parse(raw):
     first, second = _split(raw)
     intent = _parse_record(first)
+    if type(intent) is dict and intent.get("schema") == BOUND_INTENT_SCHEMA:
+        return _parse_bound(first, second, intent)
     if (type(intent) is not dict
             or set(intent) != {"schema", "kind", "reference", "stipulatedCue"}
             or any(type(value) is not str for value in intent.values())
@@ -287,11 +323,17 @@ def _compare(kind, reference, transcript, cue):
     return _worker_trace(result.stdout, kind)
 
 
-def _report(kind, reference, transcript, cue, intent_hash, receipt_hash):
+def _report(kind, reference, transcript, cue, intent_hash, receipt_hash, wav_hash=None):
     comparison = _compare(kind, reference, transcript, cue)
     report = {"schema":RESULT_SCHEMA, "kind":kind, "intent_sha256":intent_hash,
               "receipt_sha256":receipt_hash, "core_sha256":CORE_SHA256,
               "comparison":comparison}
+    if wav_hash is not None:
+        # Equality of two declared local digests, not source authentication.
+        report = {"schema":BOUND_RESULT_SCHEMA, "kind":kind, "intent_sha256":intent_hash,
+                  "receipt_sha256":receipt_hash, "core_sha256":CORE_SHA256,
+                  "wav_sha256":wav_hash, "local_wav_digest_match":True,
+                  "comparison":comparison}
     try:
         raw = (json.dumps(report, ensure_ascii=True, allow_nan=False,
                           separators=(",", ":")) + "\n").encode("ascii")
