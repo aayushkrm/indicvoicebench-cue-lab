@@ -1,0 +1,6304 @@
+{
+  "schema": "cue-lab-civil-date-development-controls/1",
+  "classification": "CONSTRUCTED_WRITTEN_POLICY_DEVELOPMENT_NOT_SPEECH_OR_POPULATION_ACCURACY",
+  "rows": [
+    {
+      "id": "DV001",
+      "family": "all_order_pair_equal",
+      "reference": "Workshop enrollment date [YMD]: 2028-02-29.",
+      "candidate": "Workshop enrollment date [YMD]: \u0968\u0966\u0968\u096e/\u0966\u0968/\u0968\u096f.",
+      "stipulated_date": [
+        2028,
+        2,
+        29
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          2028,
+          2,
+          29
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2028,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2028-02-29"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            2028,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2028-02-29"
+        }
+      }
+    },
+    {
+      "id": "DV002",
+      "family": "all_order_pair_equal",
+      "reference": "Archive release date [YMD]: \u0968\u0966\u0968\u096d/\u0966\u096a/\u0966\u0969.",
+      "candidate": "Archive release date [DMY]: 03-04-2027.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "YMD",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV003",
+      "family": "all_order_pair_equal",
+      "reference": "Exhibition opening date [YMD]: 2031-11-30.",
+      "candidate": "Exhibition opening date [MDY]: \u0967\u0967/\u0969\u0966/\u0968\u0966\u0969\u0967.",
+      "stipulated_date": [
+        2031,
+        11,
+        30
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          2031,
+          11,
+          30
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2031,
+            11,
+            30
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2031-11-30"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            2031,
+            11,
+            30
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2031-11-30"
+        }
+      }
+    },
+    {
+      "id": "DV004",
+      "family": "all_order_pair_equal",
+      "reference": "Workshop enrollment date [DMY]: \u0968\u096f/\u0966\u0968/\u0968\u096a\u0966\u0966.",
+      "candidate": "Workshop enrollment date [YMD]: 2400-02-29.",
+      "stipulated_date": [
+        2400,
+        2,
+        29
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          2400,
+          2,
+          29
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            2400,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2400-02-29"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2400,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2400-02-29"
+        }
+      }
+    },
+    {
+      "id": "DV005",
+      "family": "all_order_pair_equal",
+      "reference": "Archive release date [DMY]: 28-02-1900.",
+      "candidate": "Archive release date [DMY]: \u0968\u096e/\u0966\u0968/\u0967\u096f\u0966\u0966.",
+      "stipulated_date": [
+        1900,
+        2,
+        28
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          1900,
+          2,
+          28
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            1900,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1900-02-28"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            1900,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1900-02-28"
+        }
+      }
+    },
+    {
+      "id": "DV006",
+      "family": "all_order_pair_equal",
+      "reference": "Exhibition opening date [DMY]: \u0966\u096f/\u0966\u096e/\u0968\u0966\u0968\u096c.",
+      "candidate": "Exhibition opening date [MDY]: 08-09-2026.",
+      "stipulated_date": [
+        2026,
+        8,
+        9
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          2026,
+          8,
+          9
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            2026,
+            8,
+            9
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2026-08-09"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2026,
+            8,
+            9
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2026-08-09"
+        }
+      }
+    },
+    {
+      "id": "DV007",
+      "family": "all_order_pair_equal",
+      "reference": "Workshop enrollment date [MDY]: 10-10-1582.",
+      "candidate": "Workshop enrollment date [YMD]: \u0967\u096b\u096e\u0968/\u0967\u0966/\u0967\u0966.",
+      "stipulated_date": [
+        1582,
+        10,
+        10
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          1582,
+          10,
+          10
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            1582,
+            10,
+            10
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1582-10-10"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            1582,
+            10,
+            10
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1582-10-10"
+        }
+      }
+    },
+    {
+      "id": "DV008",
+      "family": "all_order_pair_equal",
+      "reference": "Archive release date [MDY]: \u0966\u0967/\u0966\u0967/\u0966\u0966\u0966\u0967.",
+      "candidate": "Archive release date [DMY]: 01-01-0001.",
+      "stipulated_date": [
+        1,
+        1,
+        1
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          1,
+          1,
+          1
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "MDY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            1,
+            1,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "0001-01-01"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            1,
+            1,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "0001-01-01"
+        }
+      }
+    },
+    {
+      "id": "DV009",
+      "family": "all_order_pair_equal",
+      "reference": "Exhibition opening date [MDY]: 12-31-9999.",
+      "candidate": "Exhibition opening date [MDY]: \u0967\u0968/\u0969\u0967/\u096f\u096f\u096f\u096f.",
+      "stipulated_date": [
+        9999,
+        12,
+        31
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          9999,
+          12,
+          31
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            9999,
+            12,
+            31
+          ],
+          "canonical_ascii_yyyy_mm_dd": "9999-12-31"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            9999,
+            12,
+            31
+          ],
+          "canonical_ascii_yyyy_mm_dd": "9999-12-31"
+        }
+      }
+    },
+    {
+      "id": "DV010",
+      "family": "valid_boundary_equal",
+      "reference": "Workshop enrollment date [YMD]: 0001/12/31.",
+      "candidate": "Workshop enrollment date [YMD]: 0001/12/31.",
+      "stipulated_date": [
+        1,
+        12,
+        31
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          1,
+          12,
+          31
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            1,
+            12,
+            31
+          ],
+          "canonical_ascii_yyyy_mm_dd": "0001-12-31"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            1,
+            12,
+            31
+          ],
+          "canonical_ascii_yyyy_mm_dd": "0001-12-31"
+        }
+      }
+    },
+    {
+      "id": "DV011",
+      "family": "valid_boundary_equal",
+      "reference": "Archive release date [DMY]: \u0968\u096f/\u0966\u0968/\u0966\u0966\u0966\u096a.",
+      "candidate": "Archive release date [DMY]: \u0968\u096f/\u0966\u0968/\u0966\u0966\u0966\u096a.",
+      "stipulated_date": [
+        4,
+        2,
+        29
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          4,
+          2,
+          29
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            4,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "0004-02-29"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            4,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "0004-02-29"
+        }
+      }
+    },
+    {
+      "id": "DV012",
+      "family": "valid_boundary_equal",
+      "reference": "Exhibition opening date [MDY]: 02/28/0100.",
+      "candidate": "Exhibition opening date [MDY]: 02/28/0100.",
+      "stipulated_date": [
+        100,
+        2,
+        28
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          100,
+          2,
+          28
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            100,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "0100-02-28"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            100,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "0100-02-28"
+        }
+      }
+    },
+    {
+      "id": "DV013",
+      "family": "valid_boundary_equal",
+      "reference": "Workshop enrollment date [YMD]: \u0966\u096a\u0966\u0966/\u0966\u0968/\u0968\u096f.",
+      "candidate": "Workshop enrollment date [YMD]: \u0966\u096a\u0966\u0966/\u0966\u0968/\u0968\u096f.",
+      "stipulated_date": [
+        400,
+        2,
+        29
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          400,
+          2,
+          29
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            400,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "0400-02-29"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            400,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "0400-02-29"
+        }
+      }
+    },
+    {
+      "id": "DV014",
+      "family": "valid_boundary_equal",
+      "reference": "Archive release date [DMY]: 05/10/1582.",
+      "candidate": "Archive release date [DMY]: 05/10/1582.",
+      "stipulated_date": [
+        1582,
+        10,
+        5
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          1582,
+          10,
+          5
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            1582,
+            10,
+            5
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1582-10-05"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            1582,
+            10,
+            5
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1582-10-05"
+        }
+      }
+    },
+    {
+      "id": "DV015",
+      "family": "valid_boundary_equal",
+      "reference": "Exhibition opening date [MDY]: \u0966\u0968/\u0968\u096f/\u0967\u096c\u0966\u0966.",
+      "candidate": "Exhibition opening date [MDY]: \u0966\u0968/\u0968\u096f/\u0967\u096c\u0966\u0966.",
+      "stipulated_date": [
+        1600,
+        2,
+        29
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          1600,
+          2,
+          29
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            1600,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1600-02-29"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            1600,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1600-02-29"
+        }
+      }
+    },
+    {
+      "id": "DV016",
+      "family": "valid_boundary_equal",
+      "reference": "Workshop enrollment date [YMD]: 1700/02/28.",
+      "candidate": "Workshop enrollment date [YMD]: 1700/02/28.",
+      "stipulated_date": [
+        1700,
+        2,
+        28
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          1700,
+          2,
+          28
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            1700,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1700-02-28"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            1700,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1700-02-28"
+        }
+      }
+    },
+    {
+      "id": "DV017",
+      "family": "valid_boundary_equal",
+      "reference": "Archive release date [DMY]: \u0968\u096e/\u0966\u0968/\u0967\u096e\u0966\u0966.",
+      "candidate": "Archive release date [DMY]: \u0968\u096e/\u0966\u0968/\u0967\u096e\u0966\u0966.",
+      "stipulated_date": [
+        1800,
+        2,
+        28
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          1800,
+          2,
+          28
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            1800,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1800-02-28"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            1800,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1800-02-28"
+        }
+      }
+    },
+    {
+      "id": "DV018",
+      "family": "valid_boundary_equal",
+      "reference": "Exhibition opening date [MDY]: 03/01/1900.",
+      "candidate": "Exhibition opening date [MDY]: 03/01/1900.",
+      "stipulated_date": [
+        1900,
+        3,
+        1
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          1900,
+          3,
+          1
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            1900,
+            3,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1900-03-01"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            1900,
+            3,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1900-03-01"
+        }
+      }
+    },
+    {
+      "id": "DV019",
+      "family": "valid_boundary_equal",
+      "reference": "Workshop enrollment date [YMD]: \u0968\u0966\u0966\u0966/\u0966\u0968/\u0968\u096f.",
+      "candidate": "Workshop enrollment date [YMD]: \u0968\u0966\u0966\u0966/\u0966\u0968/\u0968\u096f.",
+      "stipulated_date": [
+        2000,
+        2,
+        29
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          2000,
+          2,
+          29
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            2000,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2000-02-29"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            2000,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2000-02-29"
+        }
+      }
+    },
+    {
+      "id": "DV020",
+      "family": "valid_boundary_equal",
+      "reference": "Archive release date [DMY]: 28/02/2100.",
+      "candidate": "Archive release date [DMY]: 28/02/2100.",
+      "stipulated_date": [
+        2100,
+        2,
+        28
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          2100,
+          2,
+          28
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            2100,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2100-02-28"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            2100,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2100-02-28"
+        }
+      }
+    },
+    {
+      "id": "DV021",
+      "family": "valid_boundary_equal",
+      "reference": "Exhibition opening date [MDY]: \u0966\u0968/\u0968\u096f/\u0968\u096a\u0966\u0966.",
+      "candidate": "Exhibition opening date [MDY]: \u0966\u0968/\u0968\u096f/\u0968\u096a\u0966\u0966.",
+      "stipulated_date": [
+        2400,
+        2,
+        29
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          2400,
+          2,
+          29
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            2400,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2400-02-29"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            2400,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2400-02-29"
+        }
+      }
+    },
+    {
+      "id": "DV022",
+      "family": "valid_boundary_equal",
+      "reference": "Workshop enrollment date [YMD]: 2025/04/30.",
+      "candidate": "Workshop enrollment date [YMD]: 2025/04/30.",
+      "stipulated_date": [
+        2025,
+        4,
+        30
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          2025,
+          4,
+          30
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            2025,
+            4,
+            30
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2025-04-30"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            2025,
+            4,
+            30
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2025-04-30"
+        }
+      }
+    },
+    {
+      "id": "DV023",
+      "family": "valid_boundary_equal",
+      "reference": "Archive release date [DMY]: \u0969\u0966/\u0966\u096c/\u0968\u0966\u0968\u096b.",
+      "candidate": "Archive release date [DMY]: \u0969\u0966/\u0966\u096c/\u0968\u0966\u0968\u096b.",
+      "stipulated_date": [
+        2025,
+        6,
+        30
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          2025,
+          6,
+          30
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            2025,
+            6,
+            30
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2025-06-30"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": [
+            2025,
+            6,
+            30
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2025-06-30"
+        }
+      }
+    },
+    {
+      "id": "DV024",
+      "family": "valid_boundary_equal",
+      "reference": "Exhibition opening date [MDY]: 01/01/9999.",
+      "candidate": "Exhibition opening date [MDY]: 01/01/9999.",
+      "stipulated_date": [
+        9999,
+        1,
+        1
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ACCEPT",
+        "reason": "equal_civil_date",
+        "stipulated_date": [
+          9999,
+          1,
+          1
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            9999,
+            1,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "9999-01-01"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": [
+            9999,
+            1,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "9999-01-01"
+        }
+      }
+    },
+    {
+      "id": "DV025",
+      "family": "different_valid_value",
+      "reference": "Workshop enrollment date [DMY]: 03-04-2027.",
+      "candidate": "Workshop enrollment date [MDY]: \u0966\u0969-\u0966\u096a-\u0968\u0966\u0968\u096d.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2027,
+            3,
+            4
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-03-04"
+        }
+      }
+    },
+    {
+      "id": "DV026",
+      "family": "different_valid_value",
+      "reference": "Workshop enrollment date [MDY]: 03-04-2027.",
+      "candidate": "Workshop enrollment date [DMY]: \u0966\u0969-\u0966\u096a-\u0968\u0966\u0968\u096d.",
+      "stipulated_date": [
+        2027,
+        3,
+        4
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2027,
+          3,
+          4
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            3,
+            4
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-03-04"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV027",
+      "family": "different_valid_value",
+      "reference": "Archive release date [YMD]: \u0968\u0966\u0966\u0966-\u0966\u0968-\u0968\u096e.",
+      "candidate": "Archive release date [DMY]: 29-02-2000.",
+      "stipulated_date": [
+        2000,
+        2,
+        28
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2000,
+          2,
+          28
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2000,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2000-02-28"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2000,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2000-02-29"
+        }
+      }
+    },
+    {
+      "id": "DV028",
+      "family": "different_valid_value",
+      "reference": "Archive release date [DMY]: \u0968\u096f-\u0966\u0968-\u0968\u0966\u0966\u0966.",
+      "candidate": "Archive release date [YMD]: 2000-02-28.",
+      "stipulated_date": [
+        2000,
+        2,
+        29
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2000,
+          2,
+          29
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2000,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2000-02-29"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2000,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2000-02-28"
+        }
+      }
+    },
+    {
+      "id": "DV029",
+      "family": "different_valid_value",
+      "reference": "Exhibition opening date [MDY]: 02-28-1900.",
+      "candidate": "Exhibition opening date [YMD]: \u0967\u096f\u0966\u0966-\u0966\u0969-\u0966\u0967.",
+      "stipulated_date": [
+        1900,
+        2,
+        28
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          1900,
+          2,
+          28
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            1900,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1900-02-28"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            1900,
+            3,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1900-03-01"
+        }
+      }
+    },
+    {
+      "id": "DV030",
+      "family": "different_valid_value",
+      "reference": "Exhibition opening date [YMD]: 1900-03-01.",
+      "candidate": "Exhibition opening date [MDY]: \u0966\u0968-\u0968\u096e-\u0967\u096f\u0966\u0966.",
+      "stipulated_date": [
+        1900,
+        3,
+        1
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          1900,
+          3,
+          1
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            1900,
+            3,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1900-03-01"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            1900,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1900-02-28"
+        }
+      }
+    },
+    {
+      "id": "DV031",
+      "family": "different_valid_value",
+      "reference": "Workshop enrollment date [YMD]: \u0968\u0966\u0968\u096b-\u0967\u0968-\u0969\u0967.",
+      "candidate": "Workshop enrollment date [MDY]: 01-01-2026.",
+      "stipulated_date": [
+        2025,
+        12,
+        31
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2025,
+          12,
+          31
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2025,
+            12,
+            31
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2025-12-31"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2026,
+            1,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2026-01-01"
+        }
+      }
+    },
+    {
+      "id": "DV032",
+      "family": "different_valid_value",
+      "reference": "Workshop enrollment date [MDY]: \u0966\u0967-\u0966\u0967-\u0968\u0966\u0968\u096c.",
+      "candidate": "Workshop enrollment date [YMD]: 2025-12-31.",
+      "stipulated_date": [
+        2026,
+        1,
+        1
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2026,
+          1,
+          1
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2026,
+            1,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2026-01-01"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2025,
+            12,
+            31
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2025-12-31"
+        }
+      }
+    },
+    {
+      "id": "DV033",
+      "family": "different_valid_value",
+      "reference": "Archive release date [DMY]: 01-01-0001.",
+      "candidate": "Archive release date [MDY]: \u0966\u0967-\u0966\u0968-\u0966\u0966\u0966\u0967.",
+      "stipulated_date": [
+        1,
+        1,
+        1
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          1,
+          1,
+          1
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            1,
+            1,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "0001-01-01"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            1,
+            1,
+            2
+          ],
+          "canonical_ascii_yyyy_mm_dd": "0001-01-02"
+        }
+      }
+    },
+    {
+      "id": "DV034",
+      "family": "different_valid_value",
+      "reference": "Archive release date [MDY]: 01-02-0001.",
+      "candidate": "Archive release date [DMY]: \u0966\u0967-\u0966\u0967-\u0966\u0966\u0966\u0967.",
+      "stipulated_date": [
+        1,
+        1,
+        2
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          1,
+          1,
+          2
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            1,
+            1,
+            2
+          ],
+          "canonical_ascii_yyyy_mm_dd": "0001-01-02"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            1,
+            1,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "0001-01-01"
+        }
+      }
+    },
+    {
+      "id": "DV035",
+      "family": "different_valid_value",
+      "reference": "Exhibition opening date [MDY]: \u0967\u0968-\u0969\u0967-\u096f\u096f\u096f\u096f.",
+      "candidate": "Exhibition opening date [DMY]: 30-12-9999.",
+      "stipulated_date": [
+        9999,
+        12,
+        31
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          9999,
+          12,
+          31
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            9999,
+            12,
+            31
+          ],
+          "canonical_ascii_yyyy_mm_dd": "9999-12-31"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            9999,
+            12,
+            30
+          ],
+          "canonical_ascii_yyyy_mm_dd": "9999-12-30"
+        }
+      }
+    },
+    {
+      "id": "DV036",
+      "family": "different_valid_value",
+      "reference": "Exhibition opening date [DMY]: \u0969\u0966-\u0967\u0968-\u096f\u096f\u096f\u096f.",
+      "candidate": "Exhibition opening date [MDY]: 12-31-9999.",
+      "stipulated_date": [
+        9999,
+        12,
+        30
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          9999,
+          12,
+          30
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            9999,
+            12,
+            30
+          ],
+          "canonical_ascii_yyyy_mm_dd": "9999-12-30"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            9999,
+            12,
+            31
+          ],
+          "canonical_ascii_yyyy_mm_dd": "9999-12-31"
+        }
+      }
+    },
+    {
+      "id": "DV037",
+      "family": "different_valid_value",
+      "reference": "Workshop enrollment date [YMD]: 1582-10-04.",
+      "candidate": "Workshop enrollment date [DMY]: \u0967\u0966-\u0967\u0966-\u0967\u096b\u096e\u0968.",
+      "stipulated_date": [
+        1582,
+        10,
+        4
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          1582,
+          10,
+          4
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            1582,
+            10,
+            4
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1582-10-04"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            1582,
+            10,
+            10
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1582-10-10"
+        }
+      }
+    },
+    {
+      "id": "DV038",
+      "family": "different_valid_value",
+      "reference": "Workshop enrollment date [DMY]: 10-10-1582.",
+      "candidate": "Workshop enrollment date [YMD]: \u0967\u096b\u096e\u0968-\u0967\u0966-\u0966\u096a.",
+      "stipulated_date": [
+        1582,
+        10,
+        10
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          1582,
+          10,
+          10
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            1582,
+            10,
+            10
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1582-10-10"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            1582,
+            10,
+            4
+          ],
+          "canonical_ascii_yyyy_mm_dd": "1582-10-04"
+        }
+      }
+    },
+    {
+      "id": "DV039",
+      "family": "different_valid_value",
+      "reference": "Archive release date [DMY]: \u0968\u096f-\u0966\u0968-\u0968\u096a\u0966\u0966.",
+      "candidate": "Archive release date [YMD]: 2400-03-01.",
+      "stipulated_date": [
+        2400,
+        2,
+        29
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2400,
+          2,
+          29
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2400,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2400-02-29"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2400,
+            3,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2400-03-01"
+        }
+      }
+    },
+    {
+      "id": "DV040",
+      "family": "different_valid_value",
+      "reference": "Archive release date [YMD]: \u0968\u096a\u0966\u0966-\u0966\u0969-\u0966\u0967.",
+      "candidate": "Archive release date [DMY]: 29-02-2400.",
+      "stipulated_date": [
+        2400,
+        3,
+        1
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2400,
+          3,
+          1
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2400,
+            3,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2400-03-01"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2400,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2400-02-29"
+        }
+      }
+    },
+    {
+      "id": "DV041",
+      "family": "different_valid_value",
+      "reference": "Exhibition opening date [MDY]: 01-11-2029.",
+      "candidate": "Exhibition opening date [DMY]: \u0966\u0967-\u0967\u0967-\u0968\u0966\u0968\u096f.",
+      "stipulated_date": [
+        2029,
+        1,
+        11
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2029,
+          1,
+          11
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2029,
+            1,
+            11
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2029-01-11"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2029,
+            11,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2029-11-01"
+        }
+      }
+    },
+    {
+      "id": "DV042",
+      "family": "different_valid_value",
+      "reference": "Exhibition opening date [DMY]: 01-11-2029.",
+      "candidate": "Exhibition opening date [MDY]: \u0966\u0967-\u0967\u0967-\u0968\u0966\u0968\u096f.",
+      "stipulated_date": [
+        2029,
+        11,
+        1
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2029,
+          11,
+          1
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2029,
+            11,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2029-11-01"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2029,
+            1,
+            11
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2029-01-11"
+        }
+      }
+    },
+    {
+      "id": "DV043",
+      "family": "different_valid_value",
+      "reference": "Workshop enrollment date [DMY]: \u0969\u0966-\u0966\u096a-\u0968\u0966\u0968\u096d.",
+      "candidate": "Workshop enrollment date [MDY]: 05-01-2027.",
+      "stipulated_date": [
+        2027,
+        4,
+        30
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2027,
+          4,
+          30
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2027,
+            4,
+            30
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-30"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            5,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-05-01"
+        }
+      }
+    },
+    {
+      "id": "DV044",
+      "family": "different_valid_value",
+      "reference": "Workshop enrollment date [MDY]: \u0966\u096b-\u0966\u0967-\u0968\u0966\u0968\u096d.",
+      "candidate": "Workshop enrollment date [DMY]: 30-04-2027.",
+      "stipulated_date": [
+        2027,
+        5,
+        1
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2027,
+          5,
+          1
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2027,
+            5,
+            1
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-05-01"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            30
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-30"
+        }
+      }
+    },
+    {
+      "id": "DV045",
+      "family": "different_valid_value",
+      "reference": "Archive release date [YMD]: 2024-02-29.",
+      "candidate": "Archive release date [YMD]: \u0968\u0966\u0968\u096e-\u0966\u0968-\u0968\u096f.",
+      "stipulated_date": [
+        2024,
+        2,
+        29
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2024,
+          2,
+          29
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2024,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2024-02-29"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2028,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2028-02-29"
+        }
+      }
+    },
+    {
+      "id": "DV046",
+      "family": "different_valid_value",
+      "reference": "Archive release date [YMD]: 2028-02-29.",
+      "candidate": "Archive release date [YMD]: \u0968\u0966\u0968\u096a-\u0966\u0968-\u0968\u096f.",
+      "stipulated_date": [
+        2028,
+        2,
+        29
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2028,
+          2,
+          29
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2028,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2028-02-29"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2024,
+            2,
+            29
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2024-02-29"
+        }
+      }
+    },
+    {
+      "id": "DV047",
+      "family": "different_valid_value",
+      "reference": "Exhibition opening date [MDY]: \u0966\u0968-\u0968\u096e-\u0968\u0967\u0966\u0966.",
+      "candidate": "Exhibition opening date [DMY]: 28-02-2101.",
+      "stipulated_date": [
+        2100,
+        2,
+        28
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2100,
+          2,
+          28
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2100,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2100-02-28"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2101,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2101-02-28"
+        }
+      }
+    },
+    {
+      "id": "DV048",
+      "family": "different_valid_value",
+      "reference": "Exhibition opening date [DMY]: \u0968\u096e-\u0966\u0968-\u0968\u0967\u0966\u0967.",
+      "candidate": "Exhibition opening date [MDY]: 02-28-2100.",
+      "stipulated_date": [
+        2101,
+        2,
+        28
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "REJECT",
+        "reason": "different_civil_date",
+        "stipulated_date": [
+          2101,
+          2,
+          28
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": [
+            2101,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2101-02-28"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2100,
+            2,
+            28
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2100-02-28"
+        }
+      }
+    },
+    {
+      "id": "DV049",
+      "family": "non_string",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": null,
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "non_string",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV050",
+      "family": "non_string",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": true,
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "non_string",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV051",
+      "family": "non_string",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": 17,
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "non_string",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV052",
+      "family": "non_string",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": 4.5,
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "non_string",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV053",
+      "family": "non_string",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": [],
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "non_string",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV054",
+      "family": "non_string",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": {
+        "text": "date"
+      },
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "non_string",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV055",
+      "family": "cap",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "context_syntax",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV056",
+      "family": "cap",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "length_cap",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV057",
+      "family": "context_syntax",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "context_syntax",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV058",
+      "family": "context_syntax",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-04-03",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "context_syntax",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV059",
+      "family": "context_syntax",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": " Workshop enrollment date [YMD]: 2027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "context_syntax",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV060",
+      "family": "context_syntax",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-04-03. ",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "context_syntax",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV061",
+      "family": "context_syntax",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "workshop enrollment date [YMD]: 2027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "context_syntax",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV062",
+      "family": "context_syntax",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment day [YMD]: 2027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "context_syntax",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV063",
+      "family": "context_syntax",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date\u00a0[YMD]: 2027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "context_syntax",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV064",
+      "family": "context_syntax",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "The Workshop enrollment date [YMD]: 2027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "context_syntax",
+          "context": null,
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV065",
+      "family": "qualifier_or_context",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date maybe [YMD]: 2027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "order_syntax",
+          "context": "workshop_enrollment",
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV066",
+      "family": "missing_or_bad_order",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date 2027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "order_syntax",
+          "context": "workshop_enrollment",
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV067",
+      "family": "missing_or_bad_order",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [ymd]: 2027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "order_syntax",
+          "context": "workshop_enrollment",
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV068",
+      "family": "missing_or_bad_order",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD] : 2027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "order_syntax",
+          "context": "workshop_enrollment",
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV069",
+      "family": "missing_or_bad_order",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]:2027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "order_syntax",
+          "context": "workshop_enrollment",
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV070",
+      "family": "missing_or_bad_order",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MYD]: 04-2027-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "order_syntax",
+          "context": "workshop_enrollment",
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV071",
+      "family": "missing_or_bad_order",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date  [YMD]: 2027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "order_syntax",
+          "context": "workshop_enrollment",
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV072",
+      "family": "missing_or_bad_order",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]:\u00a02027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "order_syntax",
+          "context": "workshop_enrollment",
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV073",
+      "family": "missing_or_bad_order",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD][DMY]: 2027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "order_syntax",
+          "context": "workshop_enrollment",
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV074",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 27-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV075",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 02027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV076",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-4-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV077",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-04-3.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV078",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-04/03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV079",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027.04.03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV080",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027\u201304\u201303.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV081",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 20270403.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV082",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027--04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV083",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]:  2027-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV084",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-04-03..",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV085",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-04-03T10:00.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV086",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-04-03Z.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV087",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-04-03 or 2027-04-04.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV088",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-04-03 maybe.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV089",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: next month.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV090",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: April 3, 2027.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV091",
+      "family": "bad_shape_or_extra_text",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-W13-6.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV092",
+      "family": "unsupported_digit_set",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: \uff12\uff10\uff12\uff17-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "unsupported_digit_set",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV093",
+      "family": "unsupported_digit_set",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: \u0968\u0966\u0968\u096d-0\uff14-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "unsupported_digit_set",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV094",
+      "family": "unsupported_digit_set",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-0\u0663-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "unsupported_digit_set",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV095",
+      "family": "unsupported_digit_set",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-0a-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "unsupported_digit_set",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV096",
+      "family": "unsupported_digit_set",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-0\u200d-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "unsupported_digit_set",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV097",
+      "family": "unsupported_digit_set",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-0\n-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "unsupported_digit_set",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV098",
+      "family": "unsupported_digit_set",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-0\ud800-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "unsupported_digit_set",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV099",
+      "family": "unsupported_digit_set",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-0\ud83d\ude00-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "unsupported_digit_set",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV100",
+      "family": "unsupported_digit_set",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-+4-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "unsupported_digit_set",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV101",
+      "family": "unsupported_digit_set",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-\u0966\uff14-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "unsupported_digit_set",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV102",
+      "family": "mixed_digit_scripts",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: \u0968\u0966\u0968\u096d-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "mixed_digit_scripts",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV103",
+      "family": "mixed_digit_scripts",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 202\u096d-04-03.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "mixed_digit_scripts",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV104",
+      "family": "mixed_digit_scripts",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [DMY]: \u0966\u0969/\u0966\u096a/2027.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "mixed_digit_scripts",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV105",
+      "family": "mixed_digit_scripts",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: 04-\u0966\u0969-\u0968\u0966\u0968\u096d.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "mixed_digit_scripts",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV106",
+      "family": "invalid_gregorian_date",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 0000-01-01.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "invalid_gregorian_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV107",
+      "family": "invalid_gregorian_date",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: \u0968\u0966\u0968\u096d-\u0966\u0966-\u0966\u0967.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "invalid_gregorian_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV108",
+      "family": "invalid_gregorian_date",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-13-01.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "invalid_gregorian_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV109",
+      "family": "invalid_gregorian_date",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: \u0968\u0966\u0968\u096d-\u0966\u096a-\u0966\u0966.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "invalid_gregorian_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV110",
+      "family": "invalid_gregorian_date",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2027-04-31.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "invalid_gregorian_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV111",
+      "family": "invalid_gregorian_date",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [DMY]: \u0969\u0967/\u0966\u096c/\u0968\u0966\u0968\u096d.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "invalid_gregorian_date",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV112",
+      "family": "invalid_gregorian_date",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: 09-31-2027.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "invalid_gregorian_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV113",
+      "family": "invalid_gregorian_date",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: \u0968\u0966\u0968\u096d-\u0966\u0968-\u0968\u096f.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "invalid_gregorian_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV114",
+      "family": "invalid_gregorian_date",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [DMY]: 29/02/1900.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "invalid_gregorian_date",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": "/",
+          "digit_script": "ascii",
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV115",
+      "family": "invalid_gregorian_date",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: \u0966\u0968/\u0968\u096f/\u0968\u0967\u0966\u0966.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "invalid_gregorian_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "/",
+          "digit_script": "devanagari",
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV116",
+      "family": "invalid_gregorian_date",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: 2000-02-30.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "invalid_gregorian_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV117",
+      "family": "invalid_gregorian_date",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [YMD]: \u0968\u0966\u0968\u096d-\u0966\u0967-\u0969\u0968.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "invalid_gregorian_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "devanagari",
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV118",
+      "family": "context_mismatch_same",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Archive release date [MDY]: 04-03-2027.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "context_mismatch",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "archive_release",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV119",
+      "family": "context_mismatch_changed",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Exhibition opening date [DMY]: 04-04-2027.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "context_mismatch",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "exhibition_opening",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            4
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-04"
+        }
+      }
+    },
+    {
+      "id": "DV120",
+      "family": "invalid_stipulation",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: 04-03-2027.",
+      "stipulated_date": null,
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "invalid_stipulated_date",
+        "stipulated_date": null,
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV121",
+      "family": "invalid_stipulation",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: 04-03-2027.",
+      "stipulated_date": [],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "invalid_stipulated_date",
+        "stipulated_date": null,
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV122",
+      "family": "invalid_stipulation",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: 04-03-2027.",
+      "stipulated_date": [
+        2027,
+        4
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "invalid_stipulated_date",
+        "stipulated_date": null,
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV123",
+      "family": "invalid_stipulation",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: 04-03-2027.",
+      "stipulated_date": [
+        2027,
+        4,
+        3,
+        1
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "invalid_stipulated_date",
+        "stipulated_date": null,
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV124",
+      "family": "invalid_stipulation",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: 04-03-2027.",
+      "stipulated_date": [
+        true,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "invalid_stipulated_date",
+        "stipulated_date": null,
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV125",
+      "family": "invalid_stipulation",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: 04-03-2027.",
+      "stipulated_date": [
+        2027,
+        4.0,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "invalid_stipulated_date",
+        "stipulated_date": null,
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV126",
+      "family": "invalid_stipulation",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: 04-03-2027.",
+      "stipulated_date": [
+        "2027",
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "invalid_stipulated_date",
+        "stipulated_date": null,
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV127",
+      "family": "invalid_stipulation",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: 04-03-2027.",
+      "stipulated_date": {
+        "year": 2027,
+        "month": 4,
+        "day": 3
+      },
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "invalid_stipulated_date",
+        "stipulated_date": null,
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV128",
+      "family": "invalid_stipulation",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: 04-03-2027.",
+      "stipulated_date": [
+        2027,
+        2,
+        29
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "invalid_stipulated_date",
+        "stipulated_date": null,
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV129",
+      "family": "invalid_stipulation",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: 04-03-2027.",
+      "stipulated_date": [
+        0,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "invalid_stipulated_date",
+        "stipulated_date": null,
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV130",
+      "family": "reference_mismatch_candidate_supported",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: 04-03-2027.",
+      "stipulated_date": [
+        2027,
+        4,
+        4
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "reference_stipulation_mismatch",
+        "stipulated_date": [
+          2027,
+          4,
+          4
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV131",
+      "family": "precedence_mismatch_over_candidate_unsupported",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [DMY]: 03/04/27.",
+      "stipulated_date": [
+        2027,
+        4,
+        4
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "reference_stipulation_mismatch",
+        "stipulated_date": [
+          2027,
+          4,
+          4
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV132",
+      "family": "precedence_invalid_stip_over_candidate",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [DMY]: 03/04/27.",
+      "stipulated_date": null,
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "invalid_stipulated_date",
+        "stipulated_date": null,
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV133",
+      "family": "precedence_reference_over_invalid_stip",
+      "reference": "Workshop enrollment date 2027-04-03.",
+      "candidate": "Workshop enrollment date [MDY]: 04-03-2027.",
+      "stipulated_date": null,
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "reference_unsupported",
+        "stipulated_date": null,
+        "reference": {
+          "supported": false,
+          "reason": "order_syntax",
+          "context": "workshop_enrollment",
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "MDY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV134",
+      "family": "reference_unsupported_candidate_supported",
+      "reference": "Workshop enrollment date 2027-04-03.",
+      "candidate": "Workshop enrollment date [DMY]: 03-04-2027.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "reference_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": false,
+          "reason": "order_syntax",
+          "context": "workshop_enrollment",
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        },
+        "candidate": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        }
+      }
+    },
+    {
+      "id": "DV135",
+      "family": "precedence_reference_over_candidate",
+      "reference": "Workshop enrollment date 2027-04-03.",
+      "candidate": "Workshop enrollment date [DMY]: 03/04/27.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "reference_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": false,
+          "reason": "order_syntax",
+          "context": "workshop_enrollment",
+          "order": null,
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    },
+    {
+      "id": "DV136",
+      "family": "candidate_unsupported_ref_valid",
+      "reference": "Workshop enrollment date [YMD]: 2027-04-03.",
+      "candidate": "Workshop enrollment date [DMY]: 03/04/27.",
+      "stipulated_date": [
+        2027,
+        4,
+        3
+      ],
+      "expected": {
+        "schema": "cue-lab-civil-date-comparison/1",
+        "decision": "ABSTAIN",
+        "reason": "candidate_unsupported",
+        "stipulated_date": [
+          2027,
+          4,
+          3
+        ],
+        "reference": {
+          "supported": true,
+          "reason": "parsed_exact_civil_date",
+          "context": "workshop_enrollment",
+          "order": "YMD",
+          "separator": "-",
+          "digit_script": "ascii",
+          "ymd": [
+            2027,
+            4,
+            3
+          ],
+          "canonical_ascii_yyyy_mm_dd": "2027-04-03"
+        },
+        "candidate": {
+          "supported": false,
+          "reason": "date_shape",
+          "context": "workshop_enrollment",
+          "order": "DMY",
+          "separator": null,
+          "digit_script": null,
+          "ymd": null,
+          "canonical_ascii_yyyy_mm_dd": null
+        }
+      }
+    }
+  ]
+}

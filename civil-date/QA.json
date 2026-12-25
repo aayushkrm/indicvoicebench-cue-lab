@@ -1,0 +1,96 @@
+{
+  "actual_model_or_audio_data": false,
+  "batch_route_added": false,
+  "browser_changed": false,
+  "development": {
+    "classification": "CONSTRUCTED_VISIBLE_DEVELOPMENT_FULL_TRACES_NOT_SPEECH_OR_POPULATION_ACCURACY",
+    "decision_matches": 136,
+    "decisive": 48,
+    "discordance_ids": [],
+    "fixture_sha256": "242c359fa4fc900e55456b9e1262ed4251cc9f3ce564d54c9fe4100b90892e85",
+    "full_comparison_trace_matches": 136,
+    "matrix_expected_by_observed": {
+      "ABSTAIN": {
+        "ABSTAIN": 88,
+        "ACCEPT": 0,
+        "REJECT": 0
+      },
+      "ACCEPT": {
+        "ABSTAIN": 0,
+        "ACCEPT": 24,
+        "REJECT": 0
+      },
+      "REJECT": {
+        "ABSTAIN": 0,
+        "ACCEPT": 0,
+        "REJECT": 24
+      }
+    },
+    "observed_decision_counts": {
+      "ABSTAIN": 88,
+      "ACCEPT": 24,
+      "REJECT": 24
+    },
+    "rows": 136,
+    "schema": "cue-lab-civil-date-development-result/1",
+    "side_full_trace_matches": 272,
+    "side_supported_and_value_matches": 272,
+    "supported_side_traces": 196,
+    "unsupported_side_traces": 76,
+    "wrong_decisive": 0
+  },
+  "human_observations": 0,
+  "provider_calls": 0,
+  "reviewer_visible_regression": {
+    "classification": "CONSTRUCTED_VISIBLE_REVIEWER_FULL_TRACES_NOT_SPEECH_OR_POPULATION_ACCURACY",
+    "decision_matches": 152,
+    "decisive": 60,
+    "discordance_ids": [],
+    "fixture_sha256": "1086f56f00798e4432fc99979af5423764220416ce72f477df149f95d0d0b711",
+    "fresh_blind_holdout": false,
+    "full_comparison_trace_matches": 152,
+    "matrix_expected_by_observed": {
+      "ABSTAIN": {
+        "ABSTAIN": 92,
+        "ACCEPT": 0,
+        "REJECT": 0
+      },
+      "ACCEPT": {
+        "ABSTAIN": 0,
+        "ACCEPT": 36,
+        "REJECT": 0
+      },
+      "REJECT": {
+        "ABSTAIN": 0,
+        "ACCEPT": 0,
+        "REJECT": 24
+      }
+    },
+    "observed_decision_counts": {
+      "ABSTAIN": 92,
+      "ACCEPT": 36,
+      "REJECT": 24
+    },
+    "rows": 152,
+    "schema": "cue-lab-civil-date-reviewer-result/1",
+    "side_full_trace_matches": 304,
+    "side_supported_and_value_matches": 304,
+    "supported_side_traces": 235,
+    "unsupported_side_traces": 69,
+    "wrong_decisive": 0
+  },
+  "same_complete_fixture_replay_between_tested_runtimes": true,
+  "schema": "cue-lab-civil-date-constructed-qa/1",
+  "scope": "Constructed typed written date controls and chosen finite Gregorian arithmetic/format boundaries; no provider, speech, human or general-language accuracy",
+  "separate_constructed_arithmetic_and_format_probes": {
+    "400_year_cycle_selected_month_end_boundaries_vs_datetime": 28800,
+    "fixed_context_encoding_different_comparisons": 288,
+    "fixed_context_encoding_equal_comparisons": 288,
+    "positive_year_february_29_vs_datetime": 9999
+  },
+  "test_methods_passed_per_runtime": 17,
+  "tested_python_versions": [
+    "3.12.16",
+    "3.13.5"
+  ]
+}

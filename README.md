@@ -4,7 +4,7 @@
 
 **[Try live](https://aayushkrm.github.io/indicvoicebench-cue-lab/)** · **[Use in Python](#use-in-python)** · **[Verify locally](#verify-the-release-in-one-offline-command)**
 
-> **Evidence boundary:** The public browser runs six invented time/code examples locally. INR and tagged Hindi clock comparators are separate offline Python modules, not browser features. Optional public API clients are mock-tested; this source contains no recorded speech, model responses, measured model quality or human listening observations.
+> **Evidence boundary:** The public browser runs six invented time/code examples locally. INR, tagged Hindi clock and civil-date comparators are separate offline Python modules, not browser features. Optional public API clients are mock-tested; this source contains no recorded speech, model responses, measured model quality or human listening observations.
 
 ## A 60-second walkthrough
 
@@ -52,6 +52,7 @@ The first row resolves to 4,201 paise (**ACCEPT**). The second lacks the require
 | [INR number words](currency-words/README.md) | Fully spelled supported Indian-rupee amounts (lakh/crore and paise), with explicit word/word or numeric-reference/word mode using the unchanged numeric parser. |
 | [Hindi tagged clock](hindi-clock/README.md) | Stipulated integer minute, fixed Hindi schedule label, explicit machine h23/h12 tag and uniform ASCII/Devanagari digits. Tags are technical metadata, not official Hindi or expected speech. |
 | [Mixed batches](field-batch/README.md) | Closed explicit routes, whole-batch validation before loading needed pinned modules, unchanged traces, separate route counts; no partial output on malformed input. |
+| [Civil date](civil-date/README.md) | Standalone exact written Gregorian date fields with explicit YMD/DMY/MDY machine tags, uniform digits and a stipulated reference date. Not a mixed-batch route. |
 
 These are narrow written contracts, not general-language, financial or speech validators. Unsupported notation/changed context abstains; no guessed mode, partial amount, conversion or automatic fallback. The batch interface is in memory, without arbitrary file paths, expected labels, credentials or network requests. See each module's policy and bounded-input rules.
 

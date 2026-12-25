@@ -20,6 +20,15 @@ import time
 # It does not authenticate this verifier or its own release manifest.
 _PAYLOAD_LOCK = """60c9bdd905fcf45ac485c680d32e9773962cf061b6f041dcddd033911558a672  .gitignore
 fe78768a5b13c2cf2f8b95e579b5b2894d321c8169aad12b502cc2ad17ea3b32  browser-qa.json
+562a2096a750d8b80e1c171d79be1c47fb95980163b6bce93619dc321477a806  civil-date/MANIFEST.sha256
+fa0736992b1ea4c35a05cfd152f0b3a89b72fa0da4d37439b9b9763156da24b0  civil-date/POLICY.md
+09f586ba96a8722d2ca8241e55b53ae4d34f4e6ffe46691d25d5edc7357ffefa  civil-date/QA.json
+22513ccc251a785a6515a27bfc13abb5e9612fd6d8bf0654d931f4d02f839b9f  civil-date/README.md
+27a8ba42eb58053b72b23d553f8bf9b6da72757d60a655a8ea4a24ea25a90336  civil-date/civil_date.py
+242c359fa4fc900e55456b9e1262ed4251cc9f3ce564d54c9fe4100b90892e85  civil-date/development-controls.json
+b5e6524f3e0c7ee54be748caea3bda5c257cec52a406ed2cc98bb37ea3824faa  civil-date/evaluate_controls.py
+1086f56f00798e4432fc99979af5423764220416ce72f477df149f95d0d0b711  civil-date/reviewer-controls.json
+44f50f2abaf09bedc522be964c35b51b280615bffe93b29f96b409be6058bbe1  civil-date/test_civil_date.py
 9b551111577624cbafeb82b74b18a526d4b4e16944530849bb74567063a9ca5a  currency-lab/MANIFEST.sha256
 6884c1a0ebbd0e4ed9eb4b6b6123c2fee657d603853e19e5a115604ddfb97a4b  currency-lab/POLICY.md
 5ab21f66814584fa6b27eafa26182f858c387fd954f44f0db942838357b13b84  currency-lab/QA.json
@@ -94,9 +103,9 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = '6d8dbdc64007744b0260ab4fcf0a24130468fe7a787203d4a9d6ce19f097e07d'
+PINNED['tests/test_verify_release.py'] = 'fadd2979dab76df4568e281bb9d697604932c2ac28d67ea0880dc5a051750966'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
-NESTED = ('currency-lab', 'currency-words', 'field-batch', 'hindi-clock', 'listener-audit', 'public-fixture-tools', 'public-transcription')
+NESTED = ('civil-date', 'currency-lab', 'currency-words', 'field-batch', 'hindi-clock', 'listener-audit', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
 MANIFESTS = frozenset({ROOT_MANIFEST, *(p + '/' + ROOT_MANIFEST for p in NESTED)})
 SHA_RE = re.compile(r'[0-9a-f]{64}', re.ASCII)
@@ -136,6 +145,7 @@ SUITES = (
     ('inr-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-lab', '-p', 'test_*.py', '-q'), 'unittest', 54, 'constructed INR policy and local-I/O methods'),
     ('inr-word-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-words', '-p', 'test_*.py', '-q'), 'unittest', 12, 'constructed INR word grammar and visible regression methods'),
     ('hindi-clock-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'hindi-clock', '-p', 'test_*.py', '-q'), 'unittest', 12, 'constructed Hindi tagged clock grammar and visible regression methods'),
+    ('civil-date-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'civil-date', '-p', 'test_*.py', '-q'), 'unittest', 17, 'constructed civil-date full trace, Gregorian arithmetic and fixed replay methods'),
     ('field-batch-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_*.py', '-q'), 'unittest', 15, 'explicit in-memory route, direct-trace and fixed-source boundary methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 28, 'mock transcription and local-input methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 38, 'mock fixture helpers and local-output methods'),
