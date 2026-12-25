@@ -1,4 +1,4 @@
-"""Small bounded JSON transport for the two documented public fixture helpers."""
+"""Small bounded JSON transport for the three documented public fixture helpers."""
 from __future__ import annotations
 import argparse
 from decimal import Decimal, DecimalException
@@ -14,9 +14,11 @@ HOST = "api.sarvam.ai"
 KEY_ENV = "SARVAM_API_KEY"
 DECISION_ENDPOINT = "/v2/systemone"
 SYNTHESIS_ENDPOINT = "/text-to-speech"
+TRANSLATION_ENDPOINT = "/translate"
 MAX_REQUEST_BYTES = 8192
 # Local client caps, not advertised service limits.
-RESPONSE_CAPS = {DECISION_ENDPOINT: 64 * 1024, SYNTHESIS_ENDPOINT: 1400 * 1024}
+RESPONSE_CAPS = {DECISION_ENDPOINT: 64 * 1024, SYNTHESIS_ENDPOINT: 1400 * 1024,
+                 TRANSLATION_ENDPOINT: 16 * 1024}
 SOCKET_TIMEOUT_SECONDS = 60
 MODEL_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,47}(?::[A-Za-z0-9][A-Za-z0-9_.-]{0,47})?",re.ASCII)
 VERSIONED_MODEL_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,47}:[A-Za-z0-9][A-Za-z0-9_.-]{0,47}",re.ASCII)
@@ -94,6 +96,25 @@ def post_json(endpoint,payload,key,*,connection_factory=None):
     """One explicit request only, capped JSON, verified TLS, fixed destination."""
     require_no_tls_keylog()
     require(endpoint in RESPONSE_CAPS,"Unsupported public operation.")
+    if endpoint == TRANSLATION_ENDPOINT:
+        # The translation path is intentionally narrower than a generic
+        # transport. Even direct use must match this frozen invented request.
+        require(type(endpoint) is str and type(payload) is dict,
+                "Unsupported fixed translation fixture request.")
+        captured = payload.copy()
+        require(all(type(k) is str and type(v) is str for k,v in captured.items()),
+                "Unsupported fixed translation fixture request.")
+        selected = captured.get("numerals_format")
+        require(selected in ("international","native"),
+                "Unsupported fixed translation fixture request.")
+        fixed = {"input":"The parcel locker PIN is 0048.",
+                 "source_language_code":"en-IN","target_language_code":"hi-IN",
+                 "model":"mayura:v1","mode":"formal","numerals_format":selected}
+        require(captured == fixed, "Unsupported fixed translation fixture request.")
+        # Send the newly constructed ordinary fixed map, never the caller's
+        # mutable map or a custom string with overloaded equality. This is a
+        # narrow trusted-Python interface, not a sandbox for in-process code.
+        payload = fixed
     require(isinstance(key,str) and 1 <= len(key) <= 4096 and
             all(33 <= ord(c) <= 126 for c in key),"Invalid credential format.")
     require(not _contains_key(payload,key),"Credential and input parameters must be distinct.")
