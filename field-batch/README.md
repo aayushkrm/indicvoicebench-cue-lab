@@ -2,6 +2,8 @@
 
 The standalone typed modules have distinct grammars. This small, local in-memory adapter lets a caller compare multiple explicitly typed written fields in one ordered batch, with the original reason traces intact. It does not infer a type, switch modes, process speech, or add a benchmark score.
 
+This is the original four-route **version 1**. The separate [explicit opt-in version 2](README-V2.md) adds a typed civil-date route without changing v1 schemas or outputs.
+
 From this directory on a trusted POSIX checkout, with Python standard library only:
 
 ~~~python
@@ -52,7 +54,7 @@ Only needed fixed original source files are opened from the adapter's trusted ch
 From the repository root, run:
 
 ~~~sh
-python -B -m unittest discover -s field-batch -p 'test_*.py' -v
+python -B -m unittest discover -s field-batch -p 'test_typed_batch.py' -v
 ~~~
 
 Fifteen local regression methods check closed transport and failure semantics, explicit routing/no fallback, complete direct trace equality, counts/order/no input mutation, fixed-source substitution/link/FIFO/replacement refusal, needed-only loading and no partial output. Direct trace regression uses the 538 eligible rows of the 554 already-visible invented controls across the three existing labs. Sixteen are excluded from that transport replay (seven non-string inputs, nine invalid stipulations); those are outside this adapter's exact schema, not changed comparator results. This is a dispatch/trace-equivalence check against the same original local comparators, not a fresh holdout, linguistic sample, accuracy measure or speech evaluation. No actual model/human result, live service, or public browser change is claimed.

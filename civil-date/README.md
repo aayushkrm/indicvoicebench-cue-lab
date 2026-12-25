@@ -30,7 +30,7 @@ REJECT different_civil_date [2027, 3, 4]
 ABSTAIN candidate_unsupported None
 ```
 
-The unchanged numerals in the second comparison describe a different date because the explicit order changed. Untagged notation is unresolved, even when a human might infer it. Gregorian year, month and day limits include the century leap-year rule; invalid dates never roll over. Each supported side retains an exact Y/M/D integer list and a convenience zero-padded ASCII date display. Uniform ASCII or Devanagari numeric tokens, permitted separators and fixed contexts are defined in the [exact policy](POLICY.md). Compare independently stipulated reference first; context or unsupported/malformed input abstains, never a definitive changed date. No calendar or timezone conversion. Neither the browser nor existing mixed-batch routes dispatch to this module.
+The unchanged numerals in the second comparison describe a different date because the explicit order changed. Untagged notation is unresolved, even when a human might infer it. Gregorian year, month and day limits include the century leap-year rule; invalid dates never roll over. Each supported side retains an exact Y/M/D integer list and a convenience zero-padded ASCII date display. Uniform ASCII or Devanagari numeric tokens, permitted separators and fixed contexts are defined in the [exact policy](POLICY.md). Compare independently stipulated reference first; context or unsupported/malformed input abstains, never a definitive changed date. No calendar or timezone conversion. The browser and original batch v1 do not dispatch to this module. The separate [explicit opt-in batch v2](../field-batch/README-V2.md) can route civil-date fields with exact stipulated metadata.
 
 ## Reproduce the constructed checks
 

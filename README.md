@@ -17,9 +17,11 @@ Open the [live demo](https://aayushkrm.github.io/indicvoicebench-cue-lab/) or `i
 
 ![Two separate local comparison paths: the browser checks invented clock times and literal codes; offline Python checks explicit INR and machine-tagged clock routes, retaining traces and separate route counts. Optional public CLI helpers are mock-tested and transfer text manually; advisory output is separate.](docs/evidence-flow.svg)
 
+The diagram shows the original local browser and four-route batch path; the separate v2 adapter below adds explicit civil-date dispatch.
+
 ## Use in Python
 
-The [in-memory batch adapter](field-batch/README.md) dispatches explicitly typed rows to the original comparators. From a trusted POSIX checkout, use Python 3.10+ (syntax baseline), standard library only:
+The original [in-memory batch v1](field-batch/README.md) dispatches four explicitly typed routes to the original comparators. The separate [opt-in batch v2](field-batch/README-V2.md) adds civil dates without changing the v1 schema or this example. From a trusted POSIX checkout, use Python 3.10+ (syntax baseline), standard library only:
 
 ~~~sh
 cd field-batch
@@ -51,8 +53,8 @@ The first row resolves to 4,201 paise (**ACCEPT**). The second lacks the require
 | [Numeric INR](currency-lab/README.md) | Integer paise in three fixed invented contexts; explicit currency, supported grouping and uniform digit scripts. |
 | [INR number words](currency-words/README.md) | Fully spelled supported Indian-rupee amounts (lakh/crore and paise), with explicit word/word or numeric-reference/word mode using the unchanged numeric parser. |
 | [Hindi tagged clock](hindi-clock/README.md) | Stipulated integer minute, fixed Hindi schedule label, explicit machine h23/h12 tag and uniform ASCII/Devanagari digits. Tags are technical metadata, not official Hindi or expected speech. |
-| [Mixed batches](field-batch/README.md) | Closed explicit routes, whole-batch validation before loading needed pinned modules, unchanged traces, separate route counts; no partial output on malformed input. |
-| [Civil date](civil-date/README.md) | Standalone exact written Gregorian date fields with explicit YMD/DMY/MDY machine tags, uniform digits and a stipulated reference date. Not a mixed-batch route. |
+| [Mixed batches v1](field-batch/README.md) · [opt-in v2](field-batch/README-V2.md) | Four original routes in v1; five in v2, including civil dates. Explicit schemas, whole-batch validation, unchanged traces and separate route counts. |
+| [Civil date](civil-date/README.md) | Exact written Gregorian date fields with explicit YMD/DMY/MDY machine tags, uniform digits and a stipulated reference date. Standalone or explicit v2 route. |
 
 These are narrow written contracts, not general-language, financial or speech validators. Unsupported notation/changed context abstains; no guessed mode, partial amount, conversion or automatic fallback. The batch interface is in memory, without arbitrary file paths, expected labels, credentials or network requests. See each module's policy and bounded-input rules.
 

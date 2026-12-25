@@ -20,10 +20,10 @@ import time
 # It does not authenticate this verifier or its own release manifest.
 _PAYLOAD_LOCK = """60c9bdd905fcf45ac485c680d32e9773962cf061b6f041dcddd033911558a672  .gitignore
 fe78768a5b13c2cf2f8b95e579b5b2894d321c8169aad12b502cc2ad17ea3b32  browser-qa.json
-562a2096a750d8b80e1c171d79be1c47fb95980163b6bce93619dc321477a806  civil-date/MANIFEST.sha256
-fa0736992b1ea4c35a05cfd152f0b3a89b72fa0da4d37439b9b9763156da24b0  civil-date/POLICY.md
+80f4a733d795a1753dda2d9522c20c32b60a95d7b44eb5e13207d7d6c27159b7  civil-date/MANIFEST.sha256
+a0a34b8dd4abe05a74f91a46e377ed1746896f31b557cc8d566682c6a7f37dde  civil-date/POLICY.md
 09f586ba96a8722d2ca8241e55b53ae4d34f4e6ffe46691d25d5edc7357ffefa  civil-date/QA.json
-22513ccc251a785a6515a27bfc13abb5e9612fd6d8bf0654d931f4d02f839b9f  civil-date/README.md
+ab8c5d2293259a1e261c113586f5bc7533073bcdc3e043f471049aaa19d08dff  civil-date/README.md
 27a8ba42eb58053b72b23d553f8bf9b6da72757d60a655a8ea4a24ea25a90336  civil-date/civil_date.py
 242c359fa4fc900e55456b9e1262ed4251cc9f3ce564d54c9fe4100b90892e85  civil-date/development-controls.json
 b5e6524f3e0c7ee54be748caea3bda5c257cec52a406ed2cc98bb37ea3824faa  civil-date/evaluate_controls.py
@@ -55,11 +55,15 @@ d1bc9b89b417b81c0982de4058f9a5c985ffd9754e14cbee4060541f6ce16989  currency-words
 03258460739c45763039a79f8a4af22259a16589aa35047f7be818d2d89714fe  data/examples.json
 097129d8a82cd760018dc57cc1b30f7dcaca80f46bc8eabbfb901bd271a3c47d  docs/METHODOLOGY.md
 82170cc649b967f73103fb8f28ab6aa3050a9823b017a4e31399fa56e60444e1  docs/evidence-flow.svg
-f48599e79f46b068eb39101aaddb88aaad0b372596d3509ec399e9514468e0f4  field-batch/MANIFEST.sha256
+036f09e49d11a8753776f54c756cc4f54c400114be448aae5e9bd4f8c1f702dd  field-batch/MANIFEST.sha256
+187abb164dfd3a40083895c2fdbeec94664b65479ad391a2bb7abe67c192cdb0  field-batch/POLICY-V2.md
 a9be88b1df9e434c0828694ad877df85a5dc569ff8ed8760addcf75ab17c7128  field-batch/POLICY.md
-be3d2d71f48763df10669a8605d20a2cef3658ecb4aeba3d6b5faa7c56bd7374  field-batch/README.md
+8264cfca318deca2d9cb9b28b220278f21fe4e33c07d23849a45eff5e1d1be0e  field-batch/README-V2.md
+a0f03d767960d77d09047d59fc02548b6797fc2f8574fbce97b7df66aa3cede2  field-batch/README.md
 5585ad3c1e8ed40e16eac5056ae49e63059037cda48ce5a7396bd9c1817a1c2b  field-batch/test_typed_batch.py
+41ee3c0349b0698bd8ce3dfb4b16e733b7062e0ac6e251a39480ee82a3c853bc  field-batch/test_typed_batch_v2.py
 4ef9b882ee75055491ce966fcae9f6e79ceadaf40b87dcb930e6021fe339b168  field-batch/typed_batch.py
+37567bffe241f3b9b1f1b89ec98d365f138a0e695e10c19129d87331288f1872  field-batch/typed_batch_v2.py
 bd3db2aba54bf86d85f939dd79bebc29c85d93625c2b66233cd1360626d9fec5  hindi-clock/MANIFEST.sha256
 e63ee229f6a7ddc7ee5d5fcb3432acac353e2cb0a28b1fb3eda32d407fcf2e3e  hindi-clock/POLICY.md
 2e3b08978661983bf4d38903a23c87034ac1b8946b5fc7f5b8fdc1228269b594  hindi-clock/QA.json
@@ -103,7 +107,7 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = 'fadd2979dab76df4568e281bb9d697604932c2ac28d67ea0880dc5a051750966'
+PINNED['tests/test_verify_release.py'] = '4a11e739df6d122d453d19f4b42ab2eefab2f530df7f67799a9876935acc720a'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'field-batch', 'hindi-clock', 'listener-audit', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -146,7 +150,8 @@ SUITES = (
     ('inr-word-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-words', '-p', 'test_*.py', '-q'), 'unittest', 12, 'constructed INR word grammar and visible regression methods'),
     ('hindi-clock-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'hindi-clock', '-p', 'test_*.py', '-q'), 'unittest', 12, 'constructed Hindi tagged clock grammar and visible regression methods'),
     ('civil-date-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'civil-date', '-p', 'test_*.py', '-q'), 'unittest', 17, 'constructed civil-date full trace, Gregorian arithmetic and fixed replay methods'),
-    ('field-batch-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_*.py', '-q'), 'unittest', 15, 'explicit in-memory route, direct-trace and fixed-source boundary methods'),
+    ('field-batch-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch.py', '-q'), 'unittest', 15, 'explicit in-memory route, direct-trace and fixed-source boundary methods'),
+    ('field-batch-v2-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch_v2.py', '-q'), 'unittest', 16, 'explicit v2 route, v1 compatibility, direct-trace and fixed-source boundary methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 28, 'mock transcription and local-input methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 38, 'mock fixture helpers and local-output methods'),
     ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 19, 'unfilled template and artificial structure methods'),
