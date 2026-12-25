@@ -57,21 +57,26 @@ d1bc9b89b417b81c0982de4058f9a5c985ffd9754e14cbee4060541f6ce16989  currency-words
 117ad348416f674000e92b4e0c2d1632b48abdc896b6de16b8dc1018ecbd3cd3  docs/CHANGE_REVIEW_POLICY.md
 032eb38e4b5771971c5824f813e5cb233108dfad252e7912c93f8e7bca9ad612  docs/METHODOLOGY.md
 82170cc649b967f73103fb8f28ab6aa3050a9823b017a4e31399fa56e60444e1  docs/evidence-flow.svg
-f9dd7aa818918500a458d8b681d4d2158b920710c92ee914e9bdad044bba06d7  field-batch/MANIFEST.sha256
+1b5b09117a188acaf1303b446a5fcd266e136b01dfa385a1a3aff1b1504183e5  field-batch/MANIFEST.sha256
+376f0bcf9a5a8574c8f781776d2663c7eb7e699d38edf892f0c6a77453a17c68  field-batch/POLICY-BOUND-REVIEW.md
 92fc1af775d4d44a94e92a291cf2e6c542b53f8ed2a1081cf0c8f34b2d8dbea9  field-batch/POLICY-GATE-STDIN.md
 895c26d7eb3905b03682056e996a9cb9a55b694bbcaceb43323c285baed25110  field-batch/POLICY-GATE.md
 187abb164dfd3a40083895c2fdbeec94664b65479ad391a2bb7abe67c192cdb0  field-batch/POLICY-V2.md
 a9be88b1df9e434c0828694ad877df85a5dc569ff8ed8760addcf75ab17c7128  field-batch/POLICY.md
+10f5fb691b2b5a1aadd074350510ff8de2ef41b2581f3b141f9240fc5de94e87  field-batch/README-BOUND-REVIEW.md
 d4b1c005c8be8161c015d6188705cc37c0bb4b56e342c926d5655905cc2c8ceb  field-batch/README-GATE-STDIN.md
 3de63401a6f6019d2bd0eac469de11cb6bdff953420f130114f8378f9541608c  field-batch/README-GATE.md
 8264cfca318deca2d9cb9b28b220278f21fe4e33c07d23849a45eff5e1d1be0e  field-batch/README-V2.md
 7fab81a17c122803744a489a367da9fae66842aaf205159eb1b5a8c26f105a26  field-batch/README-VOICE-PIPELINE.md
 a0f03d767960d77d09047d59fc02548b6797fc2f8574fbce97b7df66aa3cede2  field-batch/README.md
+6c7a0d9b52085069130d714705648554eec86739f037bde9a51dff00abd5eeb5  field-batch/bound-script-development.json
+69f881bd20d563e7bd959c76d6dd3bc90fc2c17bb06348c5876d5f603c532cbd  field-batch/bound_script_review.py
 ffda55543cafd937c5f05d925846d7ad83abc174dcb22ab1b2338bf045e8285a  field-batch/gate-stdin-controls.json
 a4ae97786b53f5788b25049cbd397a08fa222c444a406232cdfb598c40e36cd8  field-batch/gate_stdin.py
 da4a79e22f83d1502fbed843e576be0b0706d019b81c5402887fd1cbbbd1cae0  field-batch/script-change-boundaries.json
 dcfd929a7d26b139b84b8d4da1ef5f9554f21e3ed1d2313858ed66cc0551e81f  field-batch/script-change-development.json
 eca93033b64b994e5dbc13b270a30360e6e3e2bb55ed9bbed2f33f77dc15fe77  field-batch/script_change_gate.py
+9a4f4f2692fc1c8ac994ecd4ddbfcf1dc5aa7cb0d8fc432d794370b10217655d  field-batch/test_bound_script_review.py
 2fa889e4c21444383e4df9c9671813552be3fdbc5fc03a94a8215c751758dd5d  field-batch/test_gate_stdin.py
 a94c52f7865fa343639192af00e3b231eade7bad6a4afe73ce905f6a5cf556e9  field-batch/test_gate_stdin_recipe.py
 8a5d618c0c4c6b1b391ece443c202a76df345cc6896ec15c594a39e2126607d8  field-batch/test_script_change_gate.py
@@ -150,7 +155,7 @@ e630d06b494a02cb12ed35a4015766e5500edfc196f23e674a1aab59fe31bec3  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = '26461bfbc59e42f9a2b7b6c53c496d4ded3a29ad0f7faa3f96f9715e8689328b'
+PINNED['tests/test_verify_release.py'] = '71e482ebdf695bb1c24e442d13370a2ca2fe323f7724ed36f4752b22f2d04c51'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'field-batch', 'hindi-clock', 'listener-audit', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -197,6 +202,7 @@ SUITES = (
     ('field-batch-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch.py', '-q'), 'unittest', 15, 'explicit in-memory route, direct-trace and fixed-source boundary methods'),
     ('field-batch-v2-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch_v2.py', '-q'), 'unittest', 16, 'explicit v2 route, v1 compatibility, direct-trace and fixed-source boundary methods'),
     ('script-change-gate-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_script_change_gate.py', '-q'), 'unittest', 14, 'constructed paired script-change transitions, exact v2 traces and boundary methods'),
+    ('bound-script-review-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_bound_script_review.py', '-q'), 'unittest', 10, 'constructed exact bound snapshot/span, original gate report and capture/source/fault methods'),
     ('gate-stdin-tests', 'python', 'field-batch', ('-m', 'unittest', 'test_gate_stdin', 'test_gate_stdin_recipe', '-q'), 'unittest', 20, 'constructed raw JSON/FD, exact gate report, fixed-source transport and fixed invented voice-workflow recipe methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 35, 'mock transcription, local-input and optional captured-WAV digest methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 42, 'mock fixture helpers and local-output methods'),

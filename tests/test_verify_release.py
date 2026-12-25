@@ -63,9 +63,9 @@ class ReleaseVerifierTests(unittest.TestCase):
         restored, sha = v.verify_tree(self.root, self.sha)
         self.assertEqual(restored, self.files)
         self.assertEqual(sha, self.sha)
-        self.assertEqual(len(restored), 136)
+        self.assertEqual(len(restored), 141)
         self.assertEqual(len(v.MANIFESTS), 9)
-        self.assertEqual(len(v.PINNED), 132)
+        self.assertEqual(len(v.PINNED), 137)
         self.assertEqual(restored['public-transcription/http_body.py'],restored['public-fixture-tools/http_body.py'])
         self.assertEqual(restored['currency-words/reference/inr_comparator.py'],restored['currency-lab/inr_comparator.py'])
         self.assertEqual(v.PINNED['civil-date/civil_date.py'], '27a8ba42eb58053b72b23d553f8bf9b6da72757d60a655a8ea4a24ea25a90336')
@@ -206,12 +206,13 @@ class ReleaseVerifierTests(unittest.TestCase):
 
     def test_fixed_commands_and_workdirs(self):
         runtimes={'python':'/example/local/python','node':'/example/local/node'}
-        self.assertEqual(len(v.SUITES),18)
+        self.assertEqual(len(v.SUITES),19)
         self.assertEqual(v.SUITE_MAP['time-code-change-review-tests'], ('time-code-change-review-tests', 'node', '.', ('tests/test_change_review.cjs',), 'change-review', 18, 'constructed paired Core traces and 18 descriptor/dependency/fault boundary recipes'))
         self.assertEqual(v.SUITE_MAP['civil-date-tests'], ('civil-date-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'civil-date', '-p', 'test_*.py', '-q'), 'unittest', 17, 'constructed civil-date full trace, Gregorian arithmetic and fixed replay methods'))
         self.assertEqual(v.SUITE_MAP['field-batch-tests'], ('field-batch-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch.py', '-q'), 'unittest', 15, 'explicit in-memory route, direct-trace and fixed-source boundary methods'))
         self.assertEqual(v.SUITE_MAP['field-batch-v2-tests'], ('field-batch-v2-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_typed_batch_v2.py', '-q'), 'unittest', 16, 'explicit v2 route, v1 compatibility, direct-trace and fixed-source boundary methods'))
         self.assertEqual(v.SUITE_MAP['script-change-gate-tests'], ('script-change-gate-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_script_change_gate.py', '-q'), 'unittest', 14, 'constructed paired script-change transitions, exact v2 traces and boundary methods'))
+        self.assertEqual(v.SUITE_MAP['bound-script-review-tests'], ('bound-script-review-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_bound_script_review.py', '-q'), 'unittest', 10, 'constructed exact bound snapshot/span, original gate report and capture/source/fault methods'))
         self.assertEqual(v.SUITE_MAP['gate-stdin-tests'], ('gate-stdin-tests', 'python', 'field-batch', ('-m', 'unittest', 'test_gate_stdin', 'test_gate_stdin_recipe', '-q'), 'unittest', 20, 'constructed raw JSON/FD, exact gate report, fixed-source transport and fixed invented voice-workflow recipe methods'))
         self.assertEqual(v.SUITE_MAP['transcription-tests'], ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 35, 'mock transcription, local-input and optional captured-WAV digest methods'))
         self.assertEqual(v.SUITE_MAP['listener-template-tests'], ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 20, 'unfilled template and artificial structure methods'))
@@ -248,7 +249,7 @@ class ReleaseVerifierTests(unittest.TestCase):
             report=v.verify_release(self.root,self.sha)
         self.assertEqual(report['status'],'PASS')
         self.assertEqual([s[0] for s in seen],[p[0] for p in v.RUNTIME_PROBES]+[s[0] for s in v.SUITES])
-        self.assertEqual(len(report['checks']),18)
+        self.assertEqual(len(report['checks']),19)
         self.assertEqual(report['schema'],'cue-lab-offline-release-check/2')
         self.assertEqual(report['runtime_identity'],{
             'python':{'version':'3.12.16','releaselevel':'final','serial':0,'unicode':'15.0.0'},
