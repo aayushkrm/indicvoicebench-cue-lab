@@ -129,18 +129,41 @@ def _run_recipe():
     return "\n".join(lines) + "\n"
 
 
+def _checked_write(stream, original, fd, payload):
+    """One direct CLI write; never fall back to a reused fd or text buffer."""
+    try:
+        if stream is None or stream is not original or stream.fileno() != fd:
+            return False
+        return os.write(fd, payload) == len(payload)
+    except Exception:
+        return False
+
+
+def _diagnostic(payload):
+    # Best effort only; its failure cannot replace the primary exit or retry.
+    _checked_write(sys.stderr, sys.__stderr__, 2, payload)
+
+
 def main():
     if len(sys.argv) != 1:
-        sys.stderr.write("recipe_no_arguments\n")
+        _diagnostic(b"recipe_no_arguments\n")
         return 2
     try:
         report = _run_recipe()
     except Exception:
         # No arbitrary exception, path, payload or subprocess diagnostic echoed.
-        sys.stderr.write("recipe_check_failed\n")
+        _diagnostic(b"recipe_check_failed\n")
         return 1
-    sys.stdout.write(report)
-    return 0
+    try:
+        payload = report.encode("ascii")
+        if payload.endswith(b"\n") and _checked_write(sys.stdout, sys.__stdout__, 1, payload):
+            return 0
+    except Exception:
+        pass
+    # The complete report could not be emitted. Never rerun the recipe or
+    # attempt to undo partial bytes already accepted by the local descriptor.
+    _diagnostic(b"recipe_output_failed\n")
+    return 3
 
 
 if __name__ == "__main__":

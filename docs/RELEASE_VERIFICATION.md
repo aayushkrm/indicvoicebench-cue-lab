@@ -54,7 +54,7 @@ The JSON output preserves different units rather than pooling them into a score:
 | bound-script-review-tests | 10 | Constructed exact snapshot/complete-line span binding, original gate report parity, refusal and source/capture boundary methods |
 | document-source-review-tests | 10 | Fixed synthetic document and source metadata, original written traces, uncertainty/absence/geometry refusal and mandatory visible-only hold methods |
 | document-source-walkthrough-tests | 5 | Actual fixed five-case reviewer walkthrough, exact output, source-pin and local refusal methods |
-| gate-stdin-tests | 20 | Nineteen constructed raw JSON/FD, exact gate report and fixed-source transport methods plus one fixed invented voice-workflow recipe method |
+| gate-stdin-tests | 22 | Nineteen constructed raw JSON/FD, exact gate report and fixed-source transport methods plus three fixed invented voice-workflow recipe methods (including actual/injected output failures) |
 | local-reminder-handoff-tests | 7 | Fixed original bound/direct report oracle, actual isolated SQLite zero-action holds, consent, persistence, replay/conflict, rollback and checked CLI methods |
 | reviewed-reminder-draft-tests | 17 | Independently stipulated written intent and local consent, seven original bound/direct report oracles, actual two-row persistence/replay/conflict, caller transaction, real COMMIT busy/rollback and isolated child process termination before/after COMMIT qualification methods |
 | loopback-review-tool-tests | 11 | Actual loopback-only single-request HTTP, fixed-intent original gate parity, malformed/framing/refusal/no-echo and local source/I/O fault methods; no external endpoint or action |

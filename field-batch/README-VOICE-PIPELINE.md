@@ -8,7 +8,7 @@ A booking reminder can contain a plausible fee, a start time, and an enrollment 
 python -I -S -B field-batch/voice_pipeline_recipe.py
 ~~~
 
-The recipe executes the actual [bounded stdin gate](README-GATE-STDIN.md) for three invented, manually projected records. It checks exact original report bytes and exits, then displays each task's required field count, decisions and reason codes in a concise summary. The recipe exits 0 if its fixed checks pass; that is different from the three underlying gate outcomes.
+The recipe executes the actual [bounded stdin gate](README-GATE-STDIN.md) for three invented, manually projected records. It checks exact original report bytes and exits, then displays each task's required field count, decisions and reason codes in a concise summary. The recipe exits 0 only if its fixed checks pass and the complete local ASCII/LF summary write succeeds; that is different from the three underlying gate outcomes.
 
 | Invented written task | Fee | Start clock | Enrollment date | Gate outcome |
 |---|---|---|---|---|
@@ -48,6 +48,10 @@ The [original gate guide](README-GATE.md) describes the exact traces and reject 
 
 The upstream Pipecat [midnight formatter correction, merged 24 December 2026](https://github.com/pipecat-ai/pipecat/pull/7650) illustrates why a developer may want to inspect representation *before* synthesis, not automatically attribute all cue differences to the speech model. This is a deterministic formatter issue, not a claim about Sarvam's acoustic performance. [VoiceCodeBench v2, §§3,5 (2026 preprint)](https://arxiv.org/html/2608.28916v2) distinguishes recoverability of individual values from success of a complete English-workplace recording and evaluates only final transcripts in streaming. Its audio recordings, LLM verification and empirical results are not replicated by this constructed example. The narrow local gate is complementary: it reports typed written-field states and missing task coverage without making a speech/model claim.
 
+## Local output boundary
+
+The recipe writes the completed summary once to the actual CLI stdout (fd 1), with an exact byte-count check and no buffered-stream fallback. A missing, redirected Python stream or failed/short local write returns **3** with the fixed best-effort stderr diagnostic `recipe_output_failed`; recipe/check failure remains **1**, and unsupported arguments **2**. Diagnostics are attempted once on the actual stderr (fd 2) and cannot change the primary exit or trigger a retry. Discard partial or absent report bytes; bytes already written cannot be undone, and a complete local write is not proof of receipt by a separate reader. Preserve separate stdout/stderr captures if the caller needs to distinguish them. The recipe never reruns a gate call to recover output delivery.
+
 ## Reproduce the example check
 
 The runner loads only the exact bundled example and checks its digest and the existing sibling CLI digest before the fixed executions. No arguments, custom paths, output files, model defaults, credential use, real API/network, playback or actual transaction. Trust the checkout, ancestors, interpreter, OS and absence of concurrent same-user modification; in this fixed example the subprocess captures small trusted output before comparing its exact length and digest and applies a 10-second child timeout. This is not a generic resource sandbox or a streaming output bound. The example does not accept caller input, and the original CLI and comparison policies are unchanged.
@@ -56,4 +60,4 @@ The runner loads only the exact bundled example and checks its digest and the ex
 (cd field-batch && python -B -m unittest -q test_gate_stdin_recipe)
 ~~~
 
-The [release verifier](../docs/RELEASE_VERIFICATION.md) runs the existing stdin transport methods plus this one composed example method. This is an offline regression, not real speech, human listening, model quality, browser validation or production readiness.
+The [release verifier](../docs/RELEASE_VERIFICATION.md) runs the existing stdin transport methods plus three composed recipe methods, including actual descriptor and injected report/diagnostic-output failures. This is an offline regression, not real speech, human listening, model quality, browser validation or production readiness.
