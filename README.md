@@ -16,7 +16,7 @@
 - **Abstain:** Choose **Ambiguous case**. Bare `9:46` does not determine which half of the day.
 - **Reject:** In *Parcel locker*, choose **Different value**. The literal code `0048` is not `48`. Replay the explanation to inspect the reason trace.
 
-In *Ticket kiosk*, each of the three variants changes just one of six raw whitespace tokens (punctuation retained), yet yields a different decision. This is a constructed edit-count contrast, not measured speech WER.
+In *Ticket kiosk*, each of the three variants changes just one of six raw whitespace tokens (punctuation retained), yet yields a different decision. This is a constructed edit-count contrast, not measured speech WER. The [separate edit-size audit](docs/EDIT-SIZE-AUDIT.md) replays 374 existing written controls and finds exact Accept/Reject ratio collisions in each of five cohorts, with no pooled performance or speech claim.
 
 **2. Actual local state: [fixed reminder draft handoff](field-batch/README-LOCAL-HANDOFF.md#try-it).** The [reusable local adapter](field-batch/README-REVIEWED-REMINDER.md) extends the same narrow workflow to independently stipulated values in a caller-owned SQLite database. From a trusted verified checkout, run the same invented fee/time/date task in preview and then with separate local consent.
 

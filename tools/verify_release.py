@@ -55,6 +55,7 @@ d1bc9b89b417b81c0982de4058f9a5c985ffd9754e14cbee4060541f6ce16989  currency-words
 03258460739c45763039a79f8a4af22259a16589aa35047f7be818d2d89714fe  data/examples.json
 709637aa4a412080ab5f6f8f4489390d3b1fae9d44bda96ed5624a84206e1849  docs/CHANGE_REVIEW.md
 117ad348416f674000e92b4e0c2d1632b48abdc896b6de16b8dc1018ecbd3cd3  docs/CHANGE_REVIEW_POLICY.md
+675b1f85a035e4727d0fef8d417561d553270dfbb20e4ebcdd078af8c6519038  docs/EDIT-SIZE-AUDIT.md
 e41869796597a68fdeadfe04b612e5b36f2ce35b3e8d9c19287efad00defd99c  docs/METHODOLOGY.md
 71d6ee31e2c7c14dad86e82607150b00f1d0c86daa32b3a4c167b27dbbc3f910  docs/evidence-flow.svg
 e5d01c86379e0d5c073bf18601221b694cdf475be18738d78deaba9139e1a536  document-source-review/MANIFEST.sha256
@@ -212,9 +213,10 @@ b377e25c437294e0337e6ddec79acd620b31df25b054d589c09db6974c00f1b6  tests/test_cha
 e1130022c2442ffa7f4fb91fe483c7d796fbad922b39f076d786fd498db94436  tests/test_demo.cjs
 4399e8bb3369650e02264e984cbc2a5eb9252f5489a8c8cf9f4150e5f0842d2d  tests/test_properties.cjs
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
-755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
+755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py
+2442aed135eeb4305bd0bf769a52b5a445011214c46c829cf7aa764b27a875ce  tools/edit_size_audit.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = '60480a111423bfb1c111013e3192767f1972f50918c0fa559b7e744c2feffc36'
+PINNED['tests/test_verify_release.py'] = 'f859af35e456dc327b6bde2a9b4068edd2a744f4e70f2fed1104dbcfc11c0e3f'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'document-source-review', 'field-batch', 'hindi-clock', 'listener-audit', 'literal-digits', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
