@@ -68,7 +68,7 @@ b80f4f33e30438fdf3d6a922b48798222b41f71048e432c5c2c9661071b7bc0c  document-sourc
 7633330a2594d60ce6f36bafe37a51ed710d95f133b9770a21b4e13420bccd2d  document-source-review/source_walkthrough.py
 f4a5e5e5388e932c6a1a037a26b901e860c67e1b377bf85b708aff58ba29c83c  document-source-review/test_review_extract.py
 8469f94d9c68e1619dd1c45f92a7fc226c335e9f699952269b5b3d7f02ce057e  document-source-review/test_source_walkthrough.py
-4fcf05b70c316424e89625ec8115f1e5b54685bbccd5b26417f5a8ecdd4be784  field-batch/MANIFEST.sha256
+d02d5ad981761a2c6d93ba5117110e415f17178434219104300fec77a55bd7e7  field-batch/MANIFEST.sha256
 376f0bcf9a5a8574c8f781776d2663c7eb7e699d38edf892f0c6a77453a17c68  field-batch/POLICY-BOUND-REVIEW.md
 92fc1af775d4d44a94e92a291cf2e6c542b53f8ed2a1081cf0c8f34b2d8dbea9  field-batch/POLICY-GATE-STDIN.md
 895c26d7eb3905b03682056e996a9cb9a55b694bbcaceb43323c285baed25110  field-batch/POLICY-GATE.md
@@ -78,6 +78,7 @@ a9be88b1df9e434c0828694ad877df85a5dc569ff8ed8760addcf75ab17c7128  field-batch/PO
 d4b1c005c8be8161c015d6188705cc37c0bb4b56e342c926d5655905cc2c8ceb  field-batch/README-GATE-STDIN.md
 3de63401a6f6019d2bd0eac469de11cb6bdff953420f130114f8378f9541608c  field-batch/README-GATE.md
 799ad6b1aef6ddad2ccfa3e327f307469795d805666664477b3dd10680a45d17  field-batch/README-LOCAL-HANDOFF.md
+dbad0b80df62f7adee8906c93f770e60c9835254cdc966626178960681982660  field-batch/README-LOOPBACK-REVIEW.md
 9d29c2402a727086f502b059a205e4f6ab2d7e75cf16e3e7f7cdeca4425ac47a  field-batch/README-REVIEWED-REMINDER.md
 8264cfca318deca2d9cb9b28b220278f21fe4e33c07d23849a45eff5e1d1be0e  field-batch/README-V2.md
 7fab81a17c122803744a489a367da9fae66842aaf205159eb1b5a8c26f105a26  field-batch/README-VOICE-PIPELINE.md
@@ -88,6 +89,7 @@ ffda55543cafd937c5f05d925846d7ad83abc174dcb22ab1b2338bf045e8285a  field-batch/ga
 a4ae97786b53f5788b25049cbd397a08fa222c444a406232cdfb598c40e36cd8  field-batch/gate_stdin.py
 8c716ddf2aedc4cebd9cc7a14f805d35471e3f811cd8630e11594597366a8385  field-batch/local-reminder-controls.json
 4058644cb0825d2b31bac69ee515e520126ccbcafc612152776cc3f52862756b  field-batch/local_reminder_handoff.py
+8e8367634303773dc3975a288e8e4a3aef4b222e11e9c86394c1260a4767a54a  field-batch/loopback_review_tool.py
 29f285967c387c2ca85921fe5a1130130c4d1879aec7398d413324353ef41a87  field-batch/reusable-reminder-controls.json
 c1623076142db779d00969033418ec345118b49895870dca4a687f009c28d44a  field-batch/reviewed_reminder_draft.py
 da4a79e22f83d1502fbed843e576be0b0706d019b81c5402887fd1cbbbd1cae0  field-batch/script-change-boundaries.json
@@ -97,6 +99,7 @@ eca93033b64b994e5dbc13b270a30360e6e3e2bb55ed9bbed2f33f77dc15fe77  field-batch/sc
 2fa889e4c21444383e4df9c9671813552be3fdbc5fc03a94a8215c751758dd5d  field-batch/test_gate_stdin.py
 a94c52f7865fa343639192af00e3b231eade7bad6a4afe73ce905f6a5cf556e9  field-batch/test_gate_stdin_recipe.py
 888c50253d6c3f36b5a30133645b006f637d845d06163ac6c41226206309478b  field-batch/test_local_reminder_handoff.py
+330a0031bea9c53610896c348320aa679d56427ded6a7515a9261bcdae64baa1  field-batch/test_loopback_review_tool.py
 9682689f1edbc1490bca2f2565377ef9b1f5c762042fb7821abbd5d6b5962aa9  field-batch/test_reviewed_reminder_draft.py
 1941ad297304853df4c13af50444b1485f837124b611cf266f9d7d579ca3513c  field-batch/test_script_change_gate.py
 5585ad3c1e8ed40e16eac5056ae49e63059037cda48ce5a7396bd9c1817a1c2b  field-batch/test_typed_batch.py
@@ -211,7 +214,7 @@ e1130022c2442ffa7f4fb91fe483c7d796fbad922b39f076d786fd498db94436  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = '14523e418750239bf3e6f5110c6da7d6f87c1e7e29e68ef1bac5026b391c5cc3'
+PINNED['tests/test_verify_release.py'] = '60480a111423bfb1c111013e3192767f1972f50918c0fa559b7e744c2feffc36'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'document-source-review', 'field-batch', 'hindi-clock', 'listener-audit', 'literal-digits', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -269,6 +272,7 @@ SUITES = (
     ('gate-stdin-tests', 'python', 'field-batch', ('-m', 'unittest', 'test_gate_stdin', 'test_gate_stdin_recipe', '-q'), 'unittest', 20, 'constructed raw JSON/FD, exact gate report, fixed-source transport and fixed invented voice-workflow recipe methods'),
     ('local-reminder-handoff-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_local_reminder_handoff.py', '-q'), 'unittest', 7, 'fixed original bound reports and actual isolated SQLite consent, persistence, hold, replay, rollback and CLI methods'),
     ('reviewed-reminder-draft-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_reviewed_reminder_draft.py', '-q'), 'unittest', 17, 'constructed independent written intent/consent, real two-row SQLite persistence, replay/conflict and COMMIT busy/rollback methods'),
+    ('loopback-review-tool-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_loopback_review_tool.py', '-q'), 'unittest', 11, 'actual loopback-only one-request HTTP, original gate parity, fixed-intent refusal and local source/I-O methods; no action'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 38, 'mock transcription, local-input, optional captured-WAV digest and serialized-output methods'),
     ('dictate-review-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'dictate_tests', '-q'), 'unittest', 22, 'invented raw/finished transitions, review-only provenance, degradation, one-shot mock transport and local receipt binding methods'),
     ('transcript-review-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'review_transcript_tests', '-q'), 'unittest', 16, 'constructed declared intent and receipt Core traces, mock stdout handoff and bounded source, worker, FD and explicit paired-file capture methods'),

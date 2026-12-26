@@ -47,6 +47,8 @@ python -I -S -B field-batch/voice_pipeline_recipe.py
 
 The recipe also demonstrates three holds **before** any gate call: missing required date, no available final, and an unbound final. These are handwritten projections and caller-side prerequisites, not actual recognition events. The recipe exits 0 when its fixed checks pass; that is separate from the underlying gate exits. No check authorizes a real send or action.
 
+**Call the written gate over actual local HTTP:** the [one-shot loopback review tool](field-batch/README-LOOPBACK-REVIEW.md) accepts three explicit written candidate lines for one fixed invented intent and returns only A/R/U states with no action authority. Run the three-request demo or make one same-computer POST; no external endpoint, provider or configured agent.
+
 **Next: [bind the exact script and selected lines](field-batch/README-BOUND-REVIEW.md).** The runnable example checks full UTF-8 snapshot and complete-line byte-span digests before one unchanged gate call, then demonstrates refusal of a stale span pin. It does not extract arbitrary fields, establish whole-script meaning or verify omitted requirements.
 
 **Document source before written review.** From the same trusted root, run the [fixed pickup-slip walkthrough](document-source-review/README.md#five-case-offline-walkthrough):
