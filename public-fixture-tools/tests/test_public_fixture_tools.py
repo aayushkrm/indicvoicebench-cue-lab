@@ -1,6 +1,6 @@
 """Offline structural/mocked controls only; never call a provider or play audio."""
 from __future__ import annotations
-import base64,contextlib,hashlib,http.client,io,json,os,struct,tempfile,unittest
+import base64,contextlib,hashlib,http.client,io,json,os,stat,struct,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 import advisory as a
@@ -47,6 +47,76 @@ def structural_pcm(frames=10,rate=16000,channels=1,bits=16):
 def synthesis_response(raw=None):
     return response_json({"audios":[base64.b64encode(raw if raw is not None else structural_pcm()).decode("ascii")],
                           "request_id":"MOCK_ONLY"})
+
+REPORT_ERRORS={
+    "decision":"Local output unavailable; no automatic retry was made.\n",
+    "tts":"Local output unavailable; inspect the selected WAV directory before any retry; no automatic retry was made.\n",
+}
+REPORT_HASHES={
+    ("tts",False):"8a058a70f3a6c51af40b5ffbb2848c11d5f4d4fec2495bb2043e481b56fd0b52",
+    ("decision",False):"781a1c3a24e0b00c0a5f40c495f4a807a18bdf0d3173c804ab2845f75ad277e7",
+    ("tts",True):"e1035d03ad9d460d96f79a87dd9c8e9ab360aa9e72ba55eee7b3495857764de4",
+    ("decision",True):"d2b42a5db67325601dc269c181de56382a046381e98e81538f4f772ed4ea2e78",
+}
+REPORT_REQUEST_HASHES={
+    "tts":"b368908fa4146d3c2952295ff3d38cf16bb9ffd2d15791f4884cff21e63450c7",
+    "decision":"0bde8cd8a964b94a4ca47d9c0636d6109f10f0938680a3d6a0d1a65cbfc46c7f",
+}
+REPORT_DIR=Path(__file__).resolve().parents[1]
+
+# Use the actual script __main__ with its normal CLI arguments and stdout;
+# only the existing synthetic reader/connection are injected in this process.
+MOCK_REPORT_CHILD=r"""
+import hashlib,http.client,os,runpy,socket,ssl,sys
+from pathlib import Path
+from unittest.mock import patch
+root=Path(sys.argv[1]); operation=sys.argv[2]; script=Path(sys.argv[3])
+args=sys.argv[4:]; sys.path.insert(0,str(root))
+import transport as t
+m=runpy.run_path(str(root/'tests/test_public_fixture_tools.py'))
+key=m['KEY']; factory_calls=[]; reader_calls=[]
+assert 'SARVAM_API_KEY' not in os.environ and 'SSLKEYLOGFILE' not in os.environ
+response=(m['synthesis_response']() if operation=='tts' else m['response_json'](m['decision_obj']()))
+conn=m['Connection'](response)
+read=t.read_key
+def fake_reader(name):
+    reader_calls.append(name)
+    return key
+def fixture_read(reader=None):
+    assert reader is None
+    return read(fake_reader)
+def fake_factory(host,port,timeout,context):
+    factory_calls.append((host,port,timeout,context.check_hostname,context.verify_mode))
+    return conn
+sys.argv=[str(script),*args]
+try:
+    with patch.object(t,'read_key',side_effect=fixture_read),patch.object(http.client,'HTTPSConnection',side_effect=fake_factory),patch.object(socket.socket,'connect',side_effect=AssertionError('real socket connect forbidden')),patch('socket.create_connection',side_effect=AssertionError('real socket creation forbidden')):
+        runpy.run_path(str(script),run_name='__main__')
+finally:
+    assert reader_calls==[t.KEY_ENV] and factory_calls==[(t.HOST,443,t.SOCKET_TIMEOUT_SECONDS,True,ssl.CERT_REQUIRED)]
+    assert len(conn.requests)==len(response.reads)==1 and conn.closed and response.closed
+    method,path,body,headers=conn.requests[0]
+    endpoint=t.SYNTHESIS_ENDPOINT if operation=='tts' else t.DECISION_ENDPOINT
+    assert (method,path)==('POST',endpoint)
+    assert headers['api-subscription-key']==key and key.encode() not in body
+    assert int(headers['Content-Length'])==len(body)
+    assert hashlib.sha256(body).hexdigest()==m['REPORT_REQUEST_HASHES'][operation]
+"""
+
+def run_report_child(command,mode):
+    options=dict(stdin=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=10,
+                 env={"LC_ALL":"C.UTF-8"})
+    if mode=="open":
+        return subprocess.run(command,stdout=subprocess.PIPE,**options)
+    if mode=="absent":
+        return subprocess.run(command,stdout=subprocess.PIPE,preexec_fn=lambda:os.close(1),**options)
+    reader,writer=os.pipe()
+    os.close(reader)
+    try:
+        return subprocess.run(command,stdout=writer,**options)
+    finally:
+        os.close(writer)
+
 class Tests(unittest.TestCase):
     def setUp(self):
         self.patch=patch("http.client.HTTPSConnection",side_effect=AssertionError("Real network forbidden in tests"))
@@ -580,5 +650,138 @@ class Tests(unittest.TestCase):
         with patch.object(f,"FIXTURE_PATH",selected),patch("fixtures.os.fstat",side_effect=mutate_after_read):
             with self.assertRaisesRegex(t.FixtureError,"changed during validation"):
                 f.get_catalog()
+
+
+    def _report_args(self,operation,directory,send):
+        path=directory/"new.wav"
+        flags=("--send",) if send else ()
+        if operation=="tts":
+            args=self.synthesis_args(*flags,output=path)
+            # Root's earlier frozen dry control was code-b; send stays clock-a.
+            if not send:args[args.index("--fixture")+1]="code-b"
+            return s.main,REPORT_DIR/"synthesize.py",args,path
+        variant="accept" if send else "abstain"
+        return a.main,REPORT_DIR/"advisory.py",self.advisory_args(*flags,variant=variant),path
+
+    def _report_file(self,path,operation,send):
+        if operation=="tts" and send:
+            self.assertEqual(list(path.parent.iterdir()),[path])
+            self.assertEqual(path.read_bytes(),structural_pcm())
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),"127c8c3c3b1f98d7a6b3975d495c346b1d4ecfd0cd72f7c282a9549dc70aaae6")
+            self.assertEqual(s.validate_wav(path.read_bytes()),path.read_bytes())
+            self.assertEqual((stat.S_IMODE(path.stat().st_mode),path.stat().st_nlink),(0o600,1))
+        else:
+            self.assertEqual(list(path.parent.iterdir()),[])
+
+    def test_actual_dry_report_cli_exact_and_fd_failures(self):
+        for operation in ("tts","decision"):
+            for mode in ("open","absent","broken"):
+                with self.subTest(operation=operation,mode=mode):
+                    directory=Path(self.tmp.name)/(operation+"-dry-"+mode)
+                    directory.mkdir(mode=0o700)
+                    _,script,args,path=self._report_args(operation,directory,False)
+                    p=run_report_child([sys.executable,"-S","-B","-E",str(script),*args],mode)
+                    if mode=="open":
+                        self.assertEqual((p.returncode,p.stderr),(0,b""))
+                        self.assertEqual(hashlib.sha256(p.stdout).hexdigest(),REPORT_HASHES[(operation,False)])
+                    else:
+                        self.assertEqual((p.returncode,p.stdout or b"",p.stderr),(3,b"",REPORT_ERRORS["decision"].encode()))
+                    self._report_file(path,operation,False)
+
+    def test_actual_mock_send_report_cli_exact_and_fd_failures(self):
+        for operation in ("tts","decision"):
+            for mode in ("open","absent","broken"):
+                with self.subTest(operation=operation,mode=mode):
+                    directory=Path(self.tmp.name)/(operation+"-send-"+mode)
+                    directory.mkdir(mode=0o700)
+                    _,script,args,path=self._report_args(operation,directory,True)
+                    command=[sys.executable,"-I","-S","-B","-c",MOCK_REPORT_CHILD,str(REPORT_DIR),operation,str(script),*args]
+                    p=run_report_child(command,mode)
+                    if mode=="open":
+                        self.assertEqual((p.returncode,p.stderr),(0,b""))
+                        self.assertEqual(hashlib.sha256(p.stdout).hexdigest(),REPORT_HASHES[(operation,True)])
+                    else:
+                        self.assertEqual((p.returncode,p.stdout or b"",p.stderr),(3,b"",REPORT_ERRORS[operation].encode()))
+                    self.assertNotIn(KEY.encode(),(p.stdout or b"")+p.stderr)
+                    self._report_file(path,operation,True)
+
+    def test_short_descriptor_write_after_one_mock_send(self):
+        for operation in ("tts","decision"):
+            with self.subTest(operation=operation):
+                directory=Path(self.tmp.name)/(operation+"-short")
+                directory.mkdir(mode=0o700)
+                main,_,args,path=self._report_args(operation,directory,True)
+                response=synthesis_response() if operation=="tts" else response_json(decision_obj())
+                conn=Connection(response);reads=[];factories=[];err=io.StringIO()
+                def reader(name):
+                    reads.append(name);return KEY
+                def factory(*args,**kwargs):
+                    factories.append(1);return conn
+                with patch.object(t.os,"write",side_effect=lambda fd,data:len(data)-1)as write:
+                    code=main(args,key_reader=reader,connection_factory=factory,out=sys.__stdout__,err=err)
+                self.assertEqual((code,err.getvalue(),reads,len(factories),len(conn.requests),len(response.reads),conn.closed,response.closed),
+                                 (3,REPORT_ERRORS[operation],[t.KEY_ENV],1,1,1,True,True))
+                write.assert_called_once()
+                fd,data=write.call_args.args
+                self.assertEqual((fd,hashlib.sha256(data).hexdigest()),(1,REPORT_HASHES[(operation,True)]))
+                self.assertNotIn(KEY.encode(),data)
+                self._report_file(path,operation,True)
+
+    def test_explicit_report_stream_failures_no_retry_or_diagnostic_leak(self):
+        for operation in ("tts","decision"):
+            for fault in ("write","short","flush"):
+                with self.subTest(operation=operation,fault=fault):
+                    directory=Path(self.tmp.name)/(operation+"-stream-"+fault)
+                    directory.mkdir(mode=0o700)
+                    main,_,args,path=self._report_args(operation,directory,True)
+                    response=synthesis_response() if operation=="tts" else response_json(decision_obj())
+                    conn=Connection(response);reads=[];factories=[];err=io.StringIO()
+                    class Sink(io.StringIO):
+                        def write(self,text):
+                            if fault=="write":raise OSError("private output marker")
+                            if fault=="short":return len(text)-1
+                            return super().write(text)
+                        def flush(self):
+                            if fault=="flush":raise OSError("private output marker")
+                            return super().flush()
+                    out=Sink()
+                    def reader(name):
+                        reads.append(name);return KEY
+                    def factory(*args,**kwargs):
+                        factories.append(1);return conn
+                    code=main(args,key_reader=reader,connection_factory=factory,out=out,err=err)
+                    self.assertEqual((code,err.getvalue(),reads,len(factories),len(conn.requests),len(response.reads),conn.closed,response.closed),
+                                     (3,REPORT_ERRORS[operation],[t.KEY_ENV],1,1,1,True,True))
+                    self.assertNotIn(KEY,out.getvalue()+err.getvalue())
+                    self.assertNotIn("private output marker",err.getvalue())
+                    self._report_file(path,operation,True)
+        # A diagnostic sink may also be unavailable. Do not mask status3.
+        closed=io.StringIO();closed.close()
+        for operation in ("tts","decision"):
+            directory=Path(self.tmp.name)/(operation+"-closed-diagnostic")
+            directory.mkdir(mode=0o700)
+            main,_,args,path=self._report_args(operation,directory,False)
+            self.assertEqual(main(args,key_reader=lambda _:self.fail("Unexpected key read"),
+                                  connection_factory=lambda *a,**k:self.fail("Unexpected connection"),
+                                  out=closed,err=closed),3)
+            self._report_file(path,operation,False)
+
+    def test_report_secret_guard_still_precedes_output_and_tts_save(self):
+        # Ordinary syntactically valid synthetic sentinel appears in the
+        # report only, not the fixed request. Existing guard must still refuse.
+        for operation,key in (("tts","saved_new_wav"),("decision","aligned_advisory_only")):
+            directory=Path(self.tmp.name)/(operation+"-secret")
+            directory.mkdir(mode=0o700)
+            main,_,args,path=self._report_args(operation,directory,True)
+            response=synthesis_response() if operation=="tts" else response_json(decision_obj())
+            conn=Connection(response);out=io.StringIO();err=io.StringIO();reads=[]
+            def reader(name):
+                reads.append(name);return key
+            code=main(args,key_reader=reader,connection_factory=lambda *a,**k:conn,out=out,err=err)
+            self.assertEqual((code,out.getvalue(),reads,len(conn.requests),conn.closed,response.closed),
+                             (2,"",[t.KEY_ENV],1,True,True))
+            self.assertNotIn(key,err.getvalue())
+            self.assertIn("sensitive",err.getvalue())
+            self._report_file(path,operation,False)
 
 if __name__=="__main__":unittest.main()

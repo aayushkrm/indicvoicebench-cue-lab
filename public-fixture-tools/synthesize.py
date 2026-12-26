@@ -17,7 +17,7 @@ import sys
 import unicodedata
 from fixtures import select_fixture
 from transport import (FixtureError,require,validate_model,encode_payload,read_key,require_no_tls_keylog,
-                       post_json,print_json,ExactParser,SYNTHESIS_ENDPOINT)
+                       post_json,emit_report,ReportOutputError,report_output_failure,ExactParser,SYNTHESIS_ENDPOINT)
 
 LANGUAGES=("hi-IN","bn-IN","ta-IN","te-IN","gu-IN","kn-IN","ml-IN","mr-IN","pa-IN","od-IN","en-IN")
 VOICE_PATTERN=re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,95}",re.ASCII)
@@ -196,7 +196,7 @@ def main(argv=None,*,key_reader=None,connection_factory=None,out=None,err=None):
         encode_payload(payload)
         with ExclusiveOutput(args.output)as destination:
             if not args.send:
-                print_json({"status":"local_preview_no_request","fixture":args.fixture,"authored_reference":payload["text"],
+                emit_report({"status":"local_preview_no_request","fixture":args.fixture,"authored_reference":payload["text"],
                             "language":args.language,"format":"WAV at 16000 Hz","output_available":True,
                             "scope":"No key read or file created."},out)
                 return 0
@@ -211,10 +211,12 @@ def main(argv=None,*,key_reader=None,connection_factory=None,out=None,err=None):
             require(key not in json.dumps(result,ensure_ascii=True,allow_nan=False,sort_keys=True),
                     "Unexpected sensitive result text; output withheld.")
             destination.save(raw)
-            print_json(result,out,key)
+            emit_report(result,out,key)
         return 0
     except FixtureError as e:
         print(str(e),file=err)
         return 2
+    except ReportOutputError:
+        return report_output_failure(err,inspect_output=args.send)
 
 if __name__=="__main__":raise SystemExit(main())

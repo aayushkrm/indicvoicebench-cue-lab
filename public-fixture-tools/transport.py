@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 from decimal import Decimal, DecimalException
 import http.client
+import io
 import json
 import os
 import re
@@ -151,6 +152,50 @@ def print_json(obj,out,key=None):
     text=json.dumps(obj,ensure_ascii=True,allow_nan=False,sort_keys=True)
     require(key is None or key not in text,"Unexpected sensitive text; output withheld.")
     print(text,file=out)
+
+
+class ReportOutputError(Exception):
+    """The local JSON report could not be completely emitted."""
+
+
+def emit_report(obj,out,key=None):
+    """Use the existing checked serializer, then write one complete report."""
+    staged=io.StringIO()
+    print_json(obj,staged,key)
+    text=staged.getvalue()
+    try:
+        # A missing CPython stdout at startup may leave fd 1 free for reuse.
+        # Do not write to whatever object later occupies that descriptor.
+        if out is None:
+            raise OSError("stdout unavailable")
+        if out is sys.__stdout__:
+            data=text.encode("ascii")
+            if os.write(1,data)!=len(data):
+                raise OSError("incomplete stdout")
+        else:
+            # Honor caller-provided/redirected text streams without dropping
+            # their output, and require both a full write and a successful flush.
+            if out.write(text)!=len(text):
+                raise OSError("incomplete output stream")
+            out.flush()
+    except (OSError,ValueError,TypeError):
+        raise ReportOutputError("report output unavailable") from None
+
+
+def report_output_failure(err,*,inspect_output=False):
+    """A fixed best-effort local diagnostic; never replay a request."""
+    message=("Local output unavailable; inspect the selected WAV directory before any retry; no automatic retry was made.\n"
+             if inspect_output else "Local output unavailable; no automatic retry was made.\n")
+    try:
+        if err is not None and err is sys.__stderr__:
+            os.write(2,message.encode("ascii"))
+        elif err is not None:
+            err.write(message)
+            err.flush()
+    except (OSError,ValueError,TypeError):
+        pass
+    return 3
+
 
 class ExactParser(argparse.ArgumentParser):
     def __init__(self,*args,**kwargs):

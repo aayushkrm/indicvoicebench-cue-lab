@@ -55,7 +55,7 @@ The JSON output preserves different units rather than pooling them into a score:
 | dictate-review-tests | 22 | Invented raw/finished written transitions, conservative holds, degradation, exact review-only snapshot provenance, one-shot public mock transport and local receipt binding/refusal and serialized-output marker methods |
 | transcript-review-tests | 16 | Constructed declared-intent/receipt exact original Core and mock transcription stdout handoff, bounded input/source/worker/FD and explicit paired-file capture methods |
 | bound-receipt-tests | 8 | Constructed local bound receipt mock handoff, exact old client/v1 parity, stale-digest and original Core v2 review, capture/transport refusals |
-| fixture-tool-tests | 44 | Mock transport/output-boundary test methods including TLS debug-environment refusal and exact Decision numeric-literal range |
+| fixture-tool-tests | 49 | Mock transport/output-boundary methods including TLS debug-environment refusal, exact Decision numeric-literal range, and checked advisory/synthesis report emission |
 | document-extract-transport-tests | 13 | Invented fixed PDF/schema dry CLI, mock one-shot multipart/status/results, bounded gzip and private capture/refusal methods |
 | translation-fixture-tests | 9 | Fixed translation actual preview, local report output failures, mock opt-in wire and response validation, separate stipulated token review methods |
 | listener-template-tests | 20 | Unfilled listener-template/artificial record structure methods |

@@ -72,7 +72,7 @@ class ReleaseVerifierTests(unittest.TestCase):
         self.assertIn('literal-digits/MANIFEST.sha256', v.MANIFESTS)
         self.assertEqual(v.PINNED['literal-digits/compare_tokens.py'], '3140e0948f144f10e669dc9c7324f3461a5e43c66b4cc5cc537f2b3899de5798')
         self.assertEqual(v.PINNED['public-fixture-tools/translation_preview.py'], '710d8a3f32c2cbb26a6aea20b418d271577d58d674ffae05dd8e98700717888a')
-        self.assertEqual(v.PINNED['public-fixture-tools/transport.py'], '1f0fb7506c973c2f9ec68e5d43d844639f2266ef54838f4ba9a06ae67d855d7e')
+        self.assertEqual(v.PINNED['public-fixture-tools/transport.py'], '289cdeeb6496abd609d7805b94c3bae3e0a317ec801f50e9eefadde0d9521e05')
         self.assertEqual(v.PINNED['literal-digits/test_compare_tokens.py'], '6793a6bc6bb2328ed4c971ce6928936c7487c1f8e06833db6745287be3be8db8')
         self.assertIn('civil-date/MANIFEST.sha256', v.MANIFESTS)
         self.assertIn('document-source-review/MANIFEST.sha256', v.MANIFESTS)
