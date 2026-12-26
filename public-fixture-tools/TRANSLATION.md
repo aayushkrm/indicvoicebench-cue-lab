@@ -42,6 +42,12 @@ printf '%s\n' '0048' '०0४८' | python -I -S -B ../literal-digits/compare_to
 
 The examples accept equal digits, reject the shorter sequence, and abstain for mixed alphabets respectively. Exit codes 0/10/11 describe **only the supplied tokens**; an accept cannot establish that the surrounding translated request is correct, safe or usable. For international format, use `--candidate-digits ascii`. If local token review cannot proceed, keep the translation unverified; the translation helper cannot turn an unresolved example into an acceptance.
 
+### Optional source-bound review
+
+For a successfully delivered code-a translation response report (complete JSON, exit 0), independently retain the complete decoded `translation.translated_text` field as exact UTF-8 bytes and its full-line SHA-256 at capture, before manually selecting the corresponding complete literal identifier. Use those bytes, not the ASCII JSON escapes or the request-body digest `request_preview.json_sha256`. Keep the original bytes, digest, independently stipulated reference `0048` and zero-based half-open UTF-8 byte offsets private. Do not repair or re-pin a stale line, infer the candidate alphabet from the requested numeral format, or use a partial or nonzero translation-helper report.
+
+Follow [the written-only source-bound terminal walkthrough](../literal-digits/README-SOURCE-BOUND.md#terminal-walkthrough); from this directory run `python -I -S -B ../literal-digits/source_bound_literal.py` with the exact seven private stdin records. It makes no provider request, verifies byte consistency rather than authenticity or context, and both source/span-verified nested Accept/Reject/Abstain results and holds return exit 11 (review required). Matching digits never authorize action. The existing [manual Playground recording](https://github.com/aayushkrm/indicvoicebench-cue-lab/tree/ce672417b26e7986fca6695793f55876dd4e2842/checkpoint-2) is a distinct invented badge input and earlier v1 local check, not execution of this code-a helper or the new v2 CLI. The linked local terminal controls are independently invented, not provider outputs.
+
 ## Verification scope
 
 ~~~sh
