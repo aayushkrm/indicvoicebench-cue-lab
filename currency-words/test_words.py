@@ -178,6 +178,30 @@ class Tests(unittest.TestCase):
                 self.assertEqual(out["decision"], "ACCEPT" if x == y else "ABSTAIN")
         self.assertEqual(w.compare(render(9,99),render(10,0), mode="words")["decision"], "REJECT")
         self.assertEqual(w.compare(render(9),render(9,1), mode="words")["decision"], "REJECT")
+        # Unequal amounts in different supported contexts remain incomparable.
+        candidate = "The booking fee is forty-three Indian rupees and one paisa."
+        def expected_words_trace(context, whole):
+            return {"supported": True, "reason": "parsed_exact_inr_words", "source": "words",
+                    "context": context, "minor_units": whole*100+1, "notation": "named_words_components",
+                    "whole_rupees": whole, "paise": 1,
+                    "group_coefficients": {"crore": 0, "lakh": 0, "thousand": 0, "units": whole}}
+        for mode, reference, expected_reference in (
+            ("words", "The ticket price is forty-two Indian rupees and one paisa.",
+             expected_words_trace("ticket", 42)),
+            ("numeric_reference_to_words", "The ticket price is INR 42.01.",
+             {"supported": True, "reason": "parsed_exact_inr", "source": "pinned_numeric_reference",
+              "context": "ticket", "minor_units": 4201, "digit_script": "ascii",
+              "grouping": "plain", "notation": "code_prefix"}),
+        ):
+            with self.subTest(mode=mode):
+                out = w.compare(reference, candidate, mode=mode)
+                self.assertEqual((out["decision"], out["reason"]), ("ABSTAIN", "context_mismatch"))
+                for side, expected in (("reference", expected_reference),
+                                       ("candidate", expected_words_trace("booking", 43))):
+                    trace = out[side]
+                    self.assertIs(trace["supported"], True)
+                    self.assertIs(type(trace["minor_units"]), int)
+                    self.assertEqual(trace, expected)
 
     def test_pinned_numeric_reference_only_and_exact_trace(self):
         numeric = w._read_pinned_numeric()

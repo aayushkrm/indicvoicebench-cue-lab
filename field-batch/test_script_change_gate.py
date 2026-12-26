@@ -302,7 +302,10 @@ class ScriptChangeGateTests(unittest.TestCase):
         mutate(lambda x:x["route_counts"].update(unknown={"ACCEPT":0,"REJECT":0,"ABSTAIN":0}))
         mutate(lambda x:x["route_counts"]["inr_words"].pop("ABSTAIN"))
         mutate(lambda x:x["route_counts"]["inr_words"].update(unknown=0))
-        for value in (-1,True,1.0,999):mutate(lambda x,v=value:x["route_counts"]["inr_words"].update(REJECT=v))
+        # Equal-valued 2.0 still violates the exact integer count contract.
+        self.assertIs(type(original["route_counts"]["inr_words"]["REJECT"]), int)
+        self.assertEqual(original["route_counts"]["inr_words"]["REJECT"], 2)
+        for value in (-1,True,1.0,2.0,999):mutate(lambda x,v=value:x["route_counts"]["inr_words"].update(REJECT=v))
         for i,result in enumerate(bad):
             with self.subTest(i=i):
                 fake=Mock(return_value=result)
