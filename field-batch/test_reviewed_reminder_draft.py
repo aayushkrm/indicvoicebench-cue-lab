@@ -2,10 +2,14 @@
 from contextlib import closing
 from copy import deepcopy
 import hashlib
+import inspect
 import json
+import os
 from pathlib import Path
 import runpy
 import sqlite3
+import stat
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -486,6 +490,143 @@ class ReviewDraftTests(unittest.TestCase):
             self.verify(draft.store_reviewed_reminder_draft(connection=self.conn, **kwargs("A-retained")),
                         "LOCAL_FAILURE")
         self.assertEqual(rows(self.conn), before)
+
+    def test_17_actual_child_process_termination_around_commit(self):
+        # Deliberately terminate only our own subprocess, at two exact pinned
+        # Python line events around SQLite's actual COMMIT. No application
+        # result is delivered; the parent must inspect actual reopened state.
+        a = expected_record("A-retained")
+        b = expected_record("B-retained")
+        both = sorted([a, b])
+        self.assertNotEqual(a[0], b[0])
+        child = ("import sys; sys.path.insert(0, sys.argv[1]); "
+                 "from test_reviewed_reminder_draft import _terminate_test_child; "
+                 "_terminate_test_child(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]))")
+        for phase in ("pre", "post"):
+            with self.subTest(phase=phase):
+                with tempfile.TemporaryDirectory(prefix="cue-reviewed-crash-"+phase+"-",
+                                                 dir=self.temp.name) as name:
+                    path = Path(name)/"isolated.sqlite3"
+                    with closing(profile(path, init=True)) as conn:
+                        self.call("B-retained", "LOCAL_DRAFT_READY_ONLY", 1, conn=conn)
+                        self.assertEqual(rows(conn), [b])
+                        self.assertFalse(conn.in_transaction)
+                    process = subprocess.run(
+                        [sys.executable, "-I", "-S", "-B", "-c", child, str(HERE),
+                         phase, str(path), self.temp.name, str(os.getpid())],
+                        env={}, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15)
+                    marker = {"phase": phase, "line": 375 if phase == "pre" else 376,
+                              "transaction_active": phase == "pre", "total_changes": 1,
+                              "statement_counts": {"begin": 1, "insert": 1, "selected_key_queries": 2,
+                                                   "commit": int(phase == "post"), "rollback": 0}}
+                    self.assertEqual((process.returncode, process.stdout, process.stderr),
+                                     (73 if phase == "pre" else 74, b"", wire(marker)))
+                    # Journal visibility before reopen is an observation only,
+                    # not a universal assertion or a reason to unlink it.
+                    journal_seen = Path(str(path)+"-journal").is_file()
+                    initial = [b] if phase == "pre" else both
+                    with self.subTest(phase=phase, journal_seen_before_reopen=journal_seen):
+                        with closing(profile(path)) as reopened:
+                            self.assertEqual(rows(reopened), initial)
+                            self.assertFalse(reopened.in_transaction)
+                            self.assertEqual(reopened.total_changes, 0)
+                            self.assertEqual(reopened.execute("PRAGMA main.integrity_check").fetchall(),
+                                             [("ok",)])
+
+                            def checked_call(cid, want, delta, *, consent=True, override=None):
+                                q = kwargs(cid, consent)
+                                if override is not None:
+                                    q["consent"] = override
+                                before = reopened.total_changes
+                                actual = draft.store_reviewed_reminder_draft(connection=reopened, **q)
+                                self.verify(actual, want, delta, cid)
+                                self.assertFalse(reopened.in_transaction)
+                                self.assertEqual(reopened.total_changes-before, delta)
+                                return rows(reopened)
+
+                            self.assertEqual(checked_call("A-retained", "HOLD_NO_LOCAL_CONSENT", 0,
+                                                          consent=False), initial)
+                            # Deliberately authorize this exact replay only
+                            # after independently inspecting the database.
+                            first = "LOCAL_DRAFT_READY_ONLY" if phase == "pre" else "ALREADY_QUEUED"
+                            self.assertEqual(checked_call("A-retained", first, int(phase == "pre")), both)
+                            self.assertEqual(checked_call("A-retained", "ALREADY_QUEUED", 0), both)
+                            self.assertEqual(checked_call("A-alternate-equivalent", "CONFLICT", 0), both)
+                            self.assertEqual(checked_call("A-alternate-equivalent", "HOLD_CONSENT_MISMATCH", 0,
+                                                          override=kwargs("A-retained")["consent"]), both)
+                        with closing(profile(path)) as final:
+                            self.assertEqual(rows(final), both)
+                            self.assertFalse(final.in_transaction)
+                            self.assertEqual(final.total_changes, 0)
+                            self.assertEqual(final.execute("PRAGMA main.integrity_check").fetchall(),
+                                             [("ok",)])
+                # Parent cleans its complete private temp directory after
+                # every connection closes; never delete journal separately.
+                self.assertFalse(path.parent.exists())
+        self.assertEqual(rows(self.conn), [])
+        self.assertFalse(self.conn.in_transaction)
+
+
+def _terminate_test_child(phase, path, parent, parent_pid):
+    """Trusted test-only subprocess hook; never used by the production adapter."""
+    # Guard accidental invocation in the test runner itself. Only the exact
+    # parent's fresh synthetic temporary database is eligible for this hook.
+    assert sys.argv[0] == "-c" and len(sys.argv) == 6
+    assert phase in ("pre", "post") and os.getpid() != parent_pid and os.getppid() == parent_pid
+    path, parent = Path(path), Path(parent)
+    assert path.is_absolute() and parent.is_absolute() and path.parent.parent == parent
+    assert parent.name.startswith("cue-reviewed-local-") and path.parent.name.startswith("cue-reviewed-crash-"+phase+"-")
+    assert path.name == "isolated.sqlite3" and not path.is_symlink()
+    for directory in (parent, path.parent):
+        info = directory.lstat()
+        assert stat.S_ISDIR(info.st_mode) and stat.S_IMODE(info.st_mode) == 0o700 and info.st_uid == os.getuid()
+    info = path.lstat()
+    assert stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_uid == os.getuid()
+    assert sha((HERE/"reviewed_reminder_draft.py").read_bytes()) == "c1623076142db779d00969033418ec345118b49895870dca4a687f009c28d44a"
+    assert sha(RAW) == "29f285967c387c2ca85921fe5a1130130c4d1879aec7398d413324353ef41a87"
+    lines, first = inspect.getsourcelines(draft._store)
+    pre = [first+i for i,s in enumerate(lines) if s.strip() == 'conn.execute("COMMIT")']
+    post = [first+i for i,s in enumerate(lines)
+            if s.strip() == 'return ("STORAGE_UNCONFIRMED", None) if conn.in_transaction else (_READY, 1)']
+    assert pre == [375] and post == [376]
+    target = pre[0] if phase == "pre" else post[0]
+    conn = profile(path)
+    a, b = expected_record("A-retained"), expected_record("B-retained")
+    assert rows(conn) == [b] and not conn.in_transaction and conn.total_changes == 0
+    counts = {"begin": 0, "insert": 0, "selected_key_queries": 0, "commit": 0, "rollback": 0}
+
+    def sqltrace(sql):
+        if sql == "BEGIN IMMEDIATE":
+            counts["begin"] += 1
+        elif sql == "COMMIT":
+            counts["commit"] += 1
+        elif sql == "ROLLBACK":
+            counts["rollback"] += 1
+        elif sql.startswith("INSERT INTO main.cue_local_reminder_drafts_v1"):
+            counts["insert"] += 1
+        elif sql.startswith("SELECT " + COLS + " FROM main.cue_local_reminder_drafts_v1 WHERE task_id="):
+            counts["selected_key_queries"] += 1
+
+    conn.set_trace_callback(sqltrace)
+
+    def terminate(frame, event, arg):
+        if frame.f_code is draft._store.__code__ and event == "line" and frame.f_lineno == target:
+            assert frame.f_locals["conn"] is conn and frame.f_locals["record"] == a
+            assert frame.f_locals["committing"] is True
+            assert conn.total_changes == 1 and conn.in_transaction is (phase == "pre")
+            assert counts == {"begin": 1, "insert": 1, "selected_key_queries": 2,
+                              "commit": int(phase == "post"), "rollback": 0}
+            marker = wire({"phase": phase, "line": target, "transaction_active": conn.in_transaction,
+                           "total_changes": conn.total_changes, "statement_counts": counts})
+            assert os.write(2, marker) == len(marker)
+            # Abrupt test child only: no normal response, database close,
+            # Python unwind, rollback or further SQL after the marker.
+            os._exit(73 if phase == "pre" else 74)
+        return terminate
+
+    sys.settrace(terminate)
+    draft.store_reviewed_reminder_draft(connection=conn, **kwargs("A-retained"))
+    raise AssertionError("synthetic process-death checkpoint not reached")
 
 
 if __name__ == "__main__":

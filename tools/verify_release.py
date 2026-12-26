@@ -68,7 +68,7 @@ b80f4f33e30438fdf3d6a922b48798222b41f71048e432c5c2c9661071b7bc0c  document-sourc
 7633330a2594d60ce6f36bafe37a51ed710d95f133b9770a21b4e13420bccd2d  document-source-review/source_walkthrough.py
 f4a5e5e5388e932c6a1a037a26b901e860c67e1b377bf85b708aff58ba29c83c  document-source-review/test_review_extract.py
 8469f94d9c68e1619dd1c45f92a7fc226c335e9f699952269b5b3d7f02ce057e  document-source-review/test_source_walkthrough.py
-e6d2ed8e1928f3ff55273da0ab254d0446c6c0e7b767fc7c323f225ea8eeec84  field-batch/MANIFEST.sha256
+4fcf05b70c316424e89625ec8115f1e5b54685bbccd5b26417f5a8ecdd4be784  field-batch/MANIFEST.sha256
 376f0bcf9a5a8574c8f781776d2663c7eb7e699d38edf892f0c6a77453a17c68  field-batch/POLICY-BOUND-REVIEW.md
 92fc1af775d4d44a94e92a291cf2e6c542b53f8ed2a1081cf0c8f34b2d8dbea9  field-batch/POLICY-GATE-STDIN.md
 895c26d7eb3905b03682056e996a9cb9a55b694bbcaceb43323c285baed25110  field-batch/POLICY-GATE.md
@@ -78,7 +78,7 @@ a9be88b1df9e434c0828694ad877df85a5dc569ff8ed8760addcf75ab17c7128  field-batch/PO
 d4b1c005c8be8161c015d6188705cc37c0bb4b56e342c926d5655905cc2c8ceb  field-batch/README-GATE-STDIN.md
 3de63401a6f6019d2bd0eac469de11cb6bdff953420f130114f8378f9541608c  field-batch/README-GATE.md
 799ad6b1aef6ddad2ccfa3e327f307469795d805666664477b3dd10680a45d17  field-batch/README-LOCAL-HANDOFF.md
-c0e98ee913eb4ec37eddf3de2a10290eb130dddf2f7ebed50ccbc0fc26994591  field-batch/README-REVIEWED-REMINDER.md
+9d29c2402a727086f502b059a205e4f6ab2d7e75cf16e3e7f7cdeca4425ac47a  field-batch/README-REVIEWED-REMINDER.md
 8264cfca318deca2d9cb9b28b220278f21fe4e33c07d23849a45eff5e1d1be0e  field-batch/README-V2.md
 7fab81a17c122803744a489a367da9fae66842aaf205159eb1b5a8c26f105a26  field-batch/README-VOICE-PIPELINE.md
 a0f03d767960d77d09047d59fc02548b6797fc2f8574fbce97b7df66aa3cede2  field-batch/README.md
@@ -97,7 +97,7 @@ eca93033b64b994e5dbc13b270a30360e6e3e2bb55ed9bbed2f33f77dc15fe77  field-batch/sc
 2fa889e4c21444383e4df9c9671813552be3fdbc5fc03a94a8215c751758dd5d  field-batch/test_gate_stdin.py
 a94c52f7865fa343639192af00e3b231eade7bad6a4afe73ce905f6a5cf556e9  field-batch/test_gate_stdin_recipe.py
 888c50253d6c3f36b5a30133645b006f637d845d06163ac6c41226206309478b  field-batch/test_local_reminder_handoff.py
-de91c5db37c3cc5a7eb58e69137b718d0a824a857bd58e91d867d78a5781549b  field-batch/test_reviewed_reminder_draft.py
+9682689f1edbc1490bca2f2565377ef9b1f5c762042fb7821abbd5d6b5962aa9  field-batch/test_reviewed_reminder_draft.py
 1941ad297304853df4c13af50444b1485f837124b611cf266f9d7d579ca3513c  field-batch/test_script_change_gate.py
 5585ad3c1e8ed40e16eac5056ae49e63059037cda48ce5a7396bd9c1817a1c2b  field-batch/test_typed_batch.py
 41ee3c0349b0698bd8ce3dfb4b16e733b7062e0ac6e251a39480ee82a3c853bc  field-batch/test_typed_batch_v2.py
@@ -211,7 +211,7 @@ e1130022c2442ffa7f4fb91fe483c7d796fbad922b39f076d786fd498db94436  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = 'e6300e5351f45bedd0edda316acc0b695596e388e5f7daed18dc38a7f10509c1'
+PINNED['tests/test_verify_release.py'] = '14523e418750239bf3e6f5110c6da7d6f87c1e7e29e68ef1bac5026b391c5cc3'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'document-source-review', 'field-batch', 'hindi-clock', 'listener-audit', 'literal-digits', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -268,7 +268,7 @@ SUITES = (
     ('document-source-walkthrough-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'document-source-review', '-p', 'test_source_walkthrough.py', '-q'), 'unittest', 5, 'fixed invented document source-gate walkthrough and exact local failure controls'),
     ('gate-stdin-tests', 'python', 'field-batch', ('-m', 'unittest', 'test_gate_stdin', 'test_gate_stdin_recipe', '-q'), 'unittest', 20, 'constructed raw JSON/FD, exact gate report, fixed-source transport and fixed invented voice-workflow recipe methods'),
     ('local-reminder-handoff-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_local_reminder_handoff.py', '-q'), 'unittest', 7, 'fixed original bound reports and actual isolated SQLite consent, persistence, hold, replay, rollback and CLI methods'),
-    ('reviewed-reminder-draft-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_reviewed_reminder_draft.py', '-q'), 'unittest', 16, 'constructed independent written intent/consent, real two-row SQLite persistence, replay/conflict and COMMIT busy/rollback methods'),
+    ('reviewed-reminder-draft-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_reviewed_reminder_draft.py', '-q'), 'unittest', 17, 'constructed independent written intent/consent, real two-row SQLite persistence, replay/conflict and COMMIT busy/rollback methods'),
     ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 38, 'mock transcription, local-input, optional captured-WAV digest and serialized-output methods'),
     ('dictate-review-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'dictate_tests', '-q'), 'unittest', 22, 'invented raw/finished transitions, review-only provenance, degradation, one-shot mock transport and local receipt binding methods'),
     ('transcript-review-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'review_transcript_tests', '-q'), 'unittest', 16, 'constructed declared intent and receipt Core traces, mock stdout handoff and bounded source, worker, FD and explicit paired-file capture methods'),
