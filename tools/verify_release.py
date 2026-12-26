@@ -143,19 +143,23 @@ c5afabb3b20357f2d64780d97174dfcb9a3e1edf2d2b7a95bfc774830bb1f344  listener-audit
 c49bc7395173af6abb779e7ba36f42cd51a348de23fa77701593bfc9a30f1fa0  listener-audit/examples/template-observations.json
 b76c55afaa25b07393c1d22c09ecf5470b46e2c72b0f7e9323521a41d8baa89f  listener-audit/tests/test_validate.py
 8619e72a69cda9eab08e9bb594ebfa1f6881921c125f5eddbb3d862f7a1897f4  listener-audit/validate.py
-6c19996bb76ee06e5c598ad30fb43b0978b966a3a76aad5571965f804ef57622  literal-digits/MANIFEST.sha256
+0b82939fdc856e26b6e8e1be4464f9ba71634e1868cc1b00961c6522f1ba3b41  literal-digits/MANIFEST.sha256
 46b74320978739eb5bab7c64e70bc9ffa39787d92384c1a6d0fd68f2b755e9a4  literal-digits/README-PROFILE-V2.md
+481b605785fa6271d579b0b330c77fb73238f071f18728d202de453f7379d988  literal-digits/README-SOURCE-BOUND.md
 30efad8e51592fa0e0759ae09e0adaf4ee63e6f3e67d2b852bd1027aa45209b5  literal-digits/README-SPAN.md
 12dda1a798a242570c55b7aee68ecddee9879283e1a0a9d120d96cb6202c732b  literal-digits/README-WORD-READBACK.md
 ad8ff9c44443eb2ee40fef88df5119da6b768743af551ac6f4dc043ecd79c4b5  literal-digits/README.md
 3140e0948f144f10e669dc9c7324f3461a5e43c66b4cc5cc537f2b3899de5798  literal-digits/compare_tokens.py
 378b1616a6894f92901d8c9afe1004ac8cc2b6b5a95cfd56393c046d2fe2c3d8  literal-digits/compare_word_readback.py
 3449276b4a331fa1cf8d6b8e761752605fe56646cf7ded629e4179233a8959f9  literal-digits/select_span.py
+7585818304d2bbc5477db5bec72e33f855b210b4dab359df45d8e24a38b2d79e  literal-digits/source-bound-literal-controls.json
+64c7e5fba30b1873fb39831296a1837c9ff96c109c26b5ac1830ae2d18f96d81  literal-digits/source_bound_literal.py
 89a884b7045a8173433b0888f651017dfed50163ad425302d1b74bba7152df80  literal-digits/span-controls.json
 3d2952461b206c6ec2329db97ef221bee717265fe15a44c5e29e22897c5059f6  literal-digits/test_compare_profiles.py
 6793a6bc6bb2328ed4c971ce6928936c7487c1f8e06833db6745287be3be8db8  literal-digits/test_compare_tokens.py
 4200f2a6966e8de23dedb06ff48e9f8f7ee3f2c7bba6f53091adbe120fe8da93  literal-digits/test_compare_word_readback.py
 3d846f6be66559b8a5a0a634208c88aa0f893b22598a7ab6acd9b12557b92152  literal-digits/test_select_span.py
+98a989e7d1362926fdb8783c4bc697f69d7d27da28b1e9074874bf9970495063  literal-digits/test_source_bound_literal.py
 f47b4d8ad2db4f739fda626ab1aad3149fa3518e5ac773eb705d3b25939e7d4f  literal-digits/word-readback-controls.json
 5ebf7f93c56ac8bfa9d01c48238b40507a33ccfc8bef9298a466a50217527220  public-fixture-tools/DOCUMENT-EXTRACT.md
 9501b9c602cceb4284f9ea05b83c0285ea606c7c8ae337ec9e6c67e5a0470308  public-fixture-tools/MANIFEST.sha256
@@ -207,7 +211,7 @@ e1130022c2442ffa7f4fb91fe483c7d796fbad922b39f076d786fd498db94436  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = 'fd8ba72ce5b60e78c4efdb3f9b04b04fed581783881e912a7b23fec516fa2575'
+PINNED['tests/test_verify_release.py'] = 'a36ba0172d361adfd416fc58eadcb872dedc7179cf48857f01ad0f9ca8616355'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'document-source-review', 'field-batch', 'hindi-clock', 'listener-audit', 'literal-digits', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -250,6 +254,7 @@ SUITES = (
     ('literal-digit-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_compare_tokens.py', '-q'), 'unittest', 6, 'constructed cross-script literal-sequence, actual CLI and local I/O methods'),
     ('indic-decimal-profile-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_compare_profiles.py', '-q'), 'unittest', 8, 'explicit ten-alphabet profile, exact legacy and actual CLI constructed boundaries'),
     ('literal-span-selector-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_select_span.py', '-q'), 'unittest', 7, 'constructed structural selection, original v2 token traces, fixed Unicode17 and actual CLI/source/I-O methods; review required'),
+    ('source-bound-literal-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_source_bound_literal.py', '-q'), 'unittest', 10, 'constructed independently pinned written line/span, unchanged selector/v2 parity, hold/refusal and source/fault methods; review required'),
     ('singleton-word-readback-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_compare_word_readback.py', '-q'), 'unittest', 7, 'constructed mixed singleton written readbacks, frozen original v2 parity and actual CLI/source/I-O methods; review required'),
     ('inr-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-lab', '-p', 'test_*.py', '-q'), 'unittest', 54, 'constructed INR policy and local-I/O methods'),
     ('inr-word-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'currency-words', '-p', 'test_*.py', '-q'), 'unittest', 12, 'constructed INR word grammar and visible regression methods'),
