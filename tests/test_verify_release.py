@@ -71,7 +71,7 @@ class ReleaseVerifierTests(unittest.TestCase):
         self.assertEqual(v.PINNED['civil-date/civil_date.py'], '27a8ba42eb58053b72b23d553f8bf9b6da72757d60a655a8ea4a24ea25a90336')
         self.assertIn('literal-digits/MANIFEST.sha256', v.MANIFESTS)
         self.assertEqual(v.PINNED['literal-digits/compare_tokens.py'], '3140e0948f144f10e669dc9c7324f3461a5e43c66b4cc5cc537f2b3899de5798')
-        self.assertEqual(v.PINNED['public-fixture-tools/translation_preview.py'], '710d8a3f32c2cbb26a6aea20b418d271577d58d674ffae05dd8e98700717888a')
+        self.assertEqual(v.PINNED['public-fixture-tools/translation_preview.py'], 'ad9e62fca165227d2d02bebba19c4660d5c7b1def925a2c40cba7a3e3b8b0356')
         self.assertEqual(v.PINNED['public-fixture-tools/transport.py'], '289cdeeb6496abd609d7805b94c3bae3e0a317ec801f50e9eefadde0d9521e05')
         self.assertEqual(v.PINNED['literal-digits/test_compare_tokens.py'], '6793a6bc6bb2328ed4c971ce6928936c7487c1f8e06833db6745287be3be8db8')
         self.assertIn('civil-date/MANIFEST.sha256', v.MANIFESTS)
@@ -215,7 +215,7 @@ class ReleaseVerifierTests(unittest.TestCase):
         runtimes={'python':'/example/local/python','node':'/example/local/node'}
         self.assertEqual(len(v.SUITES),33)
         self.assertEqual(v.SUITE_MAP['indic-decimal-profile-tests'], ('indic-decimal-profile-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_compare_profiles.py', '-q'), 'unittest', 8, 'explicit ten-alphabet profile, exact legacy and actual CLI constructed boundaries'))
-        self.assertEqual(v.SUITE_MAP['translation-fixture-tests'], ('translation-fixture-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'translation_preview_tests', '-q'), 'unittest', 9, 'mock translation wire, actual local preview, fixed opt-in and separate literal-token methods'))
+        self.assertEqual(v.SUITE_MAP['translation-fixture-tests'], ('translation-fixture-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'translation_preview_tests', '-q'), 'unittest', 11, 'mock translation wire, actual local preview, fixed opt-in and separate literal-token methods'))
         self.assertEqual(v.SUITE_MAP['document-source-review-tests'], ('document-source-review-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'document-source-review', '-p', 'test_review_extract.py', '-q'), 'unittest', 10, 'fixed synthetic document metadata, original written traces and mandatory visible-only hold methods'))
         self.assertEqual(v.SUITE_MAP['time-code-change-review-tests'], ('time-code-change-review-tests', 'node', '.', ('tests/test_change_review.cjs',), 'change-review', 18, 'constructed paired Core traces and 18 descriptor/dependency/fault boundary recipes'))
         self.assertEqual(v.SUITE_MAP['literal-digit-tests'], ('literal-digit-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_compare_tokens.py', '-q'), 'unittest', 6, 'constructed cross-script literal-sequence, actual CLI and local I/O methods'))

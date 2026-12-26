@@ -2,12 +2,11 @@
 from __future__ import annotations
 
 import hashlib
-import io
-import os
 import sys
 from fixtures import select_fixture
 from transport import (ExactParser, FixtureError, TRANSLATION_ENDPOINT, encode_payload,
-                       post_json, print_json, read_key, require, require_no_tls_keylog)
+                       post_json, emit_report, ReportOutputError, report_output_failure,
+                       read_key, require, require_no_tls_keylog)
 
 FORMATS = {"international": "ascii", "native": "devanagari"}
 
@@ -42,26 +41,11 @@ def parse_translation(obj, key):
             and any(not c.isspace() and c not in "\u200c\u200d" for c in text)
             and all(not (ord(c) < 32 or 127 <= ord(c) <= 159 or 0xd800 <= ord(c) <= 0xdfff) for c in text),
             "Unexpected translated text.")
-    # Check the decoded string as well as print_json's serialized output
+    # Check the decoded string as well as the shared serializer's output
     # guard: JSON escaping can otherwise hide a literal credential match.
     require(key not in text, "Unexpected sensitive text; output withheld.")
     # Request identifiers are not necessary for this local review.
     return {"translated_text": text, "source_language_code": "en-IN"}
-
-
-def _emit_report(report, out, key=None):
-    if out is not None and out is not sys.__stdout__:
-        # Keep caller-supplied or redirected Python text streams unchanged.
-        print_json(report, out, key)
-        return
-    # Stage the original serializer and its disclosure guard before touching
-    # stdout. A buffered print can report success when fd 1 is absent or fail
-    # only at interpreter shutdown. Do not retry a partial write or the request.
-    staged = io.StringIO()
-    print_json(report, staged, key)
-    data = staged.getvalue().encode("ascii")
-    if out is None or os.write(1, data) != len(data):
-        raise OSError("translation report output unavailable")
 
 
 def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=None):
@@ -95,7 +79,7 @@ def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=N
                                     "limits": "Caller must select the corresponding complete literal token; no extraction or surrounding-meaning judgment."},
         }
         if not args.send:
-            _emit_report(report, out)
+            emit_report(report, out)
             return 0
         require_no_tls_keylog()
         key = read_key(key_reader)
@@ -103,21 +87,13 @@ def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=N
         report["status"] = "translation_response_manual_review"
         report["scope"] = "One invented fixture; structural response checks only, no automatic token extraction, language verification, or translation-quality result."
         report["translation"] = parse_translation(obj, key)
-        _emit_report(report, out, key)
+        emit_report(report, out, key)
         return 0
     except FixtureError as exc:
         print(str(exc), file=err)
         return 2
-    except (OSError, UnicodeError):
-        message = "Local output unavailable; no automatic retry was made."
-        try:
-            if err is not None and err is sys.__stderr__:
-                os.write(2, (message + "\n").encode("ascii"))
-            elif err is not None:
-                print(message, file=err)
-        except (OSError, ValueError):
-            pass  # The diagnostic channel is best effort; never retry the request.
-        return 3
+    except ReportOutputError:
+        return report_output_failure(err)
 
 
 if __name__ == "__main__":

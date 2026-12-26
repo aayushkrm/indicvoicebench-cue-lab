@@ -77,6 +77,29 @@ class FakeConnection:
         self.closed = True
 
 
+
+class ExplicitStream(io.StringIO):
+    """Constructed caller stream faults; no network or external output."""
+    def __init__(self, mode):
+        super().__init__()
+        self.mode = mode
+        self.writes = self.flushes = 0
+        if mode == "closed":
+            self.close()
+    def write(self, text):
+        self.writes += 1
+        if self.mode == "typeerror-write":
+            raise TypeError("INVENTED_OUTPUT_FAILURE")
+        return super().write(text[:-1] if self.mode == "short" else text)
+    def flush(self):
+        self.flushes += 1
+        if self.mode == "flush":
+            raise OSError("INVENTED_OUTPUT_FAILURE")
+        if self.mode == "typeerror-flush":
+            raise TypeError("INVENTED_OUTPUT_FAILURE")
+        return super().flush()
+
+
 class TranslationTests(unittest.TestCase):
     def setUp(self):
         # Even with a mistaken call path, this process may not open a real
@@ -159,7 +182,7 @@ class TranslationTests(unittest.TestCase):
         response = raw_response(bin_json(obj(request_id=None)))
         conn = FakeConnection(response)
         err = io.StringIO()
-        with patch.object(cli.os, "write", side_effect=lambda fd, data: len(data) - 1) as write:
+        with patch.object(t.os, "write", side_effect=lambda fd, data: len(data) - 1) as write:
             code = cli.main(["--numerals-format", "native", "--send"], key_reader=lambda _: MOCK_KEY,
                             connection_factory=lambda *a, **k: conn, out=sys.__stdout__, err=err)
         self.assertEqual((code, err.getvalue(), len(conn.requests), conn.closed, response.isclosed()),
@@ -172,6 +195,111 @@ class TranslationTests(unittest.TestCase):
         self.assertEqual(report["translation"]["translated_text"], obj()["translated_text"])
         self.assertEqual(data, (json.dumps(report, ensure_ascii=True, allow_nan=False, sort_keys=True)
                                 + "\n").encode("ascii"))
+
+    def _assert_explicit_result(self, mode, stream, code, error, expected_sha):
+        message = "Local output unavailable; no automatic retry was made.\n"
+        self.assertEqual((code, error), (0, "") if mode == "open" else (3, message))
+        self.assertEqual(stream.writes, 1)
+        self.assertEqual(stream.flushes, int(mode in ("open", "flush", "typeerror-flush")))
+        self.assertNotIn("INVENTED_OUTPUT_FAILURE", error)
+        if mode == "closed":
+            self.assertTrue(stream.closed)
+            return
+        data = stream.getvalue().encode("ascii")
+        if mode in ("open", "flush", "typeerror-flush"):
+            self.assertEqual(hashlib.sha256(data).hexdigest(), expected_sha)
+            report = json.loads(data)
+            self.assertEqual(data, (json.dumps(report, ensure_ascii=True, allow_nan=False, sort_keys=True)
+                                    + "\n").encode("ascii"))
+        elif mode == "short":
+            self.assertTrue(data and not data.endswith(b"\n"))
+        else:
+            self.assertEqual(data, b"")
+
+    def test_explicit_dry_stream_all_or_failure(self):
+        # Exact old actual CLI success bytes frozen before the shared emitter
+        # integration. Caller-provided streams receive the same complete JSON.
+        pins = {"international": "a402905449e3b77ff16fadc72a3f36f8251e85be453bc77241cbfbfab547e20c",
+                "native": "4bb2c40ab376cfaff8e72773e5904d44770804d69fd2ea8ee58a51b5e22cb83f"}
+        for fmt, digest in pins.items():
+            for mode in ("open", "short", "closed", "flush", "typeerror-write", "typeerror-flush"):
+                with self.subTest(fmt=fmt, stream=mode):
+                    output, err = ExplicitStream(mode), io.StringIO()
+                    with patch.object(cli, "read_key", side_effect=AssertionError("credential read")), \
+                         patch.object(cli, "post_json", side_effect=AssertionError("transport entered")):
+                        code = cli.main(["--numerals-format", fmt], out=output, err=err)
+                    self._assert_explicit_result(mode, output, code, err.getvalue(), digest)
+        # A broken diagnostic stream cannot turn local output failure into an
+        # exception or a second write attempt.
+        for mode in ("closed", "typeerror-write", "flush"):
+            output, err = ExplicitStream("short"), ExplicitStream(mode)
+            with patch.object(cli, "read_key", side_effect=AssertionError("credential read")), \
+                 patch.object(cli, "post_json", side_effect=AssertionError("transport entered")):
+                code = cli.main(["--numerals-format", "native"], out=output, err=err)
+            self.assertEqual((code, output.writes, output.flushes, err.writes), (3, 1, 0, 1))
+
+    def test_explicit_mock_send_one_request_and_guarded_report(self):
+        # Independently authored response used in the exact old explicit-stream
+        # witness. The normal success bytes must remain identical.
+        digest = "a9eac4938c862832b43c62713c3c3f90a44931786b6f51fa5899f99c05575d26"
+        text = "पार्सल लॉकर कोड 0048 है।"
+        for mode in ("open", "short", "closed", "flush", "typeerror-write", "typeerror-flush"):
+            with self.subTest(stream=mode):
+                output, err = ExplicitStream(mode), io.StringIO()
+                response = raw_response(bin_json(obj(text=text, request_id=None)))
+                conn = FakeConnection(response)
+                reads, factories = [], []
+                def reader(name):
+                    reads.append(name)
+                    return MOCK_KEY
+                def factory(host, **kwargs):
+                    factories.append((host, kwargs))
+                    return conn
+                code = cli.main(["--numerals-format", "international", "--send"],
+                                key_reader=reader, connection_factory=factory, out=output, err=err)
+                self._assert_explicit_result(mode, output, code, err.getvalue(), digest)
+                value = "" if output.closed else output.getvalue()
+                self.assert_one((code, value, err.getvalue(), reads, factories, conn),
+                                "international", response=response)
+                self.assertNotIn(MOCK_KEY, value + err.getvalue())
+                if mode == "open":
+                    self.assertEqual(len(value.encode("ascii")), 1059)
+        # No diagnostic delivery (closed explicit err) changes neither the
+        # report failure status nor the completed one-shot transport.
+        output, err = ExplicitStream("short"), ExplicitStream("closed")
+        response = raw_response(bin_json(obj(text=text, request_id=None)))
+        conn = FakeConnection(response)
+        reads, factories = [], []
+        def reader(name):
+            reads.append(name)
+            return MOCK_KEY
+        def factory(host, **kwargs):
+            factories.append((host, kwargs))
+            return conn
+        code = cli.main(["--numerals-format", "international", "--send"], key_reader=reader,
+                        connection_factory=factory, out=output, err=err)
+        self.assertEqual((code, output.writes, output.flushes, err.writes), (3, 1, 0, 1))
+        self.assert_one((code, output.getvalue(), "", reads, factories, conn),
+                        "international", response=response)
+        # A fictional credential matching only the serialized fixed report
+        # status still refuses with code2 before the caller stream is touched.
+        key = "translation_response_manual_review"
+        output, err = ExplicitStream("typeerror-write"), io.StringIO()
+        response = raw_response(bin_json(obj(text=text, request_id=None)))
+        conn = FakeConnection(response)
+        reads, factories = [], []
+        def reader(name):
+            reads.append(name)
+            return key
+        def factory(host, **kwargs):
+            factories.append((host, kwargs))
+            return conn
+        code = cli.main(["--numerals-format", "international", "--send"], key_reader=reader,
+                        connection_factory=factory, out=output, err=err)
+        self.assertEqual((code, output.getvalue(), output.writes, output.flushes), (2, "", 0, 0))
+        self.assertEqual(err.getvalue(), "Unexpected sensitive text; output withheld.\n")
+        self.assert_one((code, "", err.getvalue(), reads, factories, conn),
+                        "international", key=key, response=response)
 
     def test_mock_send_and_independent_token_review(self):
         # Complete hypothetical strings, manually stipulated corresponding
