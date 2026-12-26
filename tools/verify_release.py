@@ -146,10 +146,10 @@ ad8ff9c44443eb2ee40fef88df5119da6b768743af551ac6f4dc043ecd79c4b5  literal-digits
 6793a6bc6bb2328ed4c971ce6928936c7487c1f8e06833db6745287be3be8db8  literal-digits/test_compare_tokens.py
 3d846f6be66559b8a5a0a634208c88aa0f893b22598a7ab6acd9b12557b92152  literal-digits/test_select_span.py
 5ebf7f93c56ac8bfa9d01c48238b40507a33ccfc8bef9298a466a50217527220  public-fixture-tools/DOCUMENT-EXTRACT.md
-8bb2711a464a4b6d2cddb605f131b27bd429d8f5165fbfe427b9e6384e846733  public-fixture-tools/MANIFEST.sha256
+ee596a2200250dc45d7e5b5132b5377b3bea9730374c234b50511c7716b0b0b8  public-fixture-tools/MANIFEST.sha256
 bbafd57cd747998bb0864a034b10d3848b5ae150b0489360f3562141eff6b08e  public-fixture-tools/QA.json
 0f5ff92958db95fc22c3299db9bec4e05bbebdb42f4e21492fa8194f44c3448c  public-fixture-tools/README.md
-30fb7b4af7c535e70a12426f86d4b72e69cddc153807cf9a6487913604c684c2  public-fixture-tools/TRANSLATION.md
+f3f89661e47b2d8ed6fb3f80f76f0df484ee175b2b0032b475d5595db5933908  public-fixture-tools/TRANSLATION.md
 825ef0132fced29392900fb8657613e333d20aa1348e56ebf5f215d963d53eb0  public-fixture-tools/advisory.py
 726196e6ad3ed72cc191131c39bea43dd62d030775e763b83ed1b1d45a84cfa5  public-fixture-tools/docai-fixture/schema.json
 812cfeb0bd62cd09d6eb43a7a7b044353e2b21f7cb7625f629c6fba9924a59ea  public-fixture-tools/docai-fixture/synthetic-pickup-order.pdf
@@ -159,8 +159,8 @@ c252eb5c4e651e4e0d63facb5420811414d5620663232383ee5e3cb1351dac10  public-fixture
 eaaa44f192e93c4eb7db8ad7bfe755e3205eecf39ad6ae9e614ed4a3d9166b87  public-fixture-tools/http_body.py
 239e21e478ce01758d3ac5bde4b77d8c6cc04951a5b9ddbcd9ebbb546d510cf0  public-fixture-tools/synthesize.py
 d80d8d620882b49d36f43c4309e19f401789cce901501b1db61ffadc6035f001  public-fixture-tools/tests/test_public_fixture_tools.py
-e323f901aa27f26bd51905360525c343b21c07d64fd5d26ba894c92e1a5edbf2  public-fixture-tools/translation_preview.py
-32c7b4f183640b7267a9ee5408b2ae5706a1f011243d2c43fe3745353ff1509d  public-fixture-tools/translation_preview_tests/test_translation_preview.py
+710d8a3f32c2cbb26a6aea20b418d271577d58d674ffae05dd8e98700717888a  public-fixture-tools/translation_preview.py
+03ad9995dec66aa15ee89f95aae96d01df026a990ebe3c23de3931039a2b9942  public-fixture-tools/translation_preview_tests/test_translation_preview.py
 1f0fb7506c973c2f9ec68e5d43d844639f2266ef54838f4ba9a06ae67d855d7e  public-fixture-tools/transport.py
 f68a1f84330796cb53ab493fb82aad20ddaff100b8da3c9aa30391c84d584e17  public-transcription/BOUND-RECEIPT.md
 63f541b8506bfd33bdcaedb38975350632ef5b8aaf3e3629e4a5d6fdab7b3ac2  public-transcription/DICTATE.md
@@ -195,7 +195,7 @@ e1130022c2442ffa7f4fb91fe483c7d796fbad922b39f076d786fd498db94436  tests/test_dem
 2329a28a88c3c6ca0d76d7a75ace941fb473479a0e000ea9ef9464e1170f8f68  tools/browser_qa.cjs
 755dd0b7715c60464ddfe67135cd9b922b067d9228b8ff7e9ce33d09b2fb320a  tools/build.py"""
 PINNED = dict((path, digest) for digest, path in (line.split('  ') for line in _PAYLOAD_LOCK.splitlines()))
-PINNED['tests/test_verify_release.py'] = 'fcd6a95ed1309f99d0b7fe6c1d255d92d1d5f9e41d100f47968d572dd3aa7667'
+PINNED['tests/test_verify_release.py'] = '05b2805bc06eb48ae59779a70e95314acc7c6f4429c6ed2b287476bb96141764'
 RELEASE_FILES = frozenset(PINNED) | frozenset({'MANIFEST.sha256', 'README.md', 'tools/verify_release.py', 'docs/RELEASE_VERIFICATION.md'})
 NESTED = ('civil-date', 'currency-lab', 'currency-words', 'document-source-review', 'field-batch', 'hindi-clock', 'listener-audit', 'literal-digits', 'public-fixture-tools', 'public-transcription')
 ROOT_MANIFEST = 'MANIFEST.sha256'
@@ -255,7 +255,7 @@ SUITES = (
     ('bound-receipt-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'bound_receipt_tests', '-q'), 'unittest', 8, 'constructed local captured-WAV receipt mock handoff, old parity, v2 Core and digest refusal methods'),
     ('fixture-tool-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 44, 'mock fixture helpers and local-output methods'),
     ('document-extract-transport-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'docai_transport_tests', '-q'), 'unittest', 13, 'invented fixed PDF/schema dry CLI, one-shot mock transport, bounded gzip and private capture methods'),
-    ('translation-fixture-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'translation_preview_tests', '-q'), 'unittest', 8, 'mock translation wire, actual local preview, fixed opt-in and separate literal-token methods'),
+    ('translation-fixture-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'translation_preview_tests', '-q'), 'unittest', 9, 'mock translation wire, actual local preview, fixed opt-in and separate literal-token methods'),
     ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 20, 'unfilled template and artificial structure methods'),
     ('listener-concordance-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'concordance_tests', '-q'), 'unittest', 18, 'invented paired-report literal count, binding, refusal and CLI methods'),
     ('release-verifier-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_verify_release.py', '-q'), 'unittest', 42, 'local integrity, runtime identity and subprocess-boundary methods'),

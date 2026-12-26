@@ -57,7 +57,7 @@ The JSON output preserves different units rather than pooling them into a score:
 | bound-receipt-tests | 8 | Constructed local bound receipt mock handoff, exact old client/v1 parity, stale-digest and original Core v2 review, capture/transport refusals |
 | fixture-tool-tests | 44 | Mock transport/output-boundary test methods including TLS debug-environment refusal and exact Decision numeric-literal range |
 | document-extract-transport-tests | 13 | Invented fixed PDF/schema dry CLI, mock one-shot multipart/status/results, bounded gzip and private capture/refusal methods |
-| translation-fixture-tests | 8 | Fixed translation actual preview, mock opt-in wire and response validation, separate stipulated token review methods |
+| translation-fixture-tests | 9 | Fixed translation actual preview, local report output failures, mock opt-in wire and response validation, separate stipulated token review methods |
 | listener-template-tests | 20 | Unfilled listener-template/artificial record structure methods |
 | listener-concordance-tests | 18 | Invented paired-record literal concordance, byte binding, refusal and CLI methods |
 | release-verifier-tests | 42 | Invented local source/manifest, runtime identity and mocked subprocess boundary test methods |

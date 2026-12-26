@@ -138,6 +138,41 @@ class TranslationTests(unittest.TestCase):
                 self.assertEqual((r[0],r[2],r[3],r[4],r[5].requests),(0,"",[],[],[]))
                 self.assertEqual(json.loads(r[1]),row)
 
+    def test_real_stdout_failure_and_one_shot_short_write(self):
+        message = "Local output unavailable; no automatic retry was made.\n"
+        argv = [sys.executable, "-S", "-B", "-E", str(SCRIPT), "--numerals-format", "native"]
+        # These are actual child CLI stdout failures, not StringIO exceptions.
+        # Close fd 1 before interpreter startup so CPython sets sys.stdout=None.
+        absent = subprocess.run(argv, env={}, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                preexec_fn=lambda: os.close(1), timeout=10)
+        self.assertEqual((absent.returncode, absent.stdout, absent.stderr), (3, b"", message.encode()))
+        reader, writer = os.pipe()
+        os.close(reader)
+        try:
+            broken = subprocess.run(argv, env={}, stdout=writer, stderr=subprocess.PIPE, timeout=10)
+        finally:
+            os.close(writer)
+        self.assertEqual((broken.returncode, broken.stderr), (3, message.encode()))
+
+        # A partial report can follow a completed request. Try one write only;
+        # never call the provider again or emit a second copy of the report.
+        response = raw_response(bin_json(obj(request_id=None)))
+        conn = FakeConnection(response)
+        err = io.StringIO()
+        with patch.object(cli.os, "write", side_effect=lambda fd, data: len(data) - 1) as write:
+            code = cli.main(["--numerals-format", "native", "--send"], key_reader=lambda _: MOCK_KEY,
+                            connection_factory=lambda *a, **k: conn, out=sys.__stdout__, err=err)
+        self.assertEqual((code, err.getvalue(), len(conn.requests), conn.closed, response.isclosed()),
+                         (3, message, 1, True, True))
+        write.assert_called_once()
+        fd, data = write.call_args.args
+        self.assertEqual(fd, 1)
+        self.assertIsInstance(data, bytes)
+        report = json.loads(data)
+        self.assertEqual(report["translation"]["translated_text"], obj()["translated_text"])
+        self.assertEqual(data, (json.dumps(report, ensure_ascii=True, allow_nan=False, sort_keys=True)
+                                + "\n").encode("ascii"))
+
     def test_mock_send_and_independent_token_review(self):
         # Complete hypothetical strings, manually stipulated corresponding
         # token and expected token review. Never parsed or extracted by CLI.
