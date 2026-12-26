@@ -63,9 +63,9 @@ class ReleaseVerifierTests(unittest.TestCase):
         restored, sha = v.verify_tree(self.root, self.sha)
         self.assertEqual(restored, self.files)
         self.assertEqual(sha, self.sha)
-        self.assertEqual(len(restored), 181)
+        self.assertEqual(len(restored), 185)
         self.assertEqual(len(v.MANIFESTS), 11)
-        self.assertEqual(len(v.PINNED), 177)
+        self.assertEqual(len(v.PINNED), 181)
         self.assertEqual(restored['public-transcription/http_body.py'],restored['public-fixture-tools/http_body.py'])
         self.assertEqual(restored['currency-words/reference/inr_comparator.py'],restored['currency-lab/inr_comparator.py'])
         self.assertEqual(v.PINNED['civil-date/civil_date.py'], '27a8ba42eb58053b72b23d553f8bf9b6da72757d60a655a8ea4a24ea25a90336')
@@ -213,7 +213,7 @@ class ReleaseVerifierTests(unittest.TestCase):
 
     def test_fixed_commands_and_workdirs(self):
         runtimes={'python':'/example/local/python','node':'/example/local/node'}
-        self.assertEqual(len(v.SUITES),29)
+        self.assertEqual(len(v.SUITES),30)
         self.assertEqual(v.SUITE_MAP['indic-decimal-profile-tests'], ('indic-decimal-profile-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'literal-digits', '-p', 'test_compare_profiles.py', '-q'), 'unittest', 8, 'explicit ten-alphabet profile, exact legacy and actual CLI constructed boundaries'))
         self.assertEqual(v.SUITE_MAP['translation-fixture-tests'], ('translation-fixture-tests', 'python', 'public-fixture-tools', ('-m', 'unittest', 'discover', '-s', 'translation_preview_tests', '-q'), 'unittest', 9, 'mock translation wire, actual local preview, fixed opt-in and separate literal-token methods'))
         self.assertEqual(v.SUITE_MAP['document-source-review-tests'], ('document-source-review-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'document-source-review', '-p', 'test_review_extract.py', '-q'), 'unittest', 10, 'fixed synthetic document metadata, original written traces and mandatory visible-only hold methods'))
@@ -225,6 +225,7 @@ class ReleaseVerifierTests(unittest.TestCase):
         self.assertEqual(v.SUITE_MAP['script-change-gate-tests'], ('script-change-gate-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_script_change_gate.py', '-q'), 'unittest', 14, 'constructed paired script-change transitions, exact v2 traces and boundary methods'))
         self.assertEqual(v.SUITE_MAP['bound-script-review-tests'], ('bound-script-review-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_bound_script_review.py', '-q'), 'unittest', 10, 'constructed exact bound snapshot/span, original gate report and capture/source/fault methods'))
         self.assertEqual(v.SUITE_MAP['gate-stdin-tests'], ('gate-stdin-tests', 'python', 'field-batch', ('-m', 'unittest', 'test_gate_stdin', 'test_gate_stdin_recipe', '-q'), 'unittest', 20, 'constructed raw JSON/FD, exact gate report, fixed-source transport and fixed invented voice-workflow recipe methods'))
+        self.assertEqual(v.SUITE_MAP['local-reminder-handoff-tests'], ('local-reminder-handoff-tests', 'python', '.', ('-m', 'unittest', 'discover', '-s', 'field-batch', '-p', 'test_local_reminder_handoff.py', '-q'), 'unittest', 7, 'fixed original bound reports and actual isolated SQLite consent, persistence, hold, replay, rollback and CLI methods'))
         self.assertEqual(v.SUITE_MAP['transcription-tests'], ('transcription-tests', 'python', 'public-transcription', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 38, 'mock transcription, local-input, optional captured-WAV digest and serialized-output methods'))
         self.assertEqual(v.SUITE_MAP['listener-template-tests'], ('listener-template-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'tests', '-q'), 'unittest', 20, 'unfilled template and artificial structure methods'))
         self.assertEqual(v.SUITE_MAP['listener-concordance-tests'], ('listener-concordance-tests', 'python', 'listener-audit', ('-m', 'unittest', 'discover', '-s', 'concordance_tests', '-q'), 'unittest', 18, 'invented paired-report literal count, binding, refusal and CLI methods'))
@@ -260,7 +261,7 @@ class ReleaseVerifierTests(unittest.TestCase):
             report=v.verify_release(self.root,self.sha)
         self.assertEqual(report['status'],'PASS')
         self.assertEqual([s[0] for s in seen],[p[0] for p in v.RUNTIME_PROBES]+[s[0] for s in v.SUITES])
-        self.assertEqual(len(report['checks']),29)
+        self.assertEqual(len(report['checks']),30)
         self.assertEqual(report['schema'],'cue-lab-offline-release-check/2')
         self.assertEqual(report['runtime_identity'],{
             'python':{'version':'3.12.16','releaselevel':'final','serial':0,'unicode':'15.0.0'},

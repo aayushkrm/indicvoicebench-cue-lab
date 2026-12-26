@@ -2,7 +2,7 @@
 
 **Keep a critical written value intact, or abstain when it cannot be resolved.** A time can change notation without changing meaning; a literal code cannot safely lose leading zeroes. Cue Lab makes that distinction inspectable with a decision and reason trace.
 
-**[Try live](https://aayushkrm.github.io/indicvoicebench-cue-lab/)** · **[Five-case source walkthrough](document-source-review/README.md#five-case-offline-walkthrough)** · **[Three-case written gate](#run-a-local-change-review)** · **[Offline verification](#verify-the-release-in-one-offline-command)** · [Python routes](#use-in-python)
+**[Try live](https://aayushkrm.github.io/indicvoicebench-cue-lab/)** · **[Local draft handoff](field-batch/README-LOCAL-HANDOFF.md)** · **[Five-case source walkthrough](document-source-review/README.md#five-case-offline-walkthrough)** · **[Three-case written gate](#run-a-local-change-review)** · **[Offline verification](#verify-the-release-in-one-offline-command)** · [Python routes](#use-in-python)
 
 > **Evidence boundary:** The public browser runs six invented time/code examples locally. INR, tagged Hindi clock and civil-date comparators are separate offline Python modules, not browser features. Optional public API clients are mock-tested; this source contains no recorded speech, model responses, measured model quality or human listening observations.
 
@@ -34,6 +34,15 @@ python -I -S -B field-batch/voice_pipeline_recipe.py
 The recipe also demonstrates three holds **before** any gate call: missing required date, no available final, and an unbound final. These are handwritten projections and caller-side prerequisites, not actual recognition events. The recipe exits 0 when its fixed checks pass; that is separate from the underlying gate exits. No check authorizes a real send or action.
 
 **Next: [bind the exact script and selected lines](field-batch/README-BOUND-REVIEW.md).** The runnable example checks full UTF-8 snapshot and complete-line byte-span digests before one unchanged gate call, then demonstrates refusal of a stale span pin. It does not extract arbitrary fields, establish whole-script meaning or verify omitted requirements.
+
+**From written checks to a real local draft row.** The [fixed reminder handoff](field-batch/README-LOCAL-HANDOFF.md) demonstrates the original bound gate on one invented fee/time/date task, with explicit separate local consent and a real private temporary SQLite transaction.
+
+~~~sh
+python -I -S -B field-batch/local_reminder_handoff.py
+python -I -S -B field-batch/local_reminder_handoff.py --commit-demo-local-draft
+~~~
+
+The preview creates no draft-action row. The opt-in walkthrough shows rejected or unresolved changes blocked, exactly one eligible draft persisted across close/reopen within this run, and replay/conflicting artifacts unable to add or replace the row. The isolated temporary database is removed; nothing is sent, booked or paid. No provider, audio or user data is used.
 
 **Document source before written review.** From the same trusted root, run the [fixed pickup-slip walkthrough](document-source-review/README.md#five-case-offline-walkthrough):
 
