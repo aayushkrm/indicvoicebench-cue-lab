@@ -16,7 +16,7 @@
 
 In *Ticket kiosk*, each of the three variants changes just one of six raw whitespace tokens (punctuation retained), yet yields a different decision. This is a constructed edit-count contrast, not measured speech WER.
 
-**2. Actual local state: [fixed reminder draft handoff](field-batch/README-LOCAL-HANDOFF.md#try-it).** From a trusted verified checkout, run the same invented fee/time/date task in preview and then with separate local consent.
+**2. Actual local state: [fixed reminder draft handoff](field-batch/README-LOCAL-HANDOFF.md#try-it).** The [reusable local adapter](field-batch/README-REVIEWED-REMINDER.md) extends the same narrow workflow to independently stipulated values in a caller-owned SQLite database. From a trusted verified checkout, run the same invented fee/time/date task in preview and then with separate local consent.
 
 The two fixed written clock forms `5:42` and `5:42 pm` differ by just three ASCII bytes (` pm`); the fee and date lines are identical. In the declared h12 context, the bare clock abstains while the explicit daypart retains the intended minute. This is a constructed contrast, not an automatic repair or a speech result.
 
@@ -107,7 +107,7 @@ For a separate document-to-voice source boundary, [review one frozen synthetic p
 
 ## Verify the release in one offline command
 
-From the repository root on a trusted POSIX system with Python 3.10+ (syntax baseline), a trusted installed stable Node and a writable local temporary directory:
+From the repository root on a trusted POSIX system with Python 3.12+ (SQLite STRICT support), a trusted installed stable Node and a writable local temporary directory:
 
 ~~~sh
 python -I -S -B tools/verify_release.py
