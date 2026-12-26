@@ -1,12 +1,16 @@
 """Offline structural/mocked tests. Never access a real service or credential."""
 from __future__ import annotations
 import contextlib
+import hashlib
 import io
 import http.client
 import json
 import os
 from pathlib import Path
+import socket
 import struct
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -104,6 +108,110 @@ class Tests(unittest.TestCase):
     def test_dry_run(self):
         code,out,err,reads,c,connections=self.invoke([str(self.file),"--model",MODEL])
         self.assertEqual(code,0);self.assertIn("No request sent",out);self.assertEqual((reads,connections,c.calls),([],[],[]))
+    def test_report_stdout_failure_and_one_shot_short_write(self):
+        message = "Local output unavailable; no automatic retry was made.\n"
+        argv = [sys.executable, "-S", "-B", "-E", str(Path(t.__file__).resolve()),
+                str(self.file), "--model", MODEL]
+        original = self.file.read_bytes()
+        digest = hashlib.sha256(original).hexdigest()
+        # Real POSIX child descriptors, with only the local dry CLI.
+        for flags in ([], ["--expected-wav-sha256", digest]):
+            with self.subTest(dry_pin=bool(flags)):
+                absent = subprocess.run(argv + flags, env={}, stdout=subprocess.PIPE,
+                                        stderr=subprocess.PIPE, preexec_fn=lambda: os.close(1), timeout=10)
+                self.assertEqual((absent.returncode, absent.stdout, absent.stderr),
+                                 (3, b"", message.encode("ascii")))
+                reader, writer = os.pipe()
+                os.close(reader)
+                try:
+                    broken = subprocess.run(argv + flags, env={}, stdout=writer,
+                                            stderr=subprocess.PIPE, timeout=10)
+                finally:
+                    os.close(writer)
+                self.assertEqual((broken.returncode, broken.stderr), (3, message.encode("ascii")))
+        self.assertEqual(self.file.read_bytes(), original)
+
+        # A partial line may follow a completed request. Verify the exact
+        # default/bound report bytes on the single attempted write and ensure
+        # the guarded mocked transport and selected file are untouched after it.
+        selected = {"transcript": "Invented structured text. \u2603\U0001f600\n", "language_code": "en-IN"}
+        for receipt in (False, True):
+            with self.subTest(receipt=receipt):
+                response = Response(json.dumps(selected, ensure_ascii=False).encode("utf-8"))
+                conn = MockConnection(response)
+                err = io.StringIO()
+                args = [str(self.file), "--model", MODEL, "--language", "en-IN", "--send"]
+                if receipt:
+                    args += ["--expected-wav-sha256", digest, "--receipt"]
+                def deny(*a, **k):
+                    raise AssertionError("Real network forbidden")
+                with patch.dict(os.environ, {}, clear=True), \
+                     patch.object(socket, "socket", side_effect=deny), \
+                     patch.object(socket, "getaddrinfo", side_effect=deny), \
+                     patch.object(socket, "create_connection", side_effect=deny), \
+                     patch.object(t.ssl, "create_default_context", return_value=object()), \
+                     patch.object(t.os, "write", side_effect=lambda fd, data: len(data) - 1) as write:
+                    code = t.main(args, key_reader=lambda _: KEY,
+                                  connection_factory=lambda *a, **k: conn, out=sys.__stdout__, err=err)
+                self.assertEqual((code, err.getvalue(), len(conn.calls), conn.closed, response.closed),
+                                 (3, message, 1, True, True))
+                desired = ({"schema": "cue-lab-local-transcription-receipt/1", "wav_sha256": digest,
+                            **selected} if receipt else selected)
+                write.assert_called_once_with(1, (json.dumps(desired, ensure_ascii=True) + "\n").encode("ascii"))
+                self.assertEqual(self.file.read_bytes(), original)
+
+    def test_supplied_text_stream_full_write_flush_and_local_failure(self):
+        message = "Local output unavailable; no automatic retry was made.\n"
+        dry = "Validated locally. No request sent. Use --send only if you authorize this clip upload.\n"
+        base = [str(self.file), "--model", MODEL]
+        class Stream(io.StringIO):
+            def __init__(self, mode):
+                super().__init__()
+                self.mode, self.attempts, self.flushes = mode, 0, 0
+            def write(self, text):
+                self.attempts += 1
+                return super().write(text[:-1] if self.mode == "short" else text)
+            def flush(self):
+                self.flushes += 1
+                if self.mode == "flush":
+                    raise OSError("invented writer failure")
+                return super().flush()
+        for mode in ("open", "short", "closed", "flush"):
+            with self.subTest(dry_stream=mode):
+                output, err = Stream(mode), io.StringIO()
+                if mode == "closed":
+                    output.close()
+                code = t.main(base, key_reader=lambda _: self.fail("No credential in preview"),
+                              connection_factory=lambda *a, **k: self.fail("No preview request"),
+                              out=output, err=err)
+                self.assertEqual((code, err.getvalue()), (0, "") if mode == "open" else (3, message))
+                self.assertEqual(output.attempts, 1)
+                self.assertEqual(output.flushes, 1 if mode in ("open", "flush") else 0)
+                if mode != "closed":
+                    self.assertEqual(output.getvalue(), dry[:-1] if mode == "short" else dry)
+        for receipt in (False, True):
+            with self.subTest(receipt=receipt):
+                output, err = Stream("flush"), io.StringIO()
+                raw = self.file.read_bytes()
+                args = [*base, "--send"]
+                if receipt:
+                    args += ["--expected-wav-sha256", hashlib.sha256(raw).hexdigest(), "--receipt"]
+                response = Response(b'{"transcript":"Invented text","language_code":"en-IN"}')
+                conn = MockConnection(response)
+                with patch.dict(os.environ, {}, clear=True), \
+                     patch.object(t.ssl, "create_default_context", return_value=object()):
+                    code = t.main(args, key_reader=lambda _: KEY,
+                                  connection_factory=lambda *a, **k: conn, out=output, err=err)
+                self.assertEqual((code, err.getvalue(), output.attempts, output.flushes,
+                                  len(conn.calls), conn.closed, response.closed),
+                                 (3, message, 1, 1, 1, True, True))
+                desired = {"transcript": "Invented text", "language_code": "en-IN"}
+                if receipt:
+                    desired = {"schema": "cue-lab-local-transcription-receipt/1",
+                               "wav_sha256": hashlib.sha256(raw).hexdigest(), **desired}
+                self.assertEqual(output.getvalue(), json.dumps(desired, ensure_ascii=True) + "\n")
+                self.assertEqual(self.file.read_bytes(), raw)
+
     def test_one_explicit_request(self):
         code,out,err,reads,c,connections=self.invoke([str(self.file),"--model",MODEL,"--language","en-IN","--send"])
         self.assertEqual(code,0);self.assertEqual(json.loads(out),{"transcript":"","language_code":None})

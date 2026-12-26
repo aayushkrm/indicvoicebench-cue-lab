@@ -248,6 +248,39 @@ class _ReceiptOnce(argparse.Action):
         setattr(namespace, self.dest, True)
 
 
+def _emit_line(line, out, err):
+    # The real CLI writes one exact ASCII line. A buffered print can silently
+    # succeed when fd 1 is absent or fail only at interpreter shutdown.
+    text = line + "\n"
+    try:
+        # A missing interpreter stdout may leave fd 1 free for reuse.
+        if out is None:
+            raise OSError("stdout unavailable")
+        if out is sys.__stdout__:
+            data = text.encode("ascii")
+            if os.write(1, data) != len(data):
+                raise OSError("incomplete stdout")
+        else:
+            # Preserve caller-supplied/redirected Python text-stream content,
+            # requiring a complete write and successful flush.
+            if out.write(text) != len(text):
+                raise OSError("incomplete output stream")
+            out.flush()
+        return 0
+    except (OSError, ValueError, TypeError):
+        message = "Local output unavailable; no automatic retry was made.\n"
+        try:
+            if err is not None and err is sys.__stderr__:
+                os.write(2, message.encode("ascii"))
+            elif err is not None:
+                err.write(message)
+                err.flush()
+        except (OSError, ValueError, TypeError):
+            pass  # The diagnostic channel is best effort.
+        # Neither the partial line nor the optional request is retried.
+        return 3
+
+
 def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=None):
     out = sys.stdout if out is None else out
     err = sys.stderr if err is None else err
@@ -278,8 +311,7 @@ def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=N
             require(captured_sha == expected,
                     "Selected WAV bytes do not match the expected SHA-256.")
         if not args.send:
-            print("Validated locally. No request sent. Use --send only if you authorize this clip upload.", file=out)
-            return 0
+            return _emit_line("Validated locally. No request sent. Use --send only if you authorize this clip upload.", out, err)
         require_no_tls_keylog()
         reader = key_reader or os.environ.get
         key = reader(KEY_ENV)
@@ -298,8 +330,7 @@ def main(argv=None, *, key_reader=None, connection_factory=None, out=None, err=N
         report = json.dumps(result, ensure_ascii=True)
         require(key not in report,
                 "The service returned unexpected sensitive text; output withheld.")
-        print(report, file=out)
-        return 0
+        return _emit_line(report, out, err)
     except AdapterError as exc:
         print(str(exc), file=err)
         return 2
