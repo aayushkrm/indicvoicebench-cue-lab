@@ -6,8 +6,11 @@ import hashlib
 import io
 import json
 import os
+import pty
 from pathlib import Path
 import runpy
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -471,6 +474,311 @@ class SourceBoundLiteralTests(unittest.TestCase):
         self.assertEqual(counts, {"accept": 200, "reject": 200, "hold": 300, "refused_input": 100})
         self.assertEqual(sha(json.dumps(rows, ensure_ascii=True, separators=(",", ":")).encode()),
                          "7f197f91bb401683db3cc563eaa7ba89a9cc2fc831b9c73161bd1d67c6be624c")
+
+    @staticmethod
+    def _wire_request(q):
+        return b"\n".join((q["reference_digits"].encode("utf-8"),
+                           q["candidate_digits"].encode("utf-8"),
+                           q["expected_source_sha256"].encode("ascii"),
+                           str(q["span_start_byte"]).encode("ascii"),
+                           str(q["span_end_byte"]).encode("ascii"),
+                           q["reference"].encode("utf-8"), q["source_utf8"])) + b"\n"
+
+    @staticmethod
+    def _cli_wire(report):
+        return (json.dumps(report, ensure_ascii=True, allow_nan=False, separators=(",", ":")) + "\n").encode("ascii")
+
+    @staticmethod
+    def _run_cli(frame=b"", args=(), **kwargs):
+        return subprocess.run([sys.executable, "-I", "-S", "-B", str(HERE / "source_bound_literal.py"), *args],
+                              input=frame, capture_output=True, timeout=10, **kwargs)
+
+    def test_12_cli_frozen_actual_parity_and_review_exits(self):
+        representable, fronts = 0, 0
+        counts = Counter()
+        for cid, c in CASES.items():
+            with self.subTest(case=cid):
+                q = request(cid)
+                direct = self.verify(bound.review_source_bound_literal(q), c["expected"])
+                p = self._run_cli(self._wire_request(q))
+                if cid == "invalid-utf8-source":
+                    self.assertEqual((p.returncode, p.stdout, p.stderr), (2, b"", b"invalid_utf8\n"))
+                    fronts += 1
+                elif cid == "invalid-lf-source":
+                    self.assertEqual((p.returncode, p.stdout, p.stderr), (2, b"", b"expected_seven_lf_lines\n"))
+                    fronts += 1
+                else:
+                    representable += 1
+                    status = direct["status"]
+                    counts[status] += 1
+                    exitcode = {"review_required": 11, "hold": 11, "refused_input": 2, "local_failure": 3}[status]
+                    self.assertEqual((p.returncode, p.stdout, p.stderr), (exitcode, self._cli_wire(direct), b""))
+                    self.assertEqual(json.loads(p.stdout), direct)
+        self.assertEqual((representable, fronts), (27, 2))
+        self.assertEqual(counts, {"review_required": 12, "hold": 12, "refused_input": 3})
+
+    def test_13_cli_actual_arguments_metadata_utf8_and_framing(self):
+        q = request("ascii-retained")
+        valid = self._wire_request(q)
+        records = valid.split(b"\n")[:-1]
+        def changed(i, value):
+            lines = list(records); lines[i] = value
+            return b"\n".join(lines) + b"\n"
+        p = self._run_cli(b"", ("--help",))
+        self.assertEqual((p.returncode, p.stdout, p.stderr), (0, bound._CLI_USAGE, b""))
+        for args in (("--help", "--private"), ("--input", "/private/path"), ("private-secret",)):
+            with self.subTest(args=args):
+                p = self._run_cli(valid, args)
+                self.assertEqual((p.returncode, p.stdout, p.stderr), (2, b"", b"invalid_arguments\n"))
+        invalid = [(b"", "expected_seven_lf_lines"), (valid[:-1], "expected_seven_lf_lines"),
+                   (valid + b"\n", "expected_seven_lf_lines"), (valid + b"x", "expected_seven_lf_lines"),
+                   (valid.replace(b"\n", b"\r\n"), "expected_seven_lf_lines"),
+                   (changed(0, b"Ascii"), "invalid_declaration"), (changed(1, b"a"*33), "invalid_declaration"),
+                   (changed(0, "अ".encode()), "invalid_declaration"), (changed(2, b"A"*64), "invalid_source_digest"),
+                   (changed(2, b"0"*63), "invalid_source_digest"), (changed(2, b"z"*64), "invalid_source_digest"),
+                   (changed(0, b"\xff"), "invalid_utf8"), (changed(5, b"\xed\xa0\x80"), "invalid_utf8"),
+                   (changed(6, b"\xff"), "invalid_utf8")]
+        for number in (b"", b"-1", b"+1", b"01", b" 1", b"1 ", b"100000", "१".encode(), b"1.0"):
+            invalid.append((changed(3, number), "invalid_span_offset"))
+            invalid.append((changed(4, number), "invalid_span_offset"))
+        for frame, diagnostic in invalid:
+            with self.subTest(diagnostic=diagnostic):
+                p = self._run_cli(frame)
+                self.assertEqual((p.returncode, p.stdout, p.stderr), (2, b"", diagnostic.encode("ascii")+b"\n"))
+        # Canonical 0/99999 are valid metadata; semantic range is still the
+        # exact adapter's safe report, never a front-door metadata refusal.
+        for value in (dict(request("bare")), dict(q, span_start_byte=99999), dict(q, source_utf8=b"")):
+            direct = bound.review_source_bound_literal(value)
+            p = self._run_cli(self._wire_request(value))
+            exitcode = 11 if direct["status"] in ("review_required", "hold") else 2
+            self.assertEqual((p.returncode, p.stdout, p.stderr), (exitcode, self._cli_wire(direct), b""))
+
+        # U+2028 and NUL are not framing LF/CR. Preserve their exact bytes
+        # and the existing pure adapter's structural/reference decision.
+        for mark in ("\u2028", "\x00"):
+            raw = q["source_utf8"] + mark.encode("utf-8")
+            value = dict(q, source_utf8=raw, expected_source_sha256=sha(raw))
+            direct = self.verify(bound.review_source_bound_literal(value), result("hold", "unsupported-context-shape"))
+            p = self._run_cli(self._wire_request(value))
+            self.assertEqual((p.returncode, p.stdout, p.stderr), (11, self._cli_wire(direct), b""))
+            value = dict(q, reference=q["reference"] + mark)
+            direct = bound.review_source_bound_literal(value)
+            self.assertEqual((direct["status"], direct["token_comparison"]["state"]), ("review_required", "abstain"))
+            p = self._run_cli(self._wire_request(value))
+            self.assertEqual((p.returncode, p.stdout, p.stderr), (11, self._cli_wire(direct), b""))
+
+    def test_14_cli_exact_wire_cap_and_separate_adapter_bound(self):
+        q = request("combined-cap-exact")
+        self.assertEqual(len(q["reference"].encode()) + len(q["source_utf8"]) + 2, 16384)
+        # Max-length syntactically valid unknown declarations plus canonical
+        # five-digit offsets maximize metadata framing at the exact wire cap.
+        value = dict(q, reference_digits="a"*32, candidate_digits="b"*32)
+        frame = self._wire_request(value)
+        self.assertEqual(len(frame), 16527)
+        direct = bound.review_source_bound_literal(value)
+        self.verify(direct, result("hold", "unsupported-candidate-declaration"))
+        p = self._run_cli(frame)
+        self.assertEqual((p.returncode, p.stdout, p.stderr), (11, self._cli_wire(direct), b""))
+        oversized = self._wire_request(dict(value, reference=value["reference"]+"x"))
+        self.assertEqual(len(oversized), 16528)
+        p = self._run_cli(oversized)
+        self.assertEqual((p.returncode, p.stdout, p.stderr), (2, b"", b"input_limit\n"))
+        q = request("combined-cap-over")
+        frame = self._wire_request(q)
+        self.assertLessEqual(len(frame), 16527)
+        direct = bound.review_source_bound_literal(q)
+        self.verify(direct, result("refused_input", "input_limit"))
+        p = self._run_cli(frame)
+        self.assertEqual((p.returncode, p.stdout, p.stderr), (2, self._cli_wire(direct), b""))
+        # A complete cap-sized frame still requires EOF; permit exactly one
+        # more byte, not truncation or a parser/adapter call on a prefix.
+        with patch.object(bound.os, "isatty", return_value=False), \
+             patch.object(bound.os, "read", side_effect=[oversized[:16527], oversized[16527:]]) as read, \
+             patch.object(bound.os, "write", side_effect=lambda fd,data:len(data)) as write, \
+             patch.object(bound, "review_source_bound_literal") as adapter:
+            self.assertEqual(bound.main([]), 2)
+            self.assertEqual([x.args for x in read.call_args_list], [(0, 16528), (0, 1)])
+            adapter.assert_not_called()
+            write.assert_called_once_with(2, b"input_limit\n")
+
+    def test_15_cli_actual_tty_missing_closed_and_disconnected_fds(self):
+        argv = [sys.executable, "-I", "-S", "-B", str(HERE / "source_bound_literal.py")]
+        frame = self._wire_request(request("ascii-retained"))
+        master, slave = pty.openpty()
+        try:
+            p = subprocess.run(argv, stdin=slave, capture_output=True, timeout=10)
+        finally:
+            os.close(slave); os.close(master)
+        self.assertEqual((p.returncode, p.stdout, p.stderr), (2, b"", b"stdin_tty\n"))
+        for fd, diagnostic in ((0, b"input_io\n"), (1, b"output_io\n")):
+            with self.subTest(missing_fd=fd):
+                p = subprocess.run(argv, env={}, input=frame, capture_output=True,
+                                   preexec_fn=lambda: os.close(fd), timeout=10)
+                self.assertEqual((p.returncode, p.stdout, p.stderr), (3, b"", diagnostic))
+            # Close after interpreter/module startup: sys.stdin/stdout object
+            # is still present, but the raw descriptor no longer works.
+            code = ("import os,runpy; m=runpy.run_path("+repr(str(HERE/"source_bound_literal.py"))
+                    +"); os.close("+str(fd)+"); raise SystemExit(m['main']([]))")
+            p = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", code],
+                               env={}, input=frame, capture_output=True, timeout=10)
+            self.assertEqual((p.returncode, p.stdout, p.stderr), (3, b"", diagnostic))
+        reader, writer = os.pipe()
+        os.close(reader)
+        try:
+            p = subprocess.run(argv, env={}, input=frame, stdout=writer, stderr=subprocess.PIPE, timeout=10)
+        finally:
+            os.close(writer)
+        self.assertEqual((p.returncode, p.stderr), (3, b"output_io\n"))
+        # Missing fd2 is relevant only when delivering diagnostics. Valid
+        # stdout still receives the exact safe report; malformed and output
+        # failure do not attempt to write a reused diagnostic descriptor.
+        direct = bound.review_source_bound_literal(request("ascii-retained"))
+        p = subprocess.run(argv, env={}, input=frame, capture_output=True, preexec_fn=lambda: os.close(2), timeout=10)
+        self.assertEqual((p.returncode, p.stdout, p.stderr), (11, self._cli_wire(direct), b""))
+        p = subprocess.run(argv, env={}, input=frame[:-1], capture_output=True, preexec_fn=lambda: os.close(2), timeout=10)
+        self.assertEqual((p.returncode, p.stdout, p.stderr), (2, b"", b""))
+        reader, writer = os.pipe()
+        os.close(reader)
+        try:
+            p = subprocess.run(argv, env={}, input=frame, stdout=writer, stderr=subprocess.PIPE,
+                               preexec_fn=lambda: os.close(2), timeout=10)
+        finally:
+            os.close(writer)
+        self.assertEqual((p.returncode, p.stderr), (3, b""))
+        reader, writer = os.pipe()
+        os.close(reader)
+        try:
+            p = subprocess.run(argv+["--help"], env={}, input=b"", stdout=writer, stderr=subprocess.PIPE, timeout=10)
+        finally:
+            os.close(writer)
+        self.assertEqual((p.returncode, p.stderr), (3, b"output_io\n"))
+        p = subprocess.run(argv+["private-secret"], env={}, input=b"", capture_output=True,
+                           preexec_fn=lambda: os.close(2), timeout=10)
+        self.assertEqual((p.returncode, p.stdout, p.stderr), (2, b"", b""))
+        reader, writer = os.pipe()
+        os.close(reader)
+        try:
+            p = subprocess.run(argv+["private-secret"], env={}, input=b"", stdout=subprocess.PIPE,
+                               stderr=writer, timeout=10)
+        finally:
+            os.close(writer)
+        self.assertEqual((p.returncode, p.stdout), (2, b""))
+        # A real child with only the exact adapter module and absent pinned
+        # sibling delivers its safe local_failure report, not a local trace.
+        with tempfile.TemporaryDirectory(prefix="cue-bound-cli-source-") as name:
+            path = Path(name)/"source_bound_literal.py"
+            path.write_bytes((HERE/"source_bound_literal.py").read_bytes())
+            p = subprocess.run([sys.executable, "-I", "-S", "-B", str(path)], env={},
+                               input=frame, capture_output=True, timeout=10)
+            self.assertEqual((p.returncode, p.stdout, p.stderr),
+                             (3, self._cli_wire(result("local_failure", "source_integrity")), b""))
+
+    def test_16_cli_one_adapter_call_and_unchanged_source_bytes(self):
+        q = request("devanagari-retained")
+        frame = self._wire_request(q)
+        expected = bound.review_source_bound_literal(q)
+        with patch.object(bound.os, "isatty", return_value=False), \
+             patch.object(bound.os, "read", side_effect=[frame[:17], frame[17:], b""]) as read, \
+             patch.object(bound.os, "write", side_effect=lambda fd,data:len(data)) as write, \
+             patch.object(bound, "review_source_bound_literal", return_value=expected) as adapter:
+            self.assertEqual(bound.main([]), 11)
+            adapter.assert_called_once_with(q)
+            self.assertEqual(adapter.call_args.args[0]["source_utf8"], q["source_utf8"])
+            self.assertEqual([x.args for x in read.call_args_list],
+                             [(0, 16528), (0, 16528-17), (0, 16528-len(frame))])
+            write.assert_called_once_with(1, self._cli_wire(expected))
+        # Front refusals do not invoke the adapter or produce a report. A
+        # correctly framed invalid range is delivered as the original report.
+        records = frame.split(b"\n")
+        records[3] = b"01"
+        bad_offset = b"\n".join(records)
+        for malformed, diagnostic in ((frame[:-1], b"expected_seven_lf_lines\n"),
+                                     (frame.replace(b"\n", b"\r\n", 1), b"expected_seven_lf_lines\n"),
+                                     (bad_offset, b"invalid_span_offset\n")):
+            with patch.object(bound.os, "isatty", return_value=False), \
+                 patch.object(bound.os, "read", side_effect=[malformed,b""]), \
+                 patch.object(bound.os, "write", side_effect=lambda fd,data:len(data)) as write, \
+                 patch.object(bound, "review_source_bound_literal") as adapter:
+                self.assertEqual(bound.main([]), 2)
+                adapter.assert_not_called()
+                write.assert_called_once_with(2, diagnostic)
+        q = request("invalid-empty-range")
+        direct = bound.review_source_bound_literal(q)
+        with patch.object(bound.os, "isatty", return_value=False), \
+             patch.object(bound.os, "read", side_effect=[self._wire_request(q),b""]), \
+             patch.object(bound.os, "write", side_effect=lambda fd,data:len(data)) as write, \
+             patch.object(bound, "review_source_bound_literal", return_value=direct) as adapter:
+            self.assertEqual(bound.main([]), 2)
+            adapter.assert_called_once_with(q)
+            write.assert_called_once_with(1, self._cli_wire(direct))
+
+    def test_17_cli_fixed_output_and_input_faults_without_retry_or_echo(self):
+        q = request("ascii-retained")
+        frame = self._wire_request(q)
+        direct = bound.review_source_bound_literal(q)
+        encoded = self._cli_wire(direct)
+        def output_fault(fd, data):
+            if fd == 1:
+                return len(data)-1
+            raise OSError("private diagnostic detail")
+        with patch.object(bound.os, "isatty", return_value=False), \
+             patch.object(bound.os, "read", side_effect=[frame,b""]), \
+             patch.object(bound.os, "write", side_effect=output_fault) as write, \
+             patch.object(bound, "review_source_bound_literal", return_value=direct) as adapter:
+            self.assertEqual(bound.main([]), 3)
+            adapter.assert_called_once_with(q)
+            self.assertEqual([x.args for x in write.call_args_list], [(1, encoded), (2, b"output_io\n")])
+        with patch.object(bound.os, "write", side_effect=output_fault) as write:
+            self.assertEqual(bound.main(["--help"]), 3)
+            self.assertEqual([x.args for x in write.call_args_list], [(1, bound._CLI_USAGE), (2, b"output_io\n")])
+        with patch.object(bound.sys, "stdin", None), patch.object(bound.os, "read") as read, \
+             patch.object(bound.os, "isatty") as tty, patch.object(bound.os, "write", side_effect=lambda fd,data:len(data)) as write, \
+             patch.object(bound, "review_source_bound_literal") as adapter:
+            self.assertEqual(bound.main([]), 3)
+            read.assert_not_called(); tty.assert_not_called(); adapter.assert_not_called()
+            write.assert_called_once_with(2, b"input_io\n")
+        with patch.object(bound.sys, "stdout", None), patch.object(bound.os, "write", side_effect=lambda fd,data:len(data)) as write:
+            self.assertEqual(bound.main(["--help"]), 3)
+            write.assert_called_once_with(2, b"output_io\n")
+        with patch.object(bound.sys, "stderr", None), patch.object(bound.os, "write") as write:
+            self.assertEqual(bound.main(["private-secret"]), 2)
+            write.assert_not_called()
+        with patch.object(bound.os, "isatty", return_value=False), \
+             patch.object(bound.os, "read", side_effect=OSError("private input detail")) as read, \
+             patch.object(bound.os, "write", side_effect=lambda fd,data:len(data)) as write, \
+             patch.object(bound, "review_source_bound_literal") as adapter:
+            self.assertEqual(bound.main([]), 3)
+            adapter.assert_not_called()
+            read.assert_called_once_with(0, 16528)
+            write.assert_called_once_with(2, b"input_io\n")
+        malformed = [dict(direct, raw="private source"), dict(direct, schema="private-source"),
+                     dict(direct, reason="private reason"), dict(direct, review_required=False),
+                     dict(direct, token_comparison=dict(direct["token_comparison"], extra="private")),
+                     dict(direct, token_comparison=dict(direct["token_comparison"], declared_candidate_digits="private")),
+                     dict(direct, token_comparison=dict(direct["token_comparison"], state="private-state")),
+                     dict(direct, token_comparison=dict(direct["token_comparison"], state="accept", reason="different-length")),
+                     dict(direct, status="hold", reason="source_span_verified")]
+        for report in malformed:
+            with patch.object(bound.os, "isatty", return_value=False), \
+                 patch.object(bound.os, "read", side_effect=[frame,b""]), \
+                 patch.object(bound.os, "write", side_effect=lambda fd,data:len(data)) as write, \
+                 patch.object(bound, "review_source_bound_literal", return_value=report) as adapter:
+                self.assertEqual(bound.main([]), 3)
+                adapter.assert_called_once_with(q)
+                write.assert_called_once_with(2, b"local_failure\n")
+        for fault in ("adapter", "serialize"):
+            with patch.object(bound.os, "isatty", return_value=False), \
+                 patch.object(bound.os, "read", side_effect=[frame,b""]), \
+                 patch.object(bound.os, "write", side_effect=lambda fd,data:len(data)) as write, \
+                 patch.object(bound, "review_source_bound_literal", return_value=direct) as adapter:
+                if fault == "adapter":
+                    adapter.side_effect = ValueError("private adapter detail")
+                    self.assertEqual(bound.main([]), 3)
+                else:
+                    with patch.object(bound.json, "dumps", side_effect=TypeError("private serialization detail")):
+                        self.assertEqual(bound.main([]), 3)
+                adapter.assert_called_once_with(q)
+                write.assert_called_once_with(2, b"local_failure\n")
 
 
 if __name__ == "__main__":

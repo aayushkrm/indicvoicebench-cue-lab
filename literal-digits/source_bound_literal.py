@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
 import stat
+import sys
 import types
 
 _KEYS = ("reference", "reference_digits", "source_utf8", "expected_source_sha256",
@@ -213,3 +215,115 @@ def review_source_bound_literal(request):
     except Exception:
         return _result("local_failure", "local_comparison_failure")
 
+
+# Separate finite terminal transport. The pure adapter above is unchanged.
+_CLI_CAP = 16527
+_CLI_OFFSET = re.compile(r"(?:0|[1-9][0-9]{0,4})", re.ASCII)
+_CLI_RESULT_KEYS = ("schema", "scope", "status", "reason", "context_not_evaluated",
+                    "review_required", "token_comparison")
+# Names only for the closed output envelope, not positional glyph tables.
+_CLI_DECLARATIONS = frozenset(("ascii", "devanagari", "bengali", "gurmukhi", "gujarati",
+                              "odia", "tamil", "telugu", "kannada", "malayalam"))
+_CLI_RESULTS = {
+    "review_required": (11, ("source_span_verified",)),
+    "hold": (11, ("source_digest_mismatch", "unsupported-candidate-declaration", "no-decimal-run",
+                  "multiple-decimal-runs", "span_not_complete_run", "over-width",
+                  "outside-declared-alphabet", "unsupported-context-shape")),
+    "refused_input": (2, ("invalid_type", "invalid_declaration", "invalid_source_digest", "input_limit",
+                          "invalid_utf8", "invalid_line_framing", "invalid_span_range", "invalid_span_boundary")),
+    "local_failure": (3, ("source_integrity", "local_comparison_failure")),
+}
+_CLI_USAGE = (
+    b"Usage: python -I -S -B literal-digits/source_bound_literal.py [--help]\n"
+    b"Supply exactly seven UTF-8 LF-terminated records and EOF, in this order:\n"
+    b"reference_digits, candidate_digits, independent source SHA-256, span start byte,\n"
+    b"exclusive span end byte, complete reference token, complete written source line.\n"
+    b"Keep the original source pin and byte offsets independently; no extraction or repair.\n"
+    b"All verified or held reports require context review (exit 11). No sentence or action verdict.\n"
+)
+
+
+def _cli_safe_report(report, rd, cd):
+    # Output privacy/shape guard only; never rescore the trusted exact adapter.
+    if (not _exact_keys(report, _CLI_RESULT_KEYS) or tuple(report) != _CLI_RESULT_KEYS
+            or type(report["schema"]) is not str or report["schema"] != "cue-lab-source-bound-literal-review/1"
+            or type(report["scope"]) is not str or report["scope"] != "manually-bound-written-literal-token-only"
+            or report["context_not_evaluated"] is not True or report["review_required"] is not True
+            or type(report["status"]) is not str or type(report["reason"]) is not str):
+        return False
+    spec = _CLI_RESULTS.get(report["status"])
+    if spec is None or report["reason"] not in spec[1]:
+        return False
+    if report["status"] == "review_required":
+        return cd in _CLI_DECLARATIONS and _valid_nested(report["token_comparison"], rd, cd, _CLI_DECLARATIONS)
+    return report["token_comparison"] is None
+
+
+def _cli_emit(fd, data):
+    # CPython sets an absent standard stream to None at startup. Its integer
+    # descriptor may have since been reused; never write to that other object.
+    if (fd == 1 and sys.stdout is None) or (fd == 2 and sys.stderr is None):
+        return False
+    try:
+        return os.write(fd, data) == len(data)
+    except Exception:
+        return False
+
+
+def _cli_error(code, status):
+    _cli_emit(2, code.encode("ascii") + b"\n")
+    return status
+
+
+def main(args):
+    """Finite exact stdin transport with fixed diagnostics and checked output."""
+    if args == ["--help"]:
+        return 0 if _cli_emit(1, _CLI_USAGE) else _cli_error("output_io", 3)
+    if args != []:
+        return _cli_error("invalid_arguments", 2)
+    if sys.stdin is None:
+        return _cli_error("input_io", 3)
+    raw = bytearray()
+    try:
+        if os.isatty(0):
+            return _cli_error("stdin_tty", 2)
+        while len(raw) <= _CLI_CAP:
+            chunk = os.read(0, _CLI_CAP + 1 - len(raw))
+            if not chunk:
+                break
+            raw.extend(chunk)
+    except Exception:
+        return _cli_error("input_io", 3)
+    if len(raw) > _CLI_CAP:
+        return _cli_error("input_limit", 2)
+    if raw.count(b"\n") != 7 or not raw.endswith(b"\n") or b"\r" in raw:
+        return _cli_error("expected_seven_lf_lines", 2)
+    records = bytes(raw).split(b"\n")
+    try:
+        rd, cd, digest, start, end, ref, _ = [record.decode("utf-8", errors="strict") for record in records[:7]]
+    except UnicodeDecodeError:
+        return _cli_error("invalid_utf8", 2)
+    if not (_DECLARATION.fullmatch(rd) and _DECLARATION.fullmatch(cd)):
+        return _cli_error("invalid_declaration", 2)
+    if len(digest) != 64 or not _DIGEST.fullmatch(digest):
+        return _cli_error("invalid_source_digest", 2)
+    if not (_CLI_OFFSET.fullmatch(start) and _CLI_OFFSET.fullmatch(end)):
+        return _cli_error("invalid_span_offset", 2)
+    request = {"reference": ref, "reference_digits": rd, "source_utf8": records[6],
+               "expected_source_sha256": digest, "span_start_byte": int(start),
+               "span_end_byte": int(end), "candidate_digits": cd}
+    try:
+        report = review_source_bound_literal(request)  # Exactly one call, unchanged source bytes.
+        if not _cli_safe_report(report, rd, cd):
+            return _cli_error("local_failure", 3)
+        status = _CLI_RESULTS[report["status"]][0]
+        output = (json.dumps(report, ensure_ascii=True, allow_nan=False, separators=(",", ":")) + "\n").encode("ascii")
+    except Exception:
+        return _cli_error("local_failure", 3)
+    if not _cli_emit(1, output):
+        return _cli_error("output_io", 3)
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
