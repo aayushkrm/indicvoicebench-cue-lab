@@ -40,7 +40,7 @@ The JSON output preserves different units rather than pooling them into a score:
 | literal-digit-tests | 6 | Constructed cross-script identifier retention, actual CLI, refusal and local I/O methods |
 | indic-decimal-profile-tests | 8 | Explicit ten-alphabet profile, 10,000 constructed single-position combinations, legacy v1, actual CLI, refusal and local I/O methods |
 | literal-span-selector-tests | 7 | Constructed structural span selection, original v2 token traces, exact Unicode17 scope, actual CLI/source and I/O methods; all results require review |
-| source-bound-literal-tests | 10 | Frozen written source/span controls, unchanged original selector and nested v2 parity, explicit hold/refusal, no-echo and exact fixed-source/fault methods; all results require review |
+| source-bound-literal-tests | 11 | Frozen written source/span controls and 800-case ordered-alphabet property matrix (100 pairs × 8 families), unchanged original selector and nested v2 parity, explicit hold/refusal, no-echo and exact fixed-source/fault methods; all results require review |
 | singleton-word-readback-tests | 7 | Fixed mixed Hindi/English singleton written readbacks, frozen original v2 report parity, actual CLI and fixed-source/I/O methods; all results require review |
 | inr-tests | 54 | Constructed INR policy and local-file boundary test methods |
 | inr-word-tests | 12 | Number-word grammar, minor-unit and visible constructed regression methods |

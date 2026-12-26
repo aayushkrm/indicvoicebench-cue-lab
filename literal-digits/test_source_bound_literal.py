@@ -394,6 +394,84 @@ class SourceBoundLiteralTests(unittest.TestCase):
         self.assertEqual(counts, {"review_required": 12, "hold": 12, "refused_input": 5})
         self.assertEqual(states, {"accept": 8, "reject": 2, "abstain": 2})
 
+    def test_11_ordered_alphabet_source_bound_matrix(self):
+        # Independent prospective positional glyph table, not a loaded runtime
+        # alphabet or a claim that ten numeral systems are ten languages.
+        alphabets = {
+            "ascii": "0123456789", "devanagari": "०१२३४५६७८९", "bengali": "০১২৩৪৫৬৭৮৯",
+            "gurmukhi": "੦੧੨੩੪੫੬੭੮੯", "gujarati": "૦૧૨૩૪૫૬૭૮૯", "odia": "୦୧୨୩୪୫୬୭୮୯",
+            "tamil": "௦௧௨௩௪௫௬௭௮௯", "telugu": "౦౧౨౩౪౫౬౭౮౯",
+            "kannada": "೦೧೨೩೪೫೬೭೮೯", "malayalam": "൦൧൨൩൪൫൬൭൮൯",
+        }
+        def glyphs(text, alphabet):
+            return "".join(alphabet[int(c)] for c in text)
+        direct = runpy.run_path(str(HERE / "compare_tokens.py"))["compare_indic_decimal_v2"]
+        prefix, alternate, suffix = "अ label ".encode(), "आ label ".encode(), b" valid."
+        a0, a32 = "003902", "00123456789012345678901234567890"
+        self.assertEqual(len(a32), 32)
+        self.assertEqual(len(prefix), len(alternate))
+        pairs, rows, counts, outer = set(), [], Counter(), Counter()
+        for rd, ra in alphabets.items():
+            for cd, ca in alphabets.items():
+                pairs.add((rd, cd))
+                tok = glyphs(a0, ca).encode()
+                raw = prefix + tok + suffix
+                start, end = len(prefix), len(prefix) + len(tok)
+                # Independent authored source lines/pins and explicit caller
+                # spans. A pin is fixed from the old line for the stale case;
+                # no refresh, extraction, fallback or selected-span repair.
+                controls = (
+                    ("retained", a0, a0, raw, sha(raw), start, end,
+                     "review_required", "source_span_verified", "accept"),
+                    ("changed", a0, "003903", prefix + glyphs("003903", ca).encode() + suffix,
+                     None, start, end, "review_required", "source_span_verified", "reject"),
+                    ("width_loss", a0, "3902", prefix + glyphs("3902", ca).encode() + suffix,
+                     None, start, start + len(glyphs("3902", ca).encode()),
+                     "review_required", "source_span_verified", "reject"),
+                    ("max_width", a32, a32, prefix + glyphs(a32, ca).encode() + suffix,
+                     None, start, start + len(glyphs(a32, ca).encode()),
+                     "review_required", "source_span_verified", "accept"),
+                    ("stale_line", a0, a0, alternate + tok + suffix, sha(raw), start, end,
+                     "hold", "source_digest_mismatch", None),
+                    ("partial", a0, a0, raw, sha(raw), start + len(ca[0].encode()), end,
+                     "hold", "span_not_complete_run", None),
+                    ("multiple", a0, a0, raw + b" " + ca[1].encode(), None, start, end,
+                     "hold", "multiple-decimal-runs", None),
+                    ("invalid_boundary", a0, a0, raw, sha(raw), 1, end,
+                     "refused_input", "invalid_span_boundary", None),
+                )
+                for name, rv, cv, source, pin, s, e, status, reason, nested_state in controls:
+                    with self.subTest(reference=rd, candidate=cd, family=name):
+                        # None means this independently authored synthetic line
+                        # has its own new pin, not a repair of a stale pin.
+                        pin = sha(source) if pin is None else pin
+                        reference, candidate = glyphs(rv, ra), glyphs(cv, ca)
+                        q = {"reference": reference, "reference_digits": rd,
+                             "source_utf8": source, "expected_source_sha256": pin,
+                             "span_start_byte": s, "span_end_byte": e, "candidate_digits": cd}
+                        nested = None
+                        if nested_state is not None:
+                            nested = direct(reference, candidate, rd, cd)
+                            self.assertEqual(nested["state"], nested_state)
+                        actual = self.verify(bound.review_source_bound_literal(q),
+                                             result(status, reason, nested))
+                        # The exact outer and nested field sets already rule
+                        # out raw offset fields; also check text/value/hash
+                        # absence on each complete serialized result.
+                        serialized = json.dumps(actual, ensure_ascii=False, allow_nan=False)
+                        for private in (reference, candidate, source.decode(), pin):
+                            self.assertNotIn(private, serialized)
+                        label = actual["token_comparison"]["state"] if nested is not None else actual["status"]
+                        outer[actual["status"]] += 1
+                        counts[label] += 1
+                        rows.append((rd, cd, name, label, actual["reason"]))
+        self.assertEqual(len(pairs), 100)
+        self.assertEqual(len(rows), 800)
+        self.assertEqual(outer, {"review_required": 400, "hold": 300, "refused_input": 100})
+        self.assertEqual(counts, {"accept": 200, "reject": 200, "hold": 300, "refused_input": 100})
+        self.assertEqual(sha(json.dumps(rows, ensure_ascii=True, separators=(",", ":")).encode()),
+                         "7f197f91bb401683db3cc563eaa7ba89a9cc2fc831b9c73161bd1d67c6be624c")
+
 
 if __name__ == "__main__":
     unittest.main()
