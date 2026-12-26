@@ -1,55 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="590" viewBox="0 0 720 590" role="img" aria-labelledby="title desc">
-  <title id="title">Cue Lab: four independent evidence and request scopes</title>
-  <desc id="desc">The local browser compares six invented time and literal code cues and gives an accept, reject or abstain decision and reason. Offline typed review uses five explicitly declared INR, tagged clock and civil-date routes, a baseline versus proposed written gate with optional line binding, and a separate declared literal digit token comparator including the selected Mayura token; literal span proposals always require context review. Independent offline evidence checks compare Saaras capture with declared intent, review document fields and declared source metadata without authenticating pixels, and compare Dictate raw and finished written fields, holding on degraded finishing or unverified raw. The six optional public API helpers, Bulbul synthesis, Saaras transcription, Prism authored-pair advisory, Mayura translation, Document AI Extract and Dictate clip, are independently opt-in and mock-tested only. No browser requests, connected live pipeline, human listening or model-quality evidence.</desc>
-  <rect x="0.5" y="0.5" width="719" height="589" rx="12" fill="#f7f7f2" stroke="#d9e1d9"/>
-  <g font-family="sans-serif">
-    <text x="24" y="28" fill="#184a40" font-weight="bold" font-size="14" letter-spacing="1.7">CUE LAB  /  EVIDENCE SCOPE</text>
-    <text x="24" y="61" fill="#20322c" font-size="27" font-weight="bold">Where the checks run</text>
-    <text x="695" y="60" fill="#435a50" text-anchor="end" font-size="15">Written fields only</text>
-    <line x1="24" y1="76" x2="696" y2="76" stroke="#c7d4cb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1072" viewBox="0 0 720 1072" role="img" aria-labelledby="title desc">
+  <title id="title">Cue Lab: five evidence scopes, not a connected service chain</title>
+  <desc id="desc">The local browser compares six invented written time and code cues with an accept, reject or abstain decision and reason. Offline typed review uses five explicitly declared INR, tagged clock and civil-date routes, a baseline versus proposed written gate with optional line binding, and separate manually selected literal digit and mixed Hindi/English singleton-word review that requires context review. An actual local SQLite draft demonstration invokes the bound written gate on fixed authored inputs. Holds and lack of consent leave zero action rows; acceptance with explicit local consent creates one row, verified across close and reopen within the run; replay and conflict leave one. The private temporary database is removed and no external action occurs. Separate offline evidence checks compare Saaras capture with declared intent, review document source metadata without verifying pixels or authenticity, and hold degraded or unverified Dictate raw/finished fields. Six optional public CLI helpers, Bulbul synthesis, Saaras transcription, Prism advisory, Mayura translation, Document AI Extract and Dictate clip, are separately opted in and mock-tested only. No browser API calls, connected live pipeline, speech, model-quality or listening evidence.</desc>
+  <rect x="0.5" y="0.5" width="719" height="1071" rx="14" fill="#f7f7f2" stroke="#d9e1d9"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text id="eyebrow" x="24" y="32" fill="#184a40" font-weight="bold" font-size="18" letter-spacing="1.5">CUE LAB / EVIDENCE SCOPES</text>
+    <text id="main-title" x="24" y="70" fill="#20322c" font-size="34" font-weight="bold">Where the checks run</text>
+    <text id="subtitle" x="24" y="98" fill="#435a50" font-size="21">Five scopes · written checks, local state, optional requests</text>
+    <line x1="24" y1="112" x2="696" y2="112" stroke="#c7d4cb"/>
 
-    <!-- Each block is a distinct scope, not a step in an automated service chain. -->
-    <rect x="24" y="88" width="672" height="84" rx="7" fill="#e6eee4"/>
-    <rect x="24" y="88" width="5" height="84" rx="2" fill="#184a40"/>
-    <text x="42" y="111" fill="#184a40" font-size="14" font-weight="bold" letter-spacing="1">01  BROWSER / LOCAL</text>
-    <text x="42" y="138" fill="#20322c" font-size="19" font-weight="bold">Six invented time / code cues</text>
-    <text x="42" y="157" fill="#435a50" font-size="15">Typed field rule · no API or key</text>
-    <text x="385" y="138" fill="#184a40" font-size="19" font-weight="bold">Accept · Reject · Abstain</text>
-    <text x="385" y="157" fill="#435a50" font-size="15">Decision and reason trace</text>
+    <!-- Numbered scopes for reading, not steps in a connected provider chain. -->
+    <rect x="24" y="124" width="672" height="112" rx="9" fill="#e6eee4"/>
+    <rect x="24" y="124" width="5" height="112" rx="2" fill="#184a40"/>
+    <text id="browser-label" x="42" y="151" fill="#184a40" font-size="19" font-weight="bold" letter-spacing=".8">01  BROWSER / LOCAL</text>
+    <text id="browser-title" x="42" y="183" fill="#20322c" font-size="25" font-weight="bold">Six invented time / code cues</text>
+    <text id="browser-result" x="42" y="214" fill="#184a40" font-size="22" font-weight="bold">Accept · Reject · Abstain</text>
+    <text id="browser-trace" x="383" y="214" fill="#435a50" font-size="21">Decision + reason trace</text>
 
-    <rect x="24" y="182" width="672" height="106" rx="7" fill="#eceee5"/>
-    <rect x="24" y="182" width="5" height="106" rx="2" fill="#6c7a43"/>
-    <text x="42" y="205" fill="#415629" font-size="14" font-weight="bold" letter-spacing="1">02  TYPED REVIEW / OFFLINE</text>
-    <text x="42" y="232" fill="#20322c" font-size="18" font-weight="bold">Written change gate</text>
-    <text x="42" y="252" fill="#435a50" font-size="15">Five INR, tagged clock + date routes</text>
-    <text x="42" y="271" fill="#435a50" font-size="15">Baseline / proposed · line binding</text>
-    <text x="385" y="232" fill="#415629" font-size="18" font-weight="bold">Literal digit review</text>
-    <text x="385" y="252" fill="#435a50" font-size="15">Selected token, including Mayura</text>
-    <text x="385" y="271" fill="#435a50" font-size="15">Span proposal: context hold</text>
+    <rect x="24" y="248" width="672" height="152" rx="9" fill="#eceee5"/>
+    <rect x="24" y="248" width="5" height="152" rx="2" fill="#6c7a43"/>
+    <text id="typed-label" x="42" y="276" fill="#415629" font-size="19" font-weight="bold" letter-spacing=".8">02  TYPED REVIEW / OFFLINE</text>
+    <text id="typed-gate" x="42" y="304" fill="#20322c" font-size="24" font-weight="bold">Written change gate</text>
+    <text id="typed-routes" x="42" y="330" fill="#435a50" font-size="21">5 routes: INR · tagged clock · civil date · bound lines</text>
+    <text id="typed-literal" x="42" y="356" fill="#20322c" font-size="22" font-weight="bold">Selected literal digits + mixed singleton words</text>
+    <text id="typed-review" x="42" y="382" fill="#415629" font-size="21">Hindi / English · span or word context review required</text>
 
-    <rect x="24" y="298" width="672" height="126" rx="7" fill="#e8ebe4"/>
-    <rect x="24" y="298" width="5" height="126" rx="2" fill="#60786a"/>
-    <text x="42" y="321" fill="#39594b" font-size="14" font-weight="bold" letter-spacing="1">03  INDEPENDENT EVIDENCE REVIEW / OFFLINE</text>
-    <text x="42" y="348" fill="#20322c" font-size="17" font-weight="bold">Saaras receipt</text>
-    <text x="235" y="348" fill="#435a50" font-size="15">Capture + declared intent; not proof of hearing</text>
-    <line x1="42" y1="357" x2="678" y2="357" stroke="#cbd7ce"/>
-    <text x="42" y="376" fill="#20322c" font-size="17" font-weight="bold">Document source</text>
-    <text x="235" y="376" fill="#435a50" font-size="15">Declared metadata required; missing evidence holds</text>
-    <line x1="42" y1="385" x2="678" y2="385" stroke="#cbd7ce"/>
-    <text x="42" y="404" fill="#20322c" font-size="17" font-weight="bold">Dictate pair</text>
-    <text x="235" y="404" fill="#435a50" font-size="15">Raw + finished; degraded or unverified raw holds</text>
+    <rect x="24" y="412" width="672" height="209" rx="9" fill="#dfeae0"/>
+    <rect x="24" y="412" width="5" height="209" rx="2" fill="#184a40"/>
+    <text id="sqlite-label" x="42" y="440" fill="#184a40" font-size="19" font-weight="bold" letter-spacing=".8">03  ACTUAL LOCAL SQLITE DRAFT</text>
+    <text id="sqlite-scope" x="42" y="468" fill="#435a50" font-size="22">Fixed authored task · bound written gate</text>
+    <text id="sqlite-row-label" x="617.5" y="468" text-anchor="middle" fill="#184a40" font-size="20" font-weight="bold">Action rows</text>
+    <line x1="42" y1="480" x2="678" y2="480" stroke="#b8cdbb"/>
+    <text id="sqlite-hold" x="42" y="507" fill="#20322c" font-size="22" font-weight="bold">Initial hold / no consent</text>
+    <rect x="557" y="486" width="121" height="29" rx="6" fill="#f7f7f2" stroke="#b8cdbb"/>
+    <text id="sqlite-hold-count" x="617.5" y="508" text-anchor="middle" fill="#184a40" font-size="22" font-weight="bold">0 → 0</text>
+    <text id="sqlite-commit" x="42" y="543" fill="#20322c" font-size="22" font-weight="bold">Accepted + explicit local consent</text>
+    <rect x="557" y="521" width="121" height="30" rx="6" fill="#184a40"/>
+    <text id="sqlite-commit-count" x="617.5" y="543" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="bold">0 → 1</text>
+    <text id="sqlite-replay" x="42" y="579" fill="#20322c" font-size="22" font-weight="bold">Replay / conflict</text>
+    <rect x="557" y="557" width="121" height="30" rx="6" fill="#f7f7f2" stroke="#b8cdbb"/>
+    <text id="sqlite-replay-count" x="617.5" y="579" text-anchor="middle" fill="#184a40" font-size="22" font-weight="bold">1 → 1</text>
+    <text id="sqlite-temp" x="42" y="607" fill="#435a50" font-size="20">Re-open checked · temp DB removed · no external action</text>
 
-    <rect x="24" y="434" width="672" height="104" rx="7" fill="#184a40"/>
-    <text x="42" y="457" fill="#d5f09b" font-size="14" font-weight="bold" letter-spacing="1">04  OPTIONAL PUBLIC CLI HELPERS / MOCK-TESTED ONLY</text>
-    <text x="42" y="484" fill="#ffffff" font-size="17" font-weight="bold">Bulbul · synthesis</text>
-    <text x="260" y="484" fill="#ffffff" font-size="17" font-weight="bold">Saaras · transcription</text>
-    <text x="501" y="484" fill="#ffffff" font-size="17" font-weight="bold">Prism · advisory</text>
-    <text x="42" y="508" fill="#ffffff" font-size="17" font-weight="bold">Mayura · translation</text>
-    <text x="260" y="508" fill="#ffffff" font-size="17" font-weight="bold">Document AI · Extract</text>
-    <text x="501" y="508" fill="#ffffff" font-size="17" font-weight="bold">Dictate · clip</text>
-    <text x="42" y="527" fill="#e2eadf" font-size="15">Independent explicit request consent · no connected live pipeline</text>
+    <rect x="24" y="633" width="672" height="164" rx="9" fill="#e8ebe4"/>
+    <rect x="24" y="633" width="5" height="164" rx="2" fill="#60786a"/>
+    <text id="offline-label" x="42" y="661" fill="#39594b" font-size="19" font-weight="bold" letter-spacing=".8">04  SEPARATE OFFLINE EVIDENCE CHECKS</text>
+    <text id="offline-saaras" x="42" y="693" fill="#435a50" font-size="22"><tspan fill="#20322c" font-weight="bold">Saaras receipt:</tspan> capture + declared intent</text>
+    <text id="offline-document" x="42" y="723" fill="#435a50" font-size="22"><tspan fill="#20322c" font-weight="bold">Document source:</tspan> missing metadata holds</text>
+    <text id="offline-dictate" x="42" y="753" fill="#435a50" font-size="22"><tspan fill="#20322c" font-weight="bold">Dictate pair:</tspan> degraded or unverified raw holds</text>
+    <text id="offline-boundary" x="42" y="782" fill="#39594b" font-size="20">Declared metadata is not authenticity or pixel proof.</text>
 
-    <text x="24" y="561" fill="#39594b" font-size="15" font-weight="bold">No browser requests · no model-quality or listening evidence</text>
-    <text x="24" y="580" fill="#435a50" font-size="15">Source metadata checks are not document authenticity or pixel verification.</text>
+    <rect x="24" y="809" width="672" height="200" rx="9" fill="#184a40"/>
+    <text id="optional-label" x="42" y="839" fill="#d5f09b" font-size="19" font-weight="bold" letter-spacing=".8">05  OPTIONAL PUBLIC CLI / MOCK-TESTED ONLY</text>
+    <text id="optional-consent" x="42" y="865" fill="#e2eadf" font-size="21">Each request requires separate explicit opt-in.</text>
+    <line x1="42" y1="875" x2="678" y2="875" stroke="#668b7f"/>
+    <text id="optional-bulbul" x="42" y="904" fill="#ffffff" font-size="22" font-weight="bold">Bulbul · synthesis</text>
+    <text id="optional-saaras" x="370" y="904" fill="#ffffff" font-size="22" font-weight="bold">Saaras · transcription</text>
+    <text id="optional-prism" x="42" y="941" fill="#ffffff" font-size="22" font-weight="bold">Prism · advisory</text>
+    <text id="optional-mayura" x="370" y="941" fill="#ffffff" font-size="22" font-weight="bold">Mayura · translation</text>
+    <text id="optional-docai" x="42" y="978" fill="#ffffff" font-size="22" font-weight="bold">Document AI · Extract</text>
+    <text id="optional-dictate" x="370" y="978" fill="#ffffff" font-size="22" font-weight="bold">Dictate · clip</text>
+
+    <text id="footer-chain" x="24" y="1036" fill="#39594b" font-size="20" font-weight="bold">No browser API calls · no connected live pipeline</text>
+    <text id="footer-evidence" x="24" y="1060" fill="#435a50" font-size="20">No speech, model-quality or listening evidence.</text>
   </g>
 </svg>
