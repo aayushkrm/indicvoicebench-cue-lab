@@ -6,6 +6,8 @@
 
 > **Evidence boundary:** The public browser runs six invented time/code examples locally. INR, tagged Hindi clock and civil-date comparators are separate offline Python modules, not browser features. Optional public API clients are mock-tested; this source contains no recorded speech, model responses, measured model quality or human listening observations.
 
+**Separate manual product observation:** [Checkpoint 2 recording and caption](https://github.com/aayushkrm/indicvoicebench-cue-lab/tree/ce672417b26e7986fca6695793f55876dd4e2842/checkpoint-2). One invented badge-code sentence was translated into Hindi by public Sarvam Mayura v1 in the official Indus Playground. The sole code field (`007361`) was manually selected by label; the unchanged local literal comparator returned `ACCEPT` with explicitly declared ASCII/ASCII digit alphabets. The 15-second silent terminal recording shows the local check of that prior UI result, not a live REST call. This single observation on an invented input does not establish speech, language coverage or model quality; programmatic helpers remain mock-tested, and no model response is embedded in this source.
+
 ## A 60-second walkthrough
 
 **1. Browser: three written decisions.** Open the [live demo](https://aayushkrm.github.io/indicvoicebench-cue-lab/) or `index.html` from a trusted local copy.
