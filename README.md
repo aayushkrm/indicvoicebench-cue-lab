@@ -8,14 +8,26 @@
 
 ## A 60-second walkthrough
 
-Open the [live demo](https://aayushkrm.github.io/indicvoicebench-cue-lab/) or `index.html` from a trusted local copy.
+**1. Browser: three written decisions.** Open the [live demo](https://aayushkrm.github.io/indicvoicebench-cue-lab/) or `index.html` from a trusted local copy.
 
 - **Accept:** In *Gallery shutters*, choose **Equivalent surface**. `21:46` and `9:46 PM` resolve to the same clock minute.
 - **Abstain:** Choose **Ambiguous case**. Bare `9:46` does not determine which half of the day.
 - **Reject:** In *Parcel locker*, choose **Different value**. The literal code `0048` is not `48`. Replay the explanation to inspect the reason trace.
-- Open **Workflow** to inspect the separate optional speech and advisory tools. Selecting a stage never sends a request.
 
 In *Ticket kiosk*, each of the three variants changes just one of six raw whitespace tokens (punctuation retained), yet yields a different decision. This is a constructed edit-count contrast, not measured speech WER.
+
+**2. Actual local state: [fixed reminder draft handoff](field-batch/README-LOCAL-HANDOFF.md#try-it).** From a trusted verified checkout, run the same invented fee/time/date task in preview and then with separate local consent.
+
+The two fixed written clock forms `5:42` and `5:42 pm` differ by just three ASCII bytes (` pm`); the fee and date lines are identical. In the declared h12 context, the bare clock abstains while the explicit daypart retains the intended minute. This is a constructed contrast, not an automatic repair or a speech result.
+
+~~~sh
+python -I -S -B field-batch/local_reminder_handoff.py
+python -I -S -B field-batch/local_reminder_handoff.py --commit-demo-local-draft
+~~~
+
+Starting from an empty outbox, the preview, rejected/ambiguous/stale inputs and an accepted draft without local consent leave **0 → 0** action rows. The eligible, separately opted-in draft creates one real temporary SQLite row (**0 → 1**), verified across close/reopen within this run. Exact replay, a conflicting artifact and a later rejected change leave **1 → 1**. The private temporary database is removed; nothing is sent, booked or paid.
+
+**Separate optional examples:** [five-case document-source review](document-source-review/README.md#five-case-offline-walkthrough) · [mixed singleton-word readback](literal-digits/README-WORD-READBACK.md#try-it-locally). Browser **Workflow** illustrates optional public API helpers, each separately opted in and mock-tested only in this release; selecting a stage never sends a request. None of the written or SQLite walkthroughs invokes a provider.
 
 ## Run a local change review
 
@@ -34,15 +46,6 @@ python -I -S -B field-batch/voice_pipeline_recipe.py
 The recipe also demonstrates three holds **before** any gate call: missing required date, no available final, and an unbound final. These are handwritten projections and caller-side prerequisites, not actual recognition events. The recipe exits 0 when its fixed checks pass; that is separate from the underlying gate exits. No check authorizes a real send or action.
 
 **Next: [bind the exact script and selected lines](field-batch/README-BOUND-REVIEW.md).** The runnable example checks full UTF-8 snapshot and complete-line byte-span digests before one unchanged gate call, then demonstrates refusal of a stale span pin. It does not extract arbitrary fields, establish whole-script meaning or verify omitted requirements.
-
-**From written checks to a real local draft row.** The [fixed reminder handoff](field-batch/README-LOCAL-HANDOFF.md) demonstrates the original bound gate on one invented fee/time/date task, with explicit separate local consent and a real private temporary SQLite transaction.
-
-~~~sh
-python -I -S -B field-batch/local_reminder_handoff.py
-python -I -S -B field-batch/local_reminder_handoff.py --commit-demo-local-draft
-~~~
-
-The preview creates no draft-action row. The opt-in walkthrough shows rejected or unresolved changes blocked, exactly one eligible draft persisted across close/reopen within this run, and replay/conflicting artifacts unable to add or replace the row. The isolated temporary database is removed; nothing is sent, booked or paid. No provider, audio or user data is used.
 
 **Document source before written review.** From the same trusted root, run the [fixed pickup-slip walkthrough](document-source-review/README.md#five-case-offline-walkthrough):
 
